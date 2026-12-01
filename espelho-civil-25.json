@@ -1,0 +1,165 @@
+{
+  "id": "25",
+  "versao": "2026-12-01.1",
+  "enunciado": "Em uma determinada ação indenizatória que tramita na capital do Rio de Janeiro, o promitente comprador de um imóvel, Serafim, pleiteia da promitente vendedora, Incorporadora X, sua condenação ao pagamento de quantias indenizatórias a título de (i) lucros cessantes em razão da demora exacerbada na entrega da unidade imobiliária e (ii) danos morais. Todas as provas pertinentes e relevantes dos fatos constitutivos do direito do autor foram carreadas nos autos.\n\nNa contestação, a ré suscitou preliminar de ilegitimidade passiva, apontando como devedora de eventual indenização a sociedade Construtora Y contratada para a execução da obra. Alegou, no mérito, o descabimento de danos morais por mero inadimplemento contratual e, ainda, aduziu que a situação casuística não demonstrou a ocorrência dos lucros cessantes alegados pelo autor.\n\nO juízo de primeira instância, transcorridos regularmente os atos processuais sob o rito comum, acolheu a preliminar de ilegitimidade passiva.\n\nDa sentença proferida já à luz da vigência do CPC/15, o autor interpôs recurso de apelação, mas o acórdão no Tribunal de Justiça correspondente manteve integralmente a decisão pelos seus próprios fundamentos, sem motivar específica e casuisticamente a decisão.\n\nO autor, diante disso, opôs embargos de declaração por entender que havia omissão no Acórdão, para pré- questionar a violação de norma federal aplicável ao caso em tela. No julgamento dos embargos declaratórios, embora tenha enfrentado os dispositivos legais aplicáveis à espécie, o Tribunal negou provimento ao recurso e também aplicou a multa prevista na lei para a hipótese de embargos meramente protelatórios.\n\nNa qualidade de advogado(a) de Serafim, indique o meio processual adequado para a tutela integral do seu direito em face do acórdão do Tribunal, elaborando a peça processual cabível no caso, excluindo-se a hipótese de novos embargos de declaração, indicando os seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/628/437662_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "O recurso deverá ser interposto perante o presidente ou o vice-presidente do tribunal recorrido (Rio de Janeiro) (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)(?:presidente|vice-presidente) do tribunal de justica do (?:estado do )?rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "Indicação do recorrente (0,10) e do recorrido (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "Interposição no prazo de 15 dias (0,10), na forma do Art. 1003, § 5º, do CPC/15 (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "Preparo ou gratuidade de Justiça (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "1. Decisão advinda de Tribunal (0,20) e decisão proferida em última instância (0,20)",
+      "valores": [
+        0,
+        20,
+        40
+      ]
+    },
+    {
+      "exige": "2. Requisito específico de violação à Lei Federal (0,40)",
+      "valores": [
+        0,
+        40
+      ]
+    },
+    {
+      "exige": "3. Fundamento legal: Art. 105, inciso III, alínea a, da CRFB/88 OU art. 1029 do CPC/15 (0,10). Obs.: A pontuação do fundamento legal somente será considerada se mencionado qualquer dos itens acima que tratam do cabimento.",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "Prequestionamento realizado pela via dos Embargos de Declaração (0,50), nos termos do Art. 1.025 do CPC/15 (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "Ausência de fundamentação específica do acórdão recorrido (0,20), violando o disposto no art. 489, §1º, do CPC/15 (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "Legitimidade passiva da Incorporadora porque não observada a responsabilidade solidária prevista (0,60).",
+      "valores": [
+        0,
+        60
+      ],
+      "regras": [
+        {
+          "pontos": 60,
+          "aceita": "a incorporadora x (?:e parte legitima para figurar no polo passivo|tem legitimidade passiva) porque responde solidariamente (?:pelo atraso na entrega do imovel|com a construtora)",
+          "motivo": "Legitimidade da incorporadora em razão da solidariedade."
+        }
+      ]
+    },
+    {
+      "exige": "Indicação de violação do disposto no Art. 7, parágrafo único, OU Art. 25, § 1º, do CDC OU Art. 942 do CC OU do Art. 30 da Lei nº 4.591/64 (0,10) Obs.: A pontuação do fundamento legal somente será considerada se mencionado o item anterior que trata da fundamentação.",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "Alegação da prática do ilícito contratual (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "Identificação dos danos sofridos: lucros cessantes (0,20) e dano moral (0,20)",
+      "valores": [
+        0,
+        20,
+        40
+      ]
+    },
+    {
+      "exige": "Aplicação de multa indevida nos Embargos declaratórios por se tratar de recurso com finalidade de prequestionamento (0,50), o que resulta na inaplicabilidade do Art. 1026, § 2º, do CPC/15 (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "1. de admissão do recurso (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "2. de provimento para anular o acórdão do Tribunal local (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "3. eventual, para a reforma integral da decisão recorrida (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. eventual, provimento parcial para afastar a aplicação da multa (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "Local, data, assinatura e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Recurso especial",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

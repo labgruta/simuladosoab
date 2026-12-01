@@ -1,0 +1,196 @@
+{
+  "id": "41",
+  "versao": "2026-12-01.1",
+  "enunciado": "Paulo adquiriu os direitos possessórios sobre uma casa situada na Rua XYZ, nº 99, em Goiânia, GO, por meio de adjudicação em um processo de inventário, com sentença datada de 21/01/2012, transitada em julgado. O imóvel não tem matrícula regular ou registro de propriedade, situando-se em área onde historicamente há problemas de regularização fundiária.\n\nNa casa, Cíntia, como cuidadora, morava com José, pai de Paulo, assistindo-o durante toda a sua enfermidade.\n\nDepois da morte do pai, Paulo decidiu realizar o desejo dele, que fora manifestado oralmente antes do falecimento, ou seja, permitir que Cíntia, exclusivamente, residisse no imóvel pelo tempo que julgasse necessário, enquanto viva fosse. Assim, em 30/01/2012, poucos dias após a sentença de adjudicação, Paulo e Cíntia se encontraram para a celebração de contrato de comodato, no qual ficou ajustado que ela poderia residir no imóvel pelo tempo que quisesse.\n\nDoze anos depois, em 10/01/2024, Paulo foi informado pelo síndico do condomínio de que Cíntia falecera de infarto fulminante no dia anterior, deixando no imóvel o seu filho João. Em 11/01/2024, Paulo notificou João para que, no prazo de 30 (trinta) dias, restituísse o bem, com a entrega das chaves na portaria.\n\nOcorre que João descumpriu a ordem, enviando contranotificação, em 20/01/2024, informando que não reconhecia a posse de Paulo, porque sabe que o imóvel não tem matrícula regular ou registro de propriedade, sendo ele o verdadeiro dono do bem, por força de usucapião. O imóvel está avaliado em R$ 200.000,00 (duzentos mil reais).\n\nNa qualidade de advogado(a) de Paulo, elabore a peça processual cabível para a defesa imediata dos interesses de seu cliente, indicando seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/644/474803_OAB%2041%20-%20B002%20-%20GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A ação deve ser ajuizada perante uma das Varas Cíveis da Comarca de Goiânia/GO (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?de goiania(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Indicação do autor, Paulo, (0,10) e do réu João (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Pedido de gratuidade de justiça ou recolhimento das custas iniciais (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. Demonstrar que a demanda é proposta dentro de ano e dia do esbulho (0,15), na forma do Art. 558 do Código de Processo Civil (0,10), adotando-se o rito especial do Art. 560 do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        15,
+        25,
+        35
+      ]
+    },
+    {
+      "exige": "5. Exposição dos fatos",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "6. Argumentar que cedeu a posse à Cíntia, por meio de contrato de comodato (0,20), na forma do Art. 579 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "7. Afirmar que manteve a posse indireta sobre o bem (0,20), como admite o Art. 1.197 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "aceita": "paulo (?:manteve|conservou) a posse indireta (?:do|sobre o) imovel",
+          "motivo": "Posse indireta conservada pelo autor.",
+          "citacao": "1\\.?197,? do (?:cc|codigo civil)"
+        }
+      ]
+    },
+    {
+      "exige": "8. Indicar que o contrato se extinguiu pela morte da comodatária (Cíntia) (0,20), na forma do Art. 581 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "9. Apontar que a posse de João é injusta, porque precária (0,20), na forma do Art. 1.200 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "10. Salientar que a negativa de João de restituir o bem configura o ato de esbulho possessório (0,20), ante a perda do poder sobre o bem (0,10), como preceitua o Art. 1.223 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "11. Sustentar que, em face do esbulho, tem o direito a ser reintegrado na posse do bem (0,20), nos moldes do Art. 1.210 do Código Civil (0,10),",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "12. A alegação de propriedade (por usucapião) realizada pelo réu não obsta a reintegração (0,20), conforme Art. 1.210, § 2º, do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "13. Acentuar que o autor faz prova documental (a) da posse anterior de Paulo; (b) do esbulho; (c) da data do esbulho; e (d) da perda da posse (0,20), cumprindo com os requisitos do Art. 561 do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "14. Aduzir que, estando a inicial devidamente instruída, o juiz deve deferir, sem ouvir o réu, a medida liminar de reintegração de posse (0,20), na forma do Art. 562 do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "15. Concessão da medida liminar (0,25), com a expedição do mandado de reintegração de posse (0,15).",
+      "valores": [
+        0,
+        25,
+        40
+      ]
+    },
+    {
+      "exige": "16. Reintegração do autor na posse do bem (0,25).",
+      "valores": [
+        0,
+        25
+      ]
+    },
+    {
+      "exige": "17. Citação do réu para, querendo, apresentar contestação (0,10), na forma do Art. 564 do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "18. Condenação do réu ao pagamento das custas (0,10) e honorários de advogado (0,10) ou no ônus de sucumbência (0,20).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "19. Protestar pela produção de provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "20. Indicação do valor da causa (R$200.000,00) (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "21. Local, data, assinatura e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial com tutela de urgência",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

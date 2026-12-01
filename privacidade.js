@@ -21,7 +21,7 @@
       msg.textContent = "Não há dados do Simulados OAB guardados neste navegador.";
       return;
     }
-    if (!confirm("Apagar o histórico, o simulado em andamento, as questões já vistas e as preferências de aparência e de PDF guardados neste navegador? Não será possível recuperá-los.")) return;
+    if (!confirm("Apagar os rascunhos e as entregas de peças, o histórico, o simulado em andamento, as questões já vistas e as preferências de aparência e de PDF guardados neste navegador? Não será possível recuperá-los.")) return;
     for (const k of ks) { try { localStorage.removeItem(k); } catch { /* segue com as demais */ } }
     delete document.documentElement.dataset.theme;
     delete document.documentElement.dataset.font;

@@ -16,3 +16,5 @@
 !/q-*.json
 !/fonts/
 !/fonts/*
+!/redigir.html
+!/redigir.js

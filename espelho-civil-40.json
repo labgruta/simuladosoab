@@ -1,0 +1,180 @@
+{
+  "id": "40",
+  "versao": "2026-12-01.1",
+  "enunciado": "Paulo Cruz, servidor público federal, e Cristina Silva Cruz, autônoma, residentes e domiciliados em Campina Grande, no Estado da Paraíba, contraíram matrimônio sem pacto antenupcial em 2018. Em 16 de dezembro de 2021, nasceu Júlia, a única filha do casal. Não obstante eles tenham sempre mantido um bom relacionamento, concluíram que não mais permaneceriam casados.\n\nPaulo e Cristina eram solteiros antes do casamento, portanto, nunca viveram em união estável ou matrimônio com qualquer pessoa, não tendo outros descendentes.\n\nDiante da decisão, procuram você, na qualidade de advogado(a) para tomar as providências necessárias para formalizar a extinção do vínculo conjugal e a partilha dos bens, bem como as questões relativas à filha.\n\nEm reunião conjunta, informam que decidiram pela guarda compartilhada, mas que Júlia manterá residência fixa com a mãe, tendo o pai direito à convivência em dois dias da semana, além dos finais de semana alternados. Concordaram que não será devida pensão alimentícia entre eles e que as despesas da filha serão igualmente repartidas, pois possuem capacidade financeira semelhante.\n\nAcordam ainda que Paulo Cruz pagará R$ 3.000,00 (três mil reais), que corresponde a 20% (vinte por cento) dos seus rendimentos, a título de pensão para a filha menor. Pactuaram, ainda, que alterarão as comemorações de Natal e réveillon, cabendo à mãe os anos pares. Como Cristina é cristã e o pai, ateu, estabeleceram que no feriado de Páscoa, Júlia passará com a genitora. No que tange aos demais feriados, nada foi estabelecido.\n\nO casal deseja realizar a partilha de bens no curso do divórcio. Assim, informaram que o patrimônio deles é constituído de dois imóveis. Um apartamento, residência do casal, localizado em Catolé, um bairro de Campina Grande, no Estado da Paraíba, adquirido onerosamente em janeiro de 2021, no valor atual de R$ 600.000,00 (seiscentos mil reais). Destaca-se que 50% (cinquenta por cento) do valor pago por este imóvel adveio da herança legítima do pai de Cristina, que faleceu em 2019, circunstância reconhecida por Paulo. O outro bem é uma loja comercial, situada a 100 (cem) metros da residência do casal, adquirida por meio de compra e venda em 2022, avaliada em R$ 200.000,00 (duzentos mil reais). Todos os dois bens encontram-se pagos e quitados.\n\nSalienta-se que Cristina e Júlia manterão residência no apartamento supracitado, devendo Paulo sair do bem.\n\nPor fim, Cristina informa que voltará a usar o nome de solteira, e eles acordam o rateio das despesas processuais.\n\nNa qualidade de advogado(a) de Paulo e Cristina, elabore a peça processual cabível para a defesa imediata dos interesses de seus clientes, indicando seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/643/3765060_B002%20-%20GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. Juízo de Direito da Vara de Campina Grande, PB (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara (?:de familia )?(?:da comarca )?de campina grande(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Nome e qualificação dos interessados, Paulo Cruz, servidor público federal (0,10) e Cristina Silva Cruz, autônoma (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. O divórcio será na modalidade consensual (0,25), sendo aplicado o procedimento de jurisdição voluntária (0,15), com base no Art. 731 do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        15,
+        25,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "4. Exposição dos fatos (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "5. A guarda será compartilhada (0,20), com base no Art. 1.584, inciso I, do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "aceita": "(?:a guarda da filha sera compartilhada|os requerentes acordaram na guarda compartilhada da filha)",
+          "motivo": "Guarda compartilhada."
+        }
+      ]
+    },
+    {
+      "exige": "6. Apresentação do plano de convivência (0,30), aplicando-se o disposto no Art. 1.583, § 2º, do Código Civil OU Art. 731, III, do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "7. O regime de bens é o da comunhão parcial (0,20), devido a inexistência de pacto antenupcial (0,15) de acordo com o Art. 1.640 do Código Civil (0,10).",
+      "valores": [
+        0,
+        15,
+        20,
+        30,
+        35,
+        45
+      ]
+    },
+    {
+      "exige": "8. Para a partilha do imóvel comercial, cada cônjuge terá direito a cinquenta por cento do bem (0,30), pois o bem foi adquirido onerosamente na constância do casamento (0,15), com fundamento no Art. 1.658 ou no Art. 1.660, inciso I, ambos do Código Civil (0,10).",
+      "valores": [
+        0,
+        15,
+        30,
+        40,
+        45,
+        55
+      ]
+    },
+    {
+      "exige": "9. Para a partilha do apartamento, apenas 50% entram na comunhão (0,30); os outros 50% estão excluídos em razão de advirem da sub-rogação da herança do pai de Cristina (0,15), nos termos do Art. 1659, inciso I, do CC (0,10).",
+      "valores": [
+        0,
+        15,
+        30,
+        40,
+        45,
+        55
+      ]
+    },
+    {
+      "exige": "10. A residência de Júlia e Cristina continuará sendo o apartamento do casal (0,15), devendo Paulo deixar de habitar o bem (0,10).",
+      "valores": [
+        0,
+        10,
+        15,
+        25
+      ]
+    },
+    {
+      "exige": "11. A pensão alimentícia será de R$ 3.000,00 (vinte por cento da remuneração mensal do pai) (0,30).",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "12. Cristina retornará ao uso do nome de solteira (0,20), em razão do Art. 1.571 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "13. Pedido de homologação judicial do acordo de divórcio consensual (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "14. Pedido de intimação do Ministério Público (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "15. Produção OU juntada de prova documental (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "16. Comprovação do pagamento das custas processuais (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "17. Indicação do valor da causa (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "18. Assinatura das partes OU juntada de procuração com poderes específicos (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "19. Local..., Data..., Advogado(a)..., OAB nº... (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

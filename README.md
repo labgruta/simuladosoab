@@ -1,6 +1,6 @@
 # Simulados OAB
 
-Simulador online da 1ª fase do Exame de Ordem, com as questões oficiais de 46 provas (Exame 2010.2 ao 47º) separadas por matéria, e treino da peça cabível da 2ª fase (Direito Civil). Site estático (HTML, CSS e JavaScript puro, sem build), publicado no Cloudflare Workers. Nada sai do navegador de quem usa.
+Simulador online da 1ª fase do Exame de Ordem, com as questões oficiais de 46 provas (Exame 2010.2 ao 47º) separadas por matéria, e treino da peça cabível da 2ª fase (Direito Civil). O modo Redigir peça oferece 15 casos de Direito Civil. O Cloudflare Worker entrega o editor e corrige a cópia enviada.
 
 ## 1ª fase: simulados
 
@@ -39,7 +39,7 @@ Na tela inicial, o botão "2ª fase" (ou o endereço `#segunda-fase`) abre o tre
 - `fonts/`: fontes embarcadas e suas licenças (SIL OFL 1.1). Veja `fonts/README.md`.
 - `q-<materia>.json`: questões de cada matéria (`q` enunciado, `a` alternativas, `r` índice da correta, `e` exame, `n` número da questão no caderno tipo 1, `t` tema).
 - `meta.json`: total de questões por matéria e temas de cada matéria (com os mais recorrentes marcados).
-- `wrangler.jsonc`: configuração do Cloudflare Workers (arquivos estáticos).
+- `wrangler.jsonc`: configuração do Worker e dos arquivos estáticos.
 - `.assetsignore`: lista do que é publicado. Tudo fica de fora, menos os arquivos liberados nela com `!`.
 - `ferramentas/`: scripts que geram o banco de questões a partir dos PDFs da OAB (não são publicados). Veja `ferramentas/README.md`.
 
@@ -59,7 +59,7 @@ node -e 'const f = require("./fase2.js"); console.log(f.reconhecerPeca("apelaç�
 
 ## Privacidade e segurança
 
-- Sem cookies, sem analytics e sem rastreadores. Tudo o que o app guarda fica no `localStorage` do navegador, nas chaves `oab.*`, e nunca é enviado ao servidor: preferências, simulado em andamento, histórico, questões vistas e o treino da 2ª fase. A política de privacidade tem um botão que apaga tudo isso.
+- Sem cookies, sem analytics e sem rastreadores. Tudo o que o app guarda fica no `localStorage` do navegador, nas chaves `oab.*`, para recuperação local: preferências, simulado em andamento, histórico, questões vistas e o treino da 2ª fase. A política de privacidade tem um botão que apaga tudo isso.
 - Única dependência externa: o jsPDF, carregado do cdnjs só ao baixar um PDF (prova ou correção), com verificação de integridade (SRI).
 - Arquivo novo do site só vai ao ar se for liberado no `.assetsignore`. Não use scripts inline nas páginas: a CSP só aceita scripts em arquivo.
 - Contato: simuladosoab@proton.me.
@@ -78,3 +78,7 @@ A licença MIT não cobre:
 
 - as fontes em `fonts/`, que seguem suas próprias licenças (SIL Open Font License 1.1, veja `fonts/README.md`);
 - as questões e os gabaritos (`q-*.json`, `meta.json` e `ferramentas/dados/`), que vêm dos cadernos oficiais do Exame de Ordem (OAB/FGV).
+
+## Redigir peça
+
+Execute `npx wrangler dev` e abra `/redigir`. O Worker expõe o enunciado antes da entrega e aplica as regras do espelho versionado em `espelho-civil-*.json` ao receber a peça. Os valores são centésimos de ponto. Formulações sem reconhecimento ficam para conferência. Alterações nos critérios exigem nova versão. As tentativas guardam o texto e o relatório recebido. Os espelhos reproduzem os critérios históricos da OAB/FGV.

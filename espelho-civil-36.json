@@ -1,0 +1,169 @@
+{
+  "id": "36",
+  "versao": "2026-12-01.1",
+  "enunciado": "João ajuizou ação monitória em face de Daniel, instruída com instrumento particular de confissão de dívida, assinada por Daniel e sem assinatura de testemunhas, em que Daniel confessa ser devedor da quantia de R$ 200.000,00 em favor de João, resultante de contrato de mútuo anteriormente firmado entre as partes, e assumindo o compromisso de efetuar a quitação integral do débito em 30 dias, a contar da assinatura do instrumento particular de confissão de dívida. João recolheu devidamente as custas judiciais.\n\nDaniel, regularmente citado, opõe embargos monitórios, sustentando como tese defensiva e não instruindo sua defesa com qualquer documento, que o valor pleiteado por João é excessivo, sem indicar o montante que entende correto. Em acréscimo, aponta que João somente lhe disponibilizou R$ 100.000,00, razão pela qual o pagamento do montante de R$ 200.000,00, em seu entender, é indevido.\n\nEm resposta aos embargos, João, preliminarmente, pugnou pelo não conhecimento dos embargos monitórios, ante a falta de indicação do valor que entende correto. Quanto ao mérito, aponta que o valor de R$ 200.000,00, alegadamente excessivo, é resultante da soma da quantia emprestada a Daniel, equivalente a R$ 180.000,00, e R$ 20.000,00 dizem respeito à cláusula penal e aos juros compensatórios que foram pactuados entre as partes na hipótese de descumprimento da avença.\n\nAlém disso, João apontou que houve o empréstimo do valor de R$ 180.000,00, instruindo sua resposta com extratos bancários que comprovam a efetiva transferência desta soma para Daniel.\n\nO juízo da 2a Vara Cível da Comarca do Rio de Janeiro, que não se manifestou na sentença acerca da preliminar levantada e da defesa apresentada por João, julgou procedentes os embargos monitórios, entendendo pela improcedência da pretensão de João, deixando de constituir o título executivo e o condenando ao pagamento das custas e honorários advocatícios. Após a prolação da sentença, foram rejeitados embargos de declaração por decisão publicada em 03/06/2021, quinta-feira.\n\nNa qualidade de advogado de João, elabore a peça processual cabível em defesa de seus interesses. O recurso deverá ser datado no último dia do prazo para sua apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/639/258315_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A apelação deve ser dirigida ao Juízo de Direito da 2a Vara Cível da Comarca do Rio de Janeiro (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)2a vara civel (?:da comarca )?do rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. As razões devem ser dirigidas ao Tribunal de Justiça do Rio de Janeiro (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "3. Nome e qualificação de João (apelante) (0,10) e de Daniel (apelado) (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "4. Interposição no prazo de 15 dias (0,10), ou seja, 24/06/21 (0,10), último dia do prazo, na forma do Art. 1.003, § 5º, do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "5. Preparo (0,10), na forma do Art. 1007 do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "6. Intimação do apelado para a oferta de contrarrazões (0,20), na forma do Art. 1010, § 1º, do CPC (0,10)",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "7. Exposição dos fatos (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "8. Nulidade da sentença ante a ausência de fundamentação (0,50), tendo descumprido o disposto no Art. 489, § 1º, inciso IV, do CPC ou no Art. 11 do CPC ou no Art. 93, inciso IX, da CF (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "aceita": "a sentenca e nula (?:por ausencia de fundamentacao|porque nao foi fundamentada)",
+          "motivo": "Nulidade da sentença por falta de fundamentação."
+        }
+      ]
+    },
+    {
+      "exige": "9. O apelado não declarou o valor que entende correto ou apresentou o demonstrativo da dívida (0,50), violando o Art. 702, § 2º, do CPC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "10. A omissão de Daniel enseja o não conhecimento/rejeição da alegação de excesso nos embargos monitórios (0,50), na forma do Art. 702, § 3º, do CPC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "11.a. O mutuário é obrigado a restituir o valor emprestado (0,50), nos termos do Art. 586 do CC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "11.b. Acrescido dos juros compensatórios (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "11.c. Acrescido da cláusula penal pactuada (0,10), nos termos do Art. 408 do CC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "12. Declaração de nulidade da sentença (0,25).",
+      "valores": [
+        0,
+        25
+      ]
+    },
+    {
+      "exige": "13.a. Reforma da sentença (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "13.b. Julgamento de improcedência/rejeição do pedido dos embargos monitórios (0,15).",
+      "valores": [
+        0,
+        15
+      ]
+    },
+    {
+      "exige": "13.c. Constituição do título executivo judicial (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "14. Inversão dos ônus de sucumbência (0,20). ou Condenação do recorrido ao pagamento das custas (0,10) e dos honorários advocatícios (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "15. Local, data (24/06/2021), assinatura e inscrição OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Apelação cível",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

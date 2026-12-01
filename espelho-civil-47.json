@@ -1,0 +1,166 @@
+{
+  "id": "47",
+  "versao": "2026-12-01.1",
+  "enunciado": "Napoleão celebrou contrato de compra e venda de um automóvel zero-quilômetro da marca Botus, fabricado pela Botus Automóveis do Brasil Ltda., e vendido pela concessionária Carros Bons Ltda. Ficou estabelecido que o comprador pagaria o valor de R$ 120.000,00 à vista, na véspera da data prevista para a entrega do automóvel, o que foi rigorosamente cumprido por Napoleão.\n\nNo mesmo dia em que retirou o veículo da concessionária, Napoleão o conduziu por uma movimentada via da cidade do Rio de Janeiro (RJ), onde mora, de forma diligente e em velocidade compatível com os limites previstos. Todavia, ao pisar no freio visando parar em um sinal de trânsito, o automóvel não reduziu a velocidade. Em razão disso, Napoleão, ao empreender manobra evasiva para não atropelar um pedestre, veio a colidir contra um poste, causando danos de média monta ao veículo.\n\nApós o evento, o automóvel de Napoleão foi levado para a concessionária Carros Bons Ltda. Lá, constatou- se que, em razão de falha no software que comanda a central eletrônica, ocasionada por erro na montagem do veículo na fábrica, os freios não funcionaram, sendo essa a razão pela qual Napoleão não logrou êxito em parar o automóvel.\n\nO conserto do veículo demorou três semanas, custou R$ 20.000,00 e 90% do valor foi pago pela seguradora Seguro Bom, nos termos do seguro contratado por Napoleão para cobrir os eventos referentes a danos materiais em favor do próprio segurado e de terceiros. Em que pese o fato de o reparo ter sido efetuado de forma adequada, a existência de sinistro ocasionou a depreciação de cerca de 20% do valor de mercado do automóvel em relação a um veículo semelhante que não fora sinistrado, avaliado nos mesmos R$ 120.000,00 pagos por Napoleão. Não obstante o aborrecimento, Napoleão não suportou danos em sua esfera moral.\n\nNapoleão, representante comercial autônomo, fazia uso diário do veículo para o exercício de sua atividade profissional, possuindo hipossuficiência técnica quanto ao funcionamento mecânico e eletrônico do automóvel.\n\nNo período em que permaneceu sem o automóvel, Napoleão perdeu cerca de R$ 30.000,00 em negócios que, comprovadamente, deixou de realizar por serem de clientes situados em localidades distantes do Rio de Janeiro, que foram atendidos por representantes comerciais que conseguiram se deslocar até o local.\n\nDiante dos fatos narrados, na qualidade de advogado(a) de Napoleão, elabore a peça processual que melhor atenda aos interesses do seu cliente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/650/137750_OAB%2047%20-%20PADR%c3%83O%20DE%20RESPOSTA%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A ação deve ser ajuizada perante uma das Varas Cíveis da Comarca do Rio de Janeiro, RJ (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?do rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Indicação do autor Napoleão (0,10) e da ré, Bótus Automóveis do Brasil Ltda. (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Pedido de gratuidade de justiça ou recolhimento das custas iniciais (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. Indicar que Napoleão é consumidor (0,20), usando o automóvel como o seu destinatário final (0,40), à luz do Art. 2º do Código de Defesa do Consumidor (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "aceita": "napoleao e consumidor(?: porque adquiriu o automovel como destinatario final)?",
+          "motivo": "Condição de consumidor de Napoleão.",
+          "adicional": {
+            "expressao": "destinatario final",
+            "pontos": 40
+          }
+        }
+      ]
+    },
+    {
+      "exige": "5. Apontar o cabimento da inversão do ônus da prova em favor de Napoleão (0,20), em razão de sua hipossuficiência técnica ou da verossimilhança de suas alegações (0,40), nos termos do Art. 6º, inciso VIII, do Código de Defesa do Consumidor ou do Art. 373, § 1º, do Código de Processo Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+      ]
+    },
+    {
+      "exige": "6. Sustentar que o fabricante tem responsabilidade objetiva pelos danos sofridos por Napoleão (0,30), tratando-se de responsabilidade pelo fato do produto (acidente de consumo) (0,20), por força do Art. 12 do Código de Defesa do Consumidor ou do Art. 931 do Código Civil (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "7. O fabricante tem o dever de indenizar Napoleão por todos os danos materiais sofridos em razão do evento danoso (0,40), nos termos do Art. 6, inciso VI, do CDC ou Art. 12 do CDC ou Art. 402 ou Art. 944 ou do Art. 927, todos do Código Civil (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "8. a) Indicar que os danos emergentes consistem na parcela do reparo do veículo que lhe coube custear (R$ 2.000,00) (0,20) e os R$ 24.000,00 da desvalorização do veículo ocasionada pelo acidente (0,30).",
+      "valores": [
+        0,
+        20,
+        30,
+        50
+      ]
+    },
+    {
+      "exige": "8. b) Já os lucros cessantes dizem respeito aos R$ 30.000,00 pelos negócios que deixou de realizar (0,50).",
+      "valores": [
+        0,
+        50
+      ]
+    },
+    {
+      "exige": "9. Procedência do pedido para condenar o fabricante ao pagamento de indenização a título de danos materiais (0,30).",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "10. Condenação do réu ao pagamento das custas e dos honorários advocatícios ou no ônus de sucumbência (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "11. Inversão do ônus da prova em favor do autor (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "12. Protesto pela produção de provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "13. Indicação do interesse ou não na audiência de conciliação, nos termos do Art. 319, inciso VII, do CPC (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "14. Indicação do valor da causa (R$ 56.000,00) (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "15. Local, data, assinatura e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

@@ -1,0 +1,156 @@
+{
+  "id": "30",
+  "versao": "2026-12-01.1",
+  "enunciado": "Priscila comprou um carro de Wagner por R$ 28.000,00 (vinte e oito mil reais). Para tanto Priscila pagou um sinal no valor de R$ 10.000,00 (dez mil reais), tendo sido o restante dividido em nove parcelas sucessivas de R$ 2.000,00 (dois mil reais), a cada 30 dias. As parcelas foram pagas regularmente até a sétima, quando Priscila, por ter sido dispensada de seu emprego, não conseguiu arcar com o valor das duas prestações restantes.\n\nPriscila entrou em contato com Wagner, diretamente, explicando a situação e informando que iria tentar conseguir o valor restante para quitar o débito, tendo Wagner mencionado que a mesma não se preocupasse e que aguardaria o pagamento das parcelas, até o vencimento da última. Tal instrução foi transmitida pelo vendedor à compradora por mensagem de texto.\n\nApesar disso, cinco dias antes do vencimento da nona parcela, quando Priscila conseguiu um empréstimo com um amigo para quitar as parcelas, ela não conseguiu encontrar Wagner nos endereços onde comumente dava-se a quitação das prestações, a residência ou o local de trabalho de Wagner, ambos na cidade de São Paulo.\n\nPriscila soube, no mesmo dia em que não encontrou Wagner, que estava impossibilitada de trabalhar em uma sociedade empresária, pois o credor incluíra seu nome no Serviço de Proteção ao Crédito (SPC), em virtude da ausência de pagamento das últimas parcelas.\n\nEsperando ver-se livre da restrição, quitando seu débito, Priscila efetuou o depósito de R$ 4.000,00 (quatro mil reais) no dia do vencimento da última parcela, em uma agência bancária de estabelecimento oficial na cidade de São Paulo. Cientificado do depósito, Wagner, no quinto dia após a ciência, recusou-o, imotivadamente, mediante carta endereçada ao estabelecimento bancário.\n\nComo advogado(a) de Priscila, redija a medida processual mais adequada para que a compradora obtenha a quitação do seu débito e tenha, de imediato, retirado seu nome do cadastro do SPC. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/633/419152_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. Vara Cível de São Paulo (0,10)",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?de sao paulo(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Nome e qualificação das partes: Priscila (autora) (0,10) e Wagner (réu) (0,10)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. A ação foi ajuizada dentro do prazo de um mês da recusa do levantamento do depósito pelo réu (0,20), conforme o Art. 539, § 3º, do CPC (0,10)",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "4. Cabimento da consignação em pagamento em razão da impossibilidade de realizar o pagamento (0,40), de acordo com o Art. 539, caput, do CPC (0,10) E Art. 335, inciso I OU inciso III, do CC (0,10)",
+      "valores": [
+        0,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "5. A caracterização do prazo de favor (0,40)",
+      "valores": [
+        0,
+        40
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "aceita": "wagner concedeu a priscila (?:um )?prazo de favor para pagar as parcelas restantes",
+          "motivo": "Prazo de favor concedido à devedora."
+        }
+      ]
+    },
+    {
+      "exige": "6. O depósito bancário do valor integral restante em instituição oficial (0,35), no vencimento da última parcela (0,15), de acordo com o Art. 539, § 1º, do CPC OU Art. 334 do CC (0,10).",
+      "valores": [
+        0,
+        35,
+        45,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "7. A notificação do credor (0,20) e a recusa imotivada do réu em levantar o depósito (0,30)",
+      "valores": [
+        0,
+        20,
+        30,
+        50
+      ]
+    },
+    {
+      "exige": "8. Fumus boni iuris consistente na ilegalidade da inclusão do nome da autora em cadastro restritivo de crédito (0,30)",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "9. Periculum in mora consistente na dificuldade de a autora conseguir emprego (0,30)",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "10. Concessão da tutela antecipada para a exclusão do nome da autora dos cadastros restritivos de crédito (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "11. Citação do réu para levantar o depósito ou contestar a ação (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "12. Confirmação da tutela concedida (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "13. Extinção da obrigação (0,30), de acordo com o Art. 546 do CPC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "14. Condenação em custas (0,10) e honorários advocatícios (0,10) OU ônus da sucumbência (0,20)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "15. Indicação do Valor da Causa: R$ 4.000,00 (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "16. Juntada dos documentos (0,10) e protesto pela produção de outras provas (0,10)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "17. Local, data, assinatura e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial com tutela de urgência",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

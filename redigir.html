@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redigir peça · Direito Civil · Simulados OAB</title>
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="redigir.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="brand" href="./#segunda-fase"><span class="logo" aria-hidden="true">⚖</span><span><strong>Simulados OAB</strong><small>2ª fase · Direito Civil</small></span></a></div></header>
+<main class="wrap redigir">
+  <a href="./#segunda-fase">← Voltar à 2ª fase</a>
+  <h1>Redigir peça</h1>
+  <label for="casos">Caso de Direito Civil</label>
+  <select id="casos" disabled></select>
+  <p id="aviso" role="status">Carregando os casos…</p>
+  <button type="button" id="recarregar" class="btn ghost" hidden>Tentar novamente</button>
+  <section id="oficina" hidden>
+    <article class="card"><h2>Enunciado</h2><div id="enunciado"></div></article>
+    <section class="card">
+      <h2><label for="texto">Sua peça</label></h2>
+      <textarea id="texto" rows="18" maxlength="60000" spellcheck="true" aria-describedby="envio"></textarea>
+      <p id="salvo" class="small" role="status"></p>
+      <p id="envio" class="small">O rascunho fica neste navegador. Ao corrigir, o texto é enviado à Cloudflare para análise por regras, sem cadastro. Use os dados fictícios do caso.</p>
+      <div class="acoes"><button type="button" id="corrigir" class="btn primary">Corrigir</button>
+        <button type="button" id="baixar" class="btn ghost">Baixar rascunho</button></div>
+    </section>
+    <section id="entregas" class="card" hidden>
+      <h2 id="tituloRelatorio" tabindex="-1">Relatório de correção</h2>
+      <label for="historico">Tentativa entregue</label><select id="historico"></select>
+      <div id="relatorio"></div>
+      <div class="acoes"><button type="button" id="baixarPeca" class="btn ghost">Baixar peça entregue</button>
+        <button type="button" id="baixarRelatorio" class="btn ghost">Baixar relatório</button></div>
+    </section>
+  </section>
+  <p><a href="privacidade">Política de privacidade</a></p>
+</main></body></html>

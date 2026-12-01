@@ -1,0 +1,147 @@
+{
+  "id": "35",
+  "versao": "2026-12-01.1",
+  "enunciado": "Jorge, empresário, decide delegar a gestão de seus bens imóveis a Miguel. Assim o faz, por via de contrato, no qual outorga poderes gerais a Miguel, de modo a extrair os melhores resultados financeiros na administração dos bens. Estipulou-se que, a cada operação de gestão que resultasse lucrativa, o outorgado teria direito à remuneração de 5% (cinco por cento) sobre a receita gerada.\n\nMiguel, então, decide vender um apartamento de Jorge, em nome deste, porque Maria fez uma oferta para pagamento de preço apenas 10% abaixo do mercado, colocando-se à disposição para o pagamento à vista, no valor de R$ 1.000.000,00 (um milhão de reais). Miguel, então, em nome de Jorge, firmou, com Maria, instrumento particular de compromisso de compra e venda, recebendo um sinal de R$ 20.000,00 (vinte mil reais). Ato contínuo, comunicou a Jorge acerca da transação finalizada, informando que irá transferir o valor da venda, com a dedução de sua remuneração, compensando os valores.\n\nRevoltado, Jorge esbraveja com Miguel, acusando-o de prometer a venda de um imóvel que não era para ser alienado, ressaltando que os poderes que lhe foram outorgados não abrangiam o direito de alienar imóveis.\n\nPediu-lhe que desfizesse o negócio, deixando claro que ele não tem poder para vender seus imóveis, uma vez que não tem interesse em se desfazer deles.\n\nMiguel aceita a crítica, comunicando que conseguiu desfazer a operação contratual com Maria, mas informou que lhe é devido o valor de 5% da venda (R$ 50.000,00), pelo esforço despendido, fazendo incidir a cláusula de remuneração. Afirma, ainda, que teve de devolver o sinal, em dobro, para Maria, totalizando R$ 40.000,00 (quarenta mil reais). Solicita, assim, o depósito de R$ 90.000,00 (noventa mil reais) em sua conta.\n\nIndignado, Jorge não efetua o pagamento, revogando os poderes concedidos a Miguel. Dias depois, recebe mandado de citação da 1ª Vara Cível da Comarca de Curitiba, para integrar o polo passivo da Ação de Cobrança movida por Miguel.\n\nNa qualidade de advogado(a) de Jorge, elabore a peça processual cabível para tutelar os interesses de seu cliente, indicando requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/638/199768_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A peça de defesa deve ser apresentada perante o juízo onde a ação foi distribuída, 1ª Vara Cível da Comarca de Curitiba (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)1a vara civel (?:da comarca )?de curitiba(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Qualificação do réu, Jorge (0,10), e do autor, Miguel (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Demonstrar a tempestividade da peça, oferecida dentro do prazo de 15 dias úteis (0,10), na forma do Art. 335 do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "4. Qualificar o contrato de mandato (0,50), na forma do Art. 653 do CC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "5. Demonstrar que os poderes gerais outorgados implicam apenas poderes de administração (0,50), nos termos do Art. 661, caput, do CC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "6. Destacar que para alienar os imóveis dependeria de procuração com poderes especiais e expressos (0,50), nos moldes do Art. 661, § 1º, do CC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "aceita": "(?:a venda dos imoveis|a alienacao (?:dos|de) imoveis) (?:exige|depende de) poderes especiais e expressos",
+          "motivo": "Exigência de poderes especiais e expressos para alienar.",
+          "citacao": "661,? § ?1o?,? do cc"
+        }
+      ]
+    },
+    {
+      "exige": "7. Apontar que o exercício exorbitante do mandato gera a ineficácia do ato em relação àquele em cujo nome foi praticado (0,40), na medida que não houve ratificação do ato praticado (0,20) na forma do Art. 662 do CC (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+      ]
+    },
+    {
+      "exige": "8. Asseverar que o mandante só tem o dever de pagar a remuneração ao mandatário nos limites do mandato conferido (0,50), como determina o Art. 675 ou o Art.676, ambos do CC (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "9. Indicar que não tem o dever de restituir o prejuízo pelo pagamento das arras em dobro (0,20), porque é do mandatário a obrigação de indenizar qualquer prejuízo causado por culpa sua (0,30), como preceitua o Art. 667, caput, do CC (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "10. Improcedência dos pedidos fixados na inicial (0,30), na forma do Art. 487, inciso I, do CPC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "11. Condenação em custas e/ou despesas processuais (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "12. Condenação em honorários de sucumbência (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "13. Protesto pela produção de provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "14. Local, data, nome e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Contestação",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

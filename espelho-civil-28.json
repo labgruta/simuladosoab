@@ -1,0 +1,176 @@
+{
+  "id": "28",
+  "versao": "2026-12-01.1",
+  "enunciado": "Julia dirigia seu veículo na Rua 001, na cidade do Rio de Janeiro, quando sofreu uma batida, na qual também se envolveu o veículo de Marcos. O acidente lhe gerou danos materiais estimados em R$ 40.000,00 (quarenta mil reais), equivalentes ao conserto de seu automóvel. Marcos, por sua vez, também teve parte de seu carro destruído, gastando R$ 30.000,00 (trinta mil reais) para o conserto.\n\nDiante do ocorrido, Julia pagou as custas pertinentes e ajuizou ação condenatória em face de Marcos, autuada sob o nº 11111111111 e distribuída para a 8ª Vara Cível da Comarca da Capital do Estado do Rio de Janeiro, com o objetivo de obter indenização pelo valor equivalente ao conserto de seu automóvel, alegando que Marcos teria sido responsável pelo acidente, por dirigir acima da velocidade permitida. Julia informou, em sua petição inicial, que não tinha interesse na designação de audiência de conciliação, inclusive porque já havia feito contato extrajudicial com Marcos, sem obter êxito nas negociações. Julia deu à causa o valor de R$ 1.000,00 (hum mil reais).\n\nMarcos recebeu a carta de citação do processo pelo correio, no qual fora dispensada a audiência inicial de conciliação, e procurou um advogado para representar seus interesses, dado que entende que a responsabilidade pelo acidente foi de Julia, que estava dirigindo embriagada, como atestou o boletim de ocorrência, e que ultrapassou o sinal vermelho. Entende que, no pior cenário, ambos concorreram para o acidente, porque, apesar de estar 5% acima do limite de velocidade, Julia teve maior responsabilidade, pelos motivos expostos.\n\nAproveitando a oportunidade, Marcos pretende obter de Julia indenização em valor equivalente ao que dispendeu pelo conserto do veículo. Marcos não tem interesse na realização de conciliação.\n\nNa qualidade de advogado(a) de Marcos, elabore a peça processual cabível para defender seus interesses, indicando seus requisitos e fundamentos, nos termos da legislação vigente. Considere que o aviso de recebimento da carta de citação de Marcos foi juntado aos autos no dia 04/02/2019 (segunda-feira), e que não há feriados no mês de fevereiro. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/631/374775_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. Petição endereçada à 8ª Vara Cível da Comarca da Capital do Estado do Rio de Janeiro (0,10), indicando o número da ação de origem (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)8a vara civel (?:da comarca )?da capital do (?:estado do )?rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Nomes de Marcos (0,10) e Julia (0,10) e qualificação, ou indicação de que as partes já estão qualificadas.",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Alegar a incorreção do valor da causa (0,20), nos termos do Art. 337, III, do CPC (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "4. Indicar que o valor da causa deve ser o proveito econômico pretendido (0,20), conforme o Art. 292, inciso V, do CPC (0,10)",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "5. Exposição dos fatos – explorar a dinâmica do acidente, indicando que Julia estava embriagada (0,10) e ultrapassou o sinal vermelho (0,10)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "6. Defender a ausência de responsabilidade pelo acidente, porque não praticou ilícito (0,50), segundo o Art. 927 OU o Art. 186, ambos do Código Civil (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "7. Imputar a Julia a responsabilidade exclusiva pelo acidente (0,50).",
+      "valores": [
+        0,
+        50
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "aceita": "julia (?:foi a unica responsavel|e a unica responsavel) pelo acidente",
+          "motivo": "Responsabilidade exclusiva de Julia."
+        }
+      ]
+    },
+    {
+      "exige": "8. Subsidiariamente, deve defender a responsabilidade concorrente de Julia (0,50), segundo o Art. 945 do Código Civil (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "9. Na reconvenção, diante da responsabilidade de Julia, demonstrar os prejuízos sofridos com o conserto de seu veículo (0,50), nos termos do Art. 944 do Código Civil. (0,10)",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "10. Requerer o acolhimento da preliminar (0,10) e a improcedência dos pedidos formulados por Julia (0,20)",
+      "valores": [
+        0,
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "11. Subsidiariamente, requerer a procedência parcial em razão da responsabilidade concorrente (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "12. Requerer a procedência do pedido reconvencional, para condenação da autora-reconvinda ao pagamento da indenização no valor de R$30.000,00 (0,20)",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "13. Condenação em custas (0,10) e honorários advocatícios (0,10) OU condenação nos ônus da sucumbência (0,20)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "14. Juntada das notas fiscais e comprovantes de pagamento dos R$30.000,00 (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "15. Juntada do boletim de ocorrência (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "16. Protesto pela produção das provas em direito admitidas (0,10)",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "17. Indicação de data dentro do prazo de 15 dias úteis a partir da juntada do AR relativo à carta de citação, ou seja, até 25/02/2019 (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "18. Indicação de valor da causa para a reconvenção (R$30.000,00) (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "19. Local, data (até 25/2/2019), assinatura do advogado e OAB (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Contestação com reconvenção",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

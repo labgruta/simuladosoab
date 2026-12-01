@@ -1,0 +1,171 @@
+{
+  "id": "42",
+  "versao": "2026-12-01.1",
+  "enunciado": "Elvira Freitas, aposentada, com 82 anos de idade, residente e domiciliada em Belo Horizonte, MG, celebrou contrato de empréstimo consignado com o Banco XYZ S.A., em uma agência localizada no bairro de Lourdes, na capital mineira, sendo informada de que os valores das prestações seriam descontados diretamente em seu benefício previdenciário. Posteriormente, tentou celebrar contrato de mútuo com outra instituição financeira, mas o crédito foi negado devido a um débito relativo ao contrato de cartão de crédito consignado, utilizado na função saque, com o Banco XYZ S.A.\n\nNesse momento, teve ciência de que, além do contrato de empréstimo consignado, houve a celebração do contrato de cartão de crédito com juros acima do primeiro contrato. Realmente, havia sacado quantia pecuniária, contudo acreditava ser fruto do empréstimo consignado. Inconformada, Elvira ingressou em Juízo contra o Banco XYZ S.A., sustentando que o requerido agiu de forma arbitrária e abusiva ao realizar a contratação de cartão de crédito consignado sem antes lhe esclarecer todos os pontos do contrato. Ela alegou a necessidade da revisão do contrato de crédito, com conversão do negócio jurídico para a modalidade de empréstimo consignado comum com juros menores. Além disso, sustentou sua condição de idosa e se tratar de um contrato de adesão, sendo a interpretação em seu favor.\n\nNo despacho da exordial, foram negados os benefícios da justiça gratuita à autora, não tendo sido oposto agravo de instrumento. Em contestação, o Banco alegou a validade do contrato e sua boa-fé subjetiva, visto que não teve a intenção de causar dano ao consumidor e sim, aumentar a linha de crédito. A sentença proferida pelo juízo de uma Vara Cível da Comarca de Belo Horizonte julgou improcedente o pedido da autora com o argumento da celebração válida do contrato e da falta de comprovação de dolo ou culpa da ré, condenando a autora à litigância de má-fé pelo Art. 80, inciso III, do CPC, visto que a intenção da autora era não pagar o valor total devido.\n\nNo que tange à alegação do contrato de adesão, o douto Juízo compreendeu a validade dos termos e da adesão da consumidora. Por conseguinte, a autora foi condenada ao pagamento dos ônus de sucumbência, sendo os honorários sucumbenciais fixados em 10% do valor da causa e multa de 5% do valor da causa devido à litigância de má-fé.\n\nA sentença foi publicada na segunda-feira, dia 14 de outubro de 2024, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) de Elvira, a peça processual cabível para a defesa dos interesses de sua cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. A peça processual deverá ser datada no último dia do prazo para a apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/645/1345564_OAB%2042%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A apelação deve ser dirigida ao Juízo de Direito da XX Vara Cível da Comarca de Belo Horizonte (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)xx vara civel (?:da comarca )?de belo horizonte(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Dirigir as razões ao Tribunal de Justiça de Minas Gerais (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "3. Nome e qualificação de Elvira (apelante) (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. Nome e qualificação do Banco XYZ (apelado) (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "5. Interposição no prazo de 15 dias úteis (0,10), na forma do Art. 1.003, § 5º, do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "o prazo para interpor a apelacao e de (?:15|quinze) dias uteis",
+          "motivo": "Prazo recursal em dias úteis."
+        }
+      ]
+    },
+    {
+      "exige": "6. Preparo (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "7. Intimação do apelado para a oferta de contrarrazões (0,20), na forma do Art. 1010, § 1º, do CPC (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "8. Prioridade na tramitação do recurso pelo fato da apelante ter 82 anos de idade (0,20), na forma do Art. 1.048, inciso I, do CPC, ou do Art. 3º, §2º, da Lei nº 10.741/2003 (0,10)",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "9. Exposição dos fatos (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "10. Violação ao Dever de Informação (0,30) conforme estabelecido no Art. 6º, inciso III, ou Art. 54-D, inciso I, ambos do CDC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "11. Violação à Boa-Fé Objetiva (0,30), conforme estabelecido no Art. 51, inciso IV, ou no Art. 4º, inciso III, ambos do CDC, ou no Art. 113 ou no Art. 422, ambos do Código Civil (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "12. Consideração de ser a consumidora ou mutuária pessoa idosa (0,40), aplicando-se o disposto no Art. 2º da Lei nº 10.741/2003 (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "13. Alegação de ser contrato de adesão (0,30), devendo ser adotada a interpretação mais favorável ao aderente/consumidor (0,20), nos termos do Art. 47 do CDC ou do Art. 423 do CC (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        40,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "14. Não ocorrência da Litigância de Má-Fé (0,30), não se aplicando o Art. 80, inciso III, do CPC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "15. Pedido de Conhecimento do Recurso (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "16. Pedido de provimento do recurso para reforma da sentença (0,20), para revisão do contrato de cartão de crédito consignado para empréstimo consignado (0,30)",
+      "valores": [
+        0,
+        20,
+        30,
+        50
+      ]
+    },
+    {
+      "exige": "17. Revogação ou reforma da condenação por Litigância de Má-fé (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "18. Condenação do recorrido do ônus de sucumbência ou ao pagamento das custas e dos honorários advocatícios (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "19. Local, data (04/11/2024), assinatura e OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Apelação cível",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

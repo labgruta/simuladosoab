@@ -1,0 +1,176 @@
+{
+  "id": "43",
+  "versao": "2026-12-01.1",
+  "enunciado": "Gabriela foi aprovada em um processo de seleção para trabalhar na cidade de São Paulo e passou a procurar um imóvel para morar. Após algumas semanas de busca, encontrou o imóvel situado na Rua Margarida, no bairro de Vila Madalena, de propriedade de Ricardo.\n\nGabriela entrou em contato com o proprietário e, após agendar uma visita ao imóvel, apresentou uma proposta.\n\nO contrato de locação por 30 (trinta) meses foi firmado em julho de 2022, no valor de R$ 4.000,00 (quatro mil reais), tendo sido prorrogado de forma automática ao fim do prazo determinado. O valor do aluguel não foi alterado desde o início do contrato.\n\nQuando da contratação, Gabriela contou com seu cunhado como fiador, apresentando a garantia exigida por Ricardo. Como, um ano depois, o relacionamento de sua irmã terminou, seu ex-cunhado pediu a exoneração da fiança, o que foi aceito por Ricardo. No mesmo momento, Gabriela apresentou a possibilidade de realizar um seguro fiança em substituição ao fiador, mas Ricardo, o proprietário, afirmou não ser necessário.\n\nDurante todo o período, Gabriela seguiu pagando o aluguel na data de vencimento, guardando todos os comprovantes.\n\nEm julho de 2025, Gabriela foi surpreendida com sua citação em uma ação de despejo promovida por Ricardo, tramitando na 3ª Vara Cível da Comarca de São Paulo, sob o fundamento de que necessitava do imóvel para uso residencial de seu filho mais velho, Ronaldo. Gabriela estranhou o fato já que Ricardo sempre falava dos filhos com muito orgulho e alardeava que todos já tinham adquirido mais de um imóvel residencial.\n\nAlegou também que Gabriela não havia apresentado nova garantia quando da saída do fiador e que não havia quitado os aluguéis dos últimos três meses. Ricardo ainda apresentou requerimento para a concessão de liminar de retomada do imóvel diante da inadimplência dos aluguéis. Por fim, informou o valor da causa no total de R$ 100.000,00 (cem mil reais).\n\nA petição inicial da ação de despejo foi apresentada desprovida de qualquer documento, não tendo sido apreciado o pedido de liminar.\n\nIndignada, Gabriela recorreu a você, como advogado(a), para auxiliá-la.\n\nConsiderando as informações expostas, elabore, na qualidade de advogado(a) de Gabriela, a peça processual cabível para a defesa dos interesses de sua cliente, indicando seus requisitos e fundamentos, com base na legislação vigente. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/646/1502576_OAB%2043%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL_2.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A contestação deve ser encaminhada para a 3ª Vara Cível da Comarca de São Paulo/SP (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)3a vara civel (?:da comarca )?de sao paulo(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Indicação da ré, Gabriela (0,10) e do autor Ricardo (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Tempestividade – contestação apresentada dentro do prazo de 15 (quinze) dias (0,10), com base no Art. 335 do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "4. Exposição dos fatos (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "5A. Impugnação/Incorreção do valor da causa (0,20), com base no Art. 293 ou Art. 337, inciso III, ambos do CPC (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "5B. Em ação de despejo, o valor da causa deve ser referente a 12 (doze) vezes o aluguel ou R$48.000,00 (quarenta e oito mil reais) (0,20), conforme o Art. 58, inciso III, da Lei no 8.245/91 (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "6. Impugnação do pedido de desocupação liminar do imóvel, pois a locatária possui todos os comprovantes de pagamento dos alugueres, não ocorrendo a inadimplência alegada (0,20), portanto não configurada a hipótese do Art. 59, §1º, inciso IX, da Lei no 8.245/1991 (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "7. Alegação de inépcia da inicial (0,20), na forma do Art. 330, §1º, ou Art. 337, inciso IV, ambos do CPC (0,10). OU Ausência de documentos essenciais para a propositura da ação (0,20), na forma do Art. 320 do CPC (0,10).",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "8. Ausência de prova do fato constitutivo do direito do autor, pois não foi apresentado o documento comprovando que o filho do proprietário necessita do imóvel ou que não possui imóvel residencial, já que a inicial veio desacompanhada de documentos (0,50), conforme exigiria o Art. 47, §1º, alínea b, da Lei no 8.245/1991, alegado pelo autor (0,10).",
+      "valores": [
+        0,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "9. A locatária apresenta os comprovantes de pagamento de todos os alugueres, dentro do prazo, não restando configurada a inadimplência alegada (0,60), não subsistindo a hipótese do Art. 9, inciso III, da Lei no 8.245/1991 (0,10).",
+      "valores": [
+        0,
+        60,
+        70
+      ]
+    },
+    {
+      "exige": "10. Argumentar que a ausência da fiança foi consentida, pelo que não é motivo da decretação do despejo (0,30), na forma do Art. 422 do Código Civil (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "11. Alegar litigância de má fé, uma vez que o locador havia dispensado a substituição de garantia e fundamentou o despejo pela ausência de garantias (0,10), na forma do Art. 80, inciso II ou inciso V, do CPC. (0,10)",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "12. Indeferimento da liminar de desocupação do imóvel (0,30).",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "13. Alteração do valor da causa para que faça constar o valor correto (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "14. Improcedência dos pedidos (0,30).",
+      "valores": [
+        0,
+        30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "aceita": "requer a improcedencia (?:dos pedidos de despejo e cobranca|dos pedidos formulados pelo autor)",
+          "motivo": "Improcedência dos pedidos do autor."
+        }
+      ]
+    },
+    {
+      "exige": "15. Condenação por litigância de má fé (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "16. Produção de provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "17. Condenação da parte autora em custas (0,10) e honorários de sucumbência (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "18. Local, data, assinatura, OAB (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Contestação",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

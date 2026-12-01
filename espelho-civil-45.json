@@ -1,0 +1,170 @@
+{
+  "id": "45",
+  "versao": "2026-12-01.1",
+  "enunciado": "Sandoval, residente em Aracaju, SE, 57 anos, solteiro e sem filhos, é portador de grave enfermidade neurológica, que se agravou após ele ter sofrido um acidente de carro, em razão do qual permaneceu em coma por dez dias. Ele foi aposentado por invalidez, recebendo mensalmente o benefício previdenciário do INSS, e contava, ainda, com uma renda decorrente do aluguel de imóvel de sua propriedade.\n\nAtualmente, Sandoval conta apenas com sua mãe, de 89 anos, e com seu irmão Marcelo, de 61 anos. Sua mãe, em virtude da idade avançada, não possui condições de administrar sequer a própria rotina, sendo, inclusive, auxiliada por Marcelo nas tarefas diárias, circunstância que evidencia a impossibilidade de assumir a gestão dos interesses do filho enfermo.\n\nDiante do agravamento da condição clínica de Sandoval, Marcelo buscou uma avaliação médica especializada, cujo laudo atestou que o irmão não possui discernimento para a prática de quaisquer atos da vida civil, em razão de quadro de demência avançada, intensificada pelo acidente automobilístico.\n\nMarcelo ficou preocupado com a administração do patrimônio do irmão e com a necessidade de evitar prejuízos decorrentes do recebimento do benefício previdenciário e dos aluguéis, já que antes do acidente Sandoval ia pessoal e mensalmente receber o benefício e o aluguel, usando esses valores para o seu tramento. Por isso, procurou você, na condição de advogado(a), com a intenção de assumir legalmente a gestão dos bens e interesses de Sandoval o quanto antes, com a finalidade de gerir o patrimônio e evitar os prejuízos oriundos do agravamento da doença.\n\nNa condição de advogado(a) de Marcelo, elabore a peça processual cabível e mais adequada para a tutela integral de todos os pedidos. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/648/131539_OAB%2045%20-%20PADR%c3%83O%20DE%20RESPOSTA%20-%20B002%20-%20DIREITO%20CIVIL%20-%20NOVO%20FORMATO.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A peça deve ser endereçada ao Juízo da ___Vara Cível, Família ou Órfãos e Sucessões da Comarca da Aracaju, SE (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara (?:civel|de familia|de orfaos e sucessoes) (?:da comarca )?de aracaju(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Nome e qualificação das partes: Marcelo (autor) (0,10) e Sandoval (réu) (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Exposição dos fatos (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. Competência do Foro do domicílio do réu em Aracaju/SE (0,10), nos termos do Art. 46 do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "5. Indicar que Marcelo é parte legítima, irmão do réu, em razão da impossibilidade da mãe (0,40), nos termos do Art. 747 do CPC e/ou do Art. 1.775, §3º, do Código Civil. (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "6. Demonstrar que Sandoval é incapaz (0,50), pois não pode exprimir sua vontade para a prática dos atos da vida civil (0,30), na forma do Art. 4° Inciso III ou do Art. 1.767, Inciso I, ambos do Código Civil (0,10)",
+      "valores": [
+        0,
+        50,
+        60,
+        80,
+        90
+      ]
+    },
+    {
+      "exige": "7. Juntar o laudo médico (0,30) para atender à exigência do Art. 750 do CPC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "8. Cabimento da Tutela da Urgência para a nomeação de Curador Provisório (0,30), nos termos do Art. 300 ou do Art. 749, ambos do CPC (0,10), demonstrando os requisitos:",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "8.1. A probabilidade de direito (0,20), ante a incapacidade de Sandoval.",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "8.2. O perigo de dano (0,20), pois Sandoval recebe o benefício do INSS e/ou aufere renda com aluguel de um imóvel de sua propriedade (0,10)",
+      "valores": [
+        0,
+        20,
+        30
+      ]
+    },
+    {
+      "exige": "9. Comprovação de recolhimento de custas ou pedido de recolhimento posterior (0,10)",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "10. Concessão da tutela de urgência para a nomeação de curador provisório (0,20).",
+      "valores": [
+        0,
+        20
+      ]
+    },
+    {
+      "exige": "11. Citação do curatelado ou interditando ou requerido para comparecer em Juízo com a finalidade da entrevista (0,30), nos termos do Art. 751 do CPC (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "12. Intimação do Ministério Público (0,10), nos termos do Art. 752, parágrafo primeiro ou Art. 178, inciso II, ambos do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "requer a intimacao do ministerio publico",
+          "motivo": "Pedido de intimação do Ministério Público."
+        }
+      ]
+    },
+    {
+      "exige": "13. Produção de Provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "14. Procedência do pedido para decretar a interdição ou a curatela com a nomeação de curador (0,40), nos termos do Art. 755, inciso I, do CPC (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "15. Valor da Causa... (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "16. Local..., Data..., Advogado(a)..., OAB nº... (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial com tutela de urgência",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

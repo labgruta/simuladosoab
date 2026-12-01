@@ -1,11 +1,11 @@
 {
-  // Worker só de arquivos estáticos: o Cloudflare serve os arquivos desta pasta liberados no
-  // .assetsignore (lista de permissão: o que não está lá não é publicado).
   "name": "simuladosoab",
+  "main": "worker.mjs",
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": ".",
-    // Endereço inexistente responde 404 com a página 404.html.
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/redacao/*"],
     "not_found_handling": "404-page"
   }
 }

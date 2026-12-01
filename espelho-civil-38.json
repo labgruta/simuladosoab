@@ -1,0 +1,162 @@
+{
+  "id": "38",
+  "versao": "2026-12-01.1",
+  "enunciado": "Aurora Rosa, jornalista, domiciliada em São Paulo, é casada com Solano e costumam compartilhar entre eles, conteúdos diversos por meio de plataformas digitais, inclusive fotos e vídeos íntimos, que ficavam armazenados em seus dispositivos.\n\nDevido ao furto do seu celular, registrado em boletim de ocorrência, Aurora entrou em contato com a operadora do serviço móvel, dois dias depois ao ocorrido, para solicitar o bloqueio do seu aparelho, o que foi imediatamente atendido.\n\nApesar da sua rotina ter sido alterada pela perda do celular, o que a fazia sentir-se insegura com a possível utilização do material íntimo nele contido, Aurora imaginava que o problema estava resolvido. Para sua tristeza, foi surpreendida com mensagens enviadas por seus amigos, informando que seus vídeos e fotos estavam disponíveis em sites eróticos, localizados a partir de simples pesquisa por meio da Web Busca, cujo serviço é fornecido pela empresa Web Brasil Internet Ltda., situada em São Paulo.\n\nDiante disso, Aurora notificou judicialmente a Web Brasil, explicando detalhadamente o que ocorreu, identificando o material, fornecendo o localizador URL das páginas e solicitando a indisponibilização do conteúdo infringente pelo provedor. No entanto, apesar da notificação realizada por Aurora, nenhuma providência havia sido tomada pelo provedor para a retirada do conteúdo ilícito.\n\nRegistre-se, ainda, que a recusa injustificada do provedor em atender a notificação judicial e promover a remoção do conteúdo ilícito, causou prejuízos materiais à Aurora que teve um contrato de assessoria de imprensa no valor de R$ 85.000,00 cancelado e, diante da rapidez com que as informações circulam no ambiente digital, teme que esta situação possa afetar ainda mais a sua atividade profissional.\n\nEm virtude da medida judicial já adotada, Aurora não demonstra interesse em participar de qualquer outra tentativa conciliatória.\n\nInconformada, Aurora procura você, na qualidade de advogado(a), para propor a medida judicial adequada para a defesa dos seus interesses.\n\nRedija a peça processual adequada para a remoção do conteúdo prejudicial à imagem de sua cliente, abordando todos os aspectos de direito material e processual pertinentes. (Valor: 5,00)",
+  "fonte": "https://oab.fgv.br/arq/641/628224_OAB%20XXXVIII%20-%20CNS22%20-%20GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "quesitos": [
+    {
+      "exige": "1. A peça processual deve ser direcionada ao Juízo da __Vara Cível da Comarca de São Paulo (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?de sao paulo(?: ?[/,-] ?[a-z]{2})?",
+          "motivo": "Destinatário indicado no endereçamento.",
+          "zona": "inicio"
+        }
+      ]
+    },
+    {
+      "exige": "2. Autor: Aurora Rosa, jornalista, (qualificação) (0,10); réu: Web Brasil Internet Ltda. (qualificação) (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "3. Exposição dos fatos (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "4. Qualificar a utilização da Lei nº 12.965/14, em virtude da violação da intimidade decorrente da divulgação de imagens e vídeos íntimos na internet sem a autorização de seus participantes (0,40).",
+      "valores": [
+        0,
+        40
+      ]
+    },
+    {
+      "exige": "5. Demonstrar o descumprimento do dever legal de, após o recebimento de notificação judicial, promover a indisponibilização do conteúdo virtual (0,40), na forma do Art. 21, caput, da Lei nº 12.965/14 (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "6. Demonstrar que a autora cumpriu a exigência legal de identificação de forma clara e específica do conteúdo apontado como infringente, a permitir a localização do material (0,40), nos termos do Art. 21, parágrafo único, da Lei nº 12.965/14) (0,10).",
+      "valores": [
+        0,
+        40,
+        50
+      ]
+    },
+    {
+      "exige": "7. Identificar que o réu possui responsabilidade subsidiária (0,30).",
+      "valores": [
+        0,
+        30
+      ]
+    },
+    {
+      "exige": "8. A recusa injustificada em retirar o conteúdo ilícito após a notificação judicial gera o dever de indenizar o dano decorrente da divulgação do material privado (0,30), nos termos do Art. 21, caput, da Lei nº 12.965/14 (0,10).",
+      "valores": [
+        0,
+        30,
+        40
+      ]
+    },
+    {
+      "exige": "9. Cabimento de tutela de urgência antecipada (0,20), pois presentes a probabilidade do direito (0,15) e o perigo de dano (0,15), segundo o Art. 300, caput, do CPC, ou o Art. 19, § 4º, da Lei nº 12.965/14 (0,10).",
+      "valores": [
+        0,
+        20,
+        30,
+        35,
+        45,
+        50,
+        60
+      ]
+    },
+    {
+      "exige": "10. A concessão da tutela de urgência antecipada para a remoção do conteúdo ilícito (0,40).",
+      "valores": [
+        0,
+        40
+      ]
+    },
+    {
+      "exige": "11. A procedência do pedido para condenar a ré a remover definitivamente o conteúdo virtual contido nos sites indicados pela autora (0,40).",
+      "valores": [
+        0,
+        40
+      ]
+    },
+    {
+      "exige": "12. A procedência do pedido para condenar a ré ao pagamento de indenização por danos materiais no valor de R$85.000,00 (0,40).",
+      "valores": [
+        0,
+        40
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "aceita": "requer a condenacao da re ao pagamento de (?:r\\$ ?)?85\\.?000(?:,00)? (?:reais )?a titulo de danos materiais",
+          "motivo": "Pedido de reparação material pelo valor do espelho."
+        }
+      ]
+    },
+    {
+      "exige": "13. A condenação do réu ao pagamento dos ônus sucumbenciais (0,20) ou condenação da ré ao ressarcimento das custas (0,10) e honorários advocatícios (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "14. Indicação do desinteresse na realização da audiência de conciliação ou de mediação (0,10), segundo o Art. 319, inciso VII, ou Art. 334, § 5º, ambos do CPC (0,10).",
+      "valores": [
+        0,
+        10,
+        20
+      ]
+    },
+    {
+      "exige": "15. Requerimento de produção de provas (0,10).",
+      "valores": [
+        0,
+        10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
+          "motivo": "Requerimento expresso de provas."
+        }
+      ]
+    },
+    {
+      "exige": "16. Valor da causa: R$85.000,00 (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    },
+    {
+      "exige": "17. Local..., Data..., Advogado(a)..., OAB nº... (0,10).",
+      "valores": [
+        0,
+        10
+      ]
+    }
+  ],
+  "peca": "Petição inicial com tutela de urgência",
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+}

@@ -400,3 +400,17 @@ a.btn { display: inline-block; text-decoration: none; }
   .fase-btn small { font-size: .74rem; }
   .f2-cab, .f2-txt { padding-left: 14px; padding-right: 14px; }
 }
+
+/* Redação livre e conferência do espelho */
+.redigir textarea { width:100%; resize:vertical; padding:1em; line-height:1.6; }
+.redigir textarea, .redigir select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; }
+.redigir select { padding:.4em; max-width:100%; }
+.redigir .card { margin-block:1rem; }
+.redigir #relatorio section { padding-block:1rem; border-top:1px solid var(--line); }
+.redigir #relatorio { overflow-wrap:anywhere; }
+.redigir details { margin-block:1rem; }
+.redigir details p { white-space:pre-wrap; }
+.redigir blockquote { margin-inline:0; padding-inline-start:1em; border-left:3px solid var(--line); }
+
+#fases { grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); }
+#fases a { text-decoration:none; }
