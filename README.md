@@ -4,7 +4,7 @@ Simulador online da 1ª fase do Exame de Ordem, com as questões oficiais de 46 
 
 ## 1ª fase: simulados
 
-- 3.662 questões nos sorteios, em 20 matérias.
+- 3.656 questões nos sorteios, em 20 matérias.
 - Escolha até 3 matérias, ou use os botões de grupo: todas as matérias (prova completa na proporção da OAB), Estatuto da OAB e Código de Ética, mais recorrentes, recorrência média, menos recorrentes.
 - Simulados de 10, 20, 40 ou 80 questões, com questões de todas as provas, do XXIII Exame em diante ou só do formato atual (38º em diante).
 - Opção "só temas mais recorrentes": usa apenas questões dos assuntos que mais caíram em cada matéria.
@@ -21,7 +21,7 @@ Simulador online da 1ª fase do Exame de Ordem, com as questões oficiais de 46 
 Na tela inicial, o botão "2ª fase" (ou o endereço `#segunda-fase`) abre o treino de identificação da peça. Na prova, peça inadequada zera a nota da peça (edital do 48º Exame, item 4.2.6), e a peça é aferida pelo nome junto com o fundamento legal (item 4.2.6.1).
 
 - 7 peças: inicial, inicial com tutela de urgência, contestação, contestação com reconvenção, agravo de instrumento, apelação e recurso especial.
-- Banco de 10 casos (`pecas.json`), com texto próprio e a situação jurídica e a peça dos padrões de resposta oficiais do XXV, XXVIII, XXX, XXXVI, XXXVIII, 42º, 43º, 44º, 45º e 47º Exames, cada um com gabarito, explicação e nota de conferência com a lei vigente (1/12/2026). O 46º (embargos de terceiro) fica de fora por não estar entre as 7 peças.
+- Banco de 17 casos (`pecas.json`), com texto próprio e a situação jurídica e a peça dos padrões de resposta oficiais do XXV, XXVI, XXVIII, XXX, XXXII, XXXIII, XXXIV, XXXV, XXXVI, XXXVIII, 40º, 41º, 42º, 43º, 44º, 45º e 47º Exames, cada um com gabarito, explicação e nota de conferência com a lei vigente (1/12/2026). O 46º (embargos de terceiro) fica de fora por não estar entre as 7 peças.
 - Resposta por múltipla escolha ou por extenso (o reconhecedor mostra na hora a peça que entendeu) e fundamento opcional (os artigos citados são lidos e conferidos).
 - Correção em três níveis: peça correta; mesma peça com ou sem o pedido a mais (tutela de urgência, reconvenção); peça inadequada. Mostra o gabarito, os artigos acertados e os que faltaram e a conferência com a lei atual.
 - "Colar caso": treina com qualquer enunciado, informando a peça do gabarito oficial (o site não consulta ninguém para corrigir).

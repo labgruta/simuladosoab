@@ -68,9 +68,9 @@
     const tem = (re) => re.test(t);
     if (tem(/ contrarrazo(es|ao)? | contrarrazoes /)) return { tipo: "inadequada", nome: "Contrarrazões" };
     if (tem(/ replica | impugnacao a contestacao /)) return { tipo: "inadequada", nome: "Réplica" };
+    if (tem(/ aresp | agravo (interno|regimental|retido|em recurso|em resp|nos proprios autos) /)) return { tipo: "inadequada", nome: "Agravo interno ou em recurso especial" };
     if (tem(/ recurso especial | resp | r esp | rec esp | rec especial /)) return { tipo: "peca", id: "resp" };
     if (tem(/ agravo de instrumento | agravo instrumental /)) return { tipo: "peca", id: "agravo" };
-    if (tem(/ agravo (interno|regimental|retido|em recurso|nos proprios autos) /)) return { tipo: "inadequada", nome: "Agravo interno ou em recurso especial" };
     if (tem(/ agravo /)) return { tipo: "especificar", qual: "agravo" };
     if (tem(/ apelacao | apelo /)) return { tipo: "peca", id: "apelacao" };
     if (tem(/ reconvencao | reconvencional /)) return { tipo: "peca", id: "contestacao-reconvencao" };
@@ -177,7 +177,7 @@
     } else if (resposta.tipo === "peca" && MESMA_PECA[g] === resposta.id) {
       nivel = "parcial";
       const textos = {
-        "inicial-tutela": ["Peça certa, mas incompleta", "É uma petição inicial, como no gabarito, mas faltou o pedido de tutela de urgência. Na prova, você perderia só os pontos desse pedido."],
+        "inicial-tutela": ["Peça certa, mas incompleta", "É uma petição inicial, como no gabarito, mas faltou o pedido de tutela de urgência. Consulte no espelho os itens atribuídos ao pedido e à sua fundamentação."],
         "inicial": ["Peça certa, com pedido a mais", "É uma petição inicial, como no gabarito, mas o caso não pede tutela de urgência. O pedido a mais não pontua."],
         "contestacao-reconvencao": ["Peça certa, mas incompleta", "A contestação está certa, mas faltou a reconvenção (art. 343 do CPC). Na prova, o pedido do réu contra o autor ficaria sem pontuação."],
         "contestacao": ["Peça certa, com pedido a mais", "A contestação está certa, mas não havia pedido próprio do réu contra o autor que justificasse reconvenção. A reconvenção não pontua."],
@@ -454,7 +454,7 @@
       el("div", { class: "f2-selo" }, el("span", { class: "f2-ico", "aria-hidden": "true", text: icone }), el("h2", { text: res.titulo })),
       el("p", { text: res.detalhe }),
       el("div", { class: "f2-bloco" },
-        el("h3", { text: caso.fonte === "banco" ? "Gabarito (padrão oficial)" : "Gabarito oficial informado" }),
+        el("h3", { text: caso.fonte === "banco" ? "Gabarito do caso adaptado" : "Gabarito oficial informado" }),
         el("p", {}, el("strong", { text: "Peça: " }), PECA[gab.peca].nome),
         el("p", {}, el("strong", { text: "Fundamento: " }), essenciais.map(grupoTexto).join("; ") + "."),
         gab.explicacao ? el("p", { text: gab.explicacao }) : null,
