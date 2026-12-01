@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulados OAB</title>
-<meta name="description" content="Simulador da 1ª fase da OAB com questões oficiais de 46 provas, filtradas por matéria.">
+<meta name="description" content="Simulador da 1ª fase da OAB com questões oficiais de 46 provas, filtradas por matéria, e treino da peça cabível da 2ª fase (Direito Civil).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M16 6v20M9 11h14M9 11l-3 7h6zM23 11l-3 7h6z' stroke='%23f2c14e' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="tema.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -34,6 +34,11 @@
 </header>
 
 <main class="wrap">
+  <nav class="fases" id="fases" aria-label="Fase do exame">
+    <button type="button" class="fase-btn" data-fase="1" aria-pressed="true"><strong>1ª fase</strong><small>Prova objetiva</small></button>
+    <button type="button" class="fase-btn" data-fase="2" aria-pressed="false"><strong>2ª fase</strong><small>Peça cabível · Direito Civil</small></button>
+  </nav>
+
   <!-- CONFIGURAÇÃO -->
   <section id="view-setup" class="view">
     <div id="resume" class="card resume" hidden>
@@ -246,10 +251,107 @@
       <div id="review" class="review"></div>
     </div>
   </section>
+
+  <!-- 2ª FASE: PEÇA CABÍVEL -->
+  <section id="view-fase2" class="view" hidden>
+    <div class="intro">
+      <h1>Qual é a peça cabível?</h1>
+      <p class="muted">2ª fase, Direito Civil. Leia o caso no formato do caderno da FGV e indique a peça, com o fundamento legal se quiser. Na prova, peça inadequada zera a nota da peça (item 4.2.6 do edital).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head f2-head">
+        <h2>Caso</h2>
+        <div class="chips" role="group" aria-label="Origem do caso">
+          <button type="button" class="chip" data-f2fonte="banco" aria-pressed="true">Banco de casos</button>
+          <button type="button" class="chip" data-f2fonte="colado" aria-pressed="false">Colar caso</button>
+        </div>
+      </div>
+      <div id="f2Banco">
+        <div class="f2-nav">
+          <span class="f2-contador" id="f2Contador">Carregando casos…</span>
+          <span class="f2-esp"></span>
+          <button type="button" class="btn ghost small" id="f2Ant" aria-label="Caso anterior">←</button>
+          <button type="button" class="btn ghost small" id="f2Sortear">Sortear</button>
+          <button type="button" class="btn ghost small" id="f2Prox" aria-label="Próximo caso">→</button>
+        </div>
+        <div class="f2-pontos" id="f2Pontos" role="group" aria-label="Casos do banco"></div>
+        <p class="muted small">Cada caso segue a situação jurídica e a peça do padrão de resposta oficial de uma prova real, com texto próprio. A prova de origem aparece na correção. “Sortear” prioriza os casos que você ainda não fez.</p>
+      </div>
+      <form id="f2Colar" class="f2-colar" hidden novalidate>
+        <label class="field" for="f2ColarTexto"><span>Enunciado do caso: cole o caso inteiro, com o comando (“elabore a peça processual cabível…”)</span></label>
+        <textarea id="f2ColarTexto" rows="8"></textarea>
+        <div class="grid2">
+          <label class="field"><span>Peça do gabarito oficial</span><select id="f2ColarPeca"></select></label>
+          <label class="field"><span>Prova de origem (opcional)</span><input type="text" id="f2ColarOrigem" placeholder="ex.: 47º Exame"></label>
+        </div>
+        <label class="field"><span>Fundamento do gabarito (opcional)</span><input type="text" id="f2ColarFund" placeholder="ex.: arts. 319 e 320 do CPC; art. 12 do CDC"></label>
+        <p class="muted small">O site não consulta ninguém para corrigir, por isso a peça do gabarito é obrigatória. O caso fica salvo só neste navegador.</p>
+        <div class="row gap wrap-row">
+          <button type="submit" class="btn primary">Usar este caso</button>
+          <span class="warn small" id="f2ColarAviso" role="alert"></span>
+        </div>
+        <label class="field" id="f2SalvosBox" hidden><span>Seus casos colados</span><select id="f2Salvos"></select></label>
+      </form>
+    </div>
+
+    <article class="card f2-caderno" id="f2Caderno" aria-label="Enunciado do caso">
+      <div class="f2-cab"><span>Prova prático-profissional – Direito Civil</span><span id="f2CabOrigem">Banco de casos</span></div>
+      <h2 class="f2-titulo">PEÇA PRÁTICO-PROFISSIONAL</h2>
+      <div class="f2-txt" id="f2Texto"><p class="muted">Carregando caso…</p></div>
+      <p class="f2-obs">Obs.: a peça deve abranger todos os fundamentos de Direito que possam ser utilizados para dar respaldo à pretensão. A simples menção ou transcrição do dispositivo legal não confere pontuação.</p>
+    </article>
+
+    <div class="card f2-resposta">
+      <div class="card-head f2-head">
+        <h2 id="f2TitResp">Sua resposta</h2>
+        <div class="chips" role="group" aria-label="Como responder">
+          <button type="button" class="chip" data-f2modo="escolha" aria-pressed="true">Múltipla escolha</button>
+          <button type="button" class="chip" data-f2modo="extenso" aria-pressed="false">Por extenso</button>
+        </div>
+      </div>
+      <fieldset id="f2Escolha" class="f2-opcoes"><legend class="muted small">Marque a peça cabível</legend></fieldset>
+      <div id="f2Extenso" hidden>
+        <label class="field"><span>Nome da peça</span><input type="text" id="f2ExtensoTxt" class="f2-caneta" autocomplete="off" spellcheck="false" placeholder="ex.: recurso de apelação"></label>
+        <p class="f2-lido" id="f2ExtensoLido" aria-live="polite"></p>
+      </div>
+      <label class="field"><span>Fundamento legal (opcional). Ex.: art. 1.009 do CPC; arts. 335 e 343 do CPC</span><input type="text" id="f2Fund" class="f2-caneta" autocomplete="off" spellcheck="false" placeholder="art. … do CPC"></label>
+      <p class="f2-lido" id="f2FundLido" aria-live="polite"></p>
+      <div class="row gap wrap-row">
+        <button type="button" class="btn primary" id="f2Corrigir" disabled>Corrigir</button>
+        <span class="warn small" id="f2Aviso" role="alert"></span>
+      </div>
+    </div>
+
+    <section class="card f2-correcao" id="f2Correcao" hidden tabindex="-1" aria-live="polite"></section>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Seu desempenho na 2ª fase</h2>
+        <button type="button" class="btn ghost small" id="f2Limpar" hidden>Limpar</button>
+      </div>
+      <p class="muted small">Acertos por peça do gabarito. Parcial é a mesma peça com ou sem o pedido a mais (tutela de urgência ou reconvenção).</p>
+      <div class="bars" id="f2Barras"></div>
+      <h3 class="f2-sub">Confusões mais comuns</h3>
+      <p class="muted small">Peça do gabarito × peça que você indicou.</p>
+      <ul class="f2-confusoes" id="f2Confusoes"></ul>
+    </div>
+
+    <details class="card f2-atualiz">
+      <summary><strong>Atualizações legais usadas na correção</strong> <span class="muted small" id="f2Conferido"></span></summary>
+      <pre class="f2-pre" id="f2Atualiz"></pre>
+    </details>
+
+    <footer class="foot muted small">
+      <p>Peças do treino: inicial, inicial com tutela de urgência, contestação, contestação com reconvenção, agravo de instrumento, apelação e recurso especial. Os casos do banco têm texto próprio, com a situação jurídica e a peça dos padrões de resposta oficiais da OAB/FGV, e foram conferidos com a lei vigente.</p>
+      <p><a href="privacidade">Política de privacidade</a> · Seus dados ficam só neste navegador. Sem cookies e sem rastreadores.</p>
+    </footer>
+  </section>
 </main>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="pdf.js"></script>
 <script src="app.js"></script>
+<script src="fase2.js"></script>
 </body>
 </html>

@@ -92,7 +92,8 @@ function toast(msg) {
   toast._t = setTimeout(() => { t.hidden = true; }, 2600);
 }
 function show(view) {
-  for (const v of ["setup", "quiz", "result"]) $(`#view-${v}`).hidden = v !== view;
+  for (const v of ["setup", "quiz", "result", "fase2"]) $(`#view-${v}`).hidden = v !== view;
+  $("#fases").hidden = view !== "setup" && view !== "fase2"; // a troca de fase só aparece nas telas iniciais
   window.scrollTo({ top: 0 });
 }
 async function loadSubject(id) {
@@ -763,6 +764,7 @@ function renderResume() {
   box.hidden = false;
 }
 function goHome() {
+  if (window.SegundaFase && window.SegundaFase.ativa()) { window.SegundaFase.abrir(); return; } // 2ª fase (fase2.js)
   if (!$("#view-quiz").hidden && session) {
     saveSession();
     stopTimer();
