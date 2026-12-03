@@ -1,8 +1,27 @@
 {
   "id": "47",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Napoleão celebrou contrato de compra e venda de um automóvel zero-quilômetro da marca Botus, fabricado pela Botus Automóveis do Brasil Ltda., e vendido pela concessionária Carros Bons Ltda. Ficou estabelecido que o comprador pagaria o valor de R$ 120.000,00 à vista, na véspera da data prevista para a entrega do automóvel, o que foi rigorosamente cumprido por Napoleão.\n\nNo mesmo dia em que retirou o veículo da concessionária, Napoleão o conduziu por uma movimentada via da cidade do Rio de Janeiro (RJ), onde mora, de forma diligente e em velocidade compatível com os limites previstos. Todavia, ao pisar no freio visando parar em um sinal de trânsito, o automóvel não reduziu a velocidade. Em razão disso, Napoleão, ao empreender manobra evasiva para não atropelar um pedestre, veio a colidir contra um poste, causando danos de média monta ao veículo.\n\nApós o evento, o automóvel de Napoleão foi levado para a concessionária Carros Bons Ltda. Lá, constatou- se que, em razão de falha no software que comanda a central eletrônica, ocasionada por erro na montagem do veículo na fábrica, os freios não funcionaram, sendo essa a razão pela qual Napoleão não logrou êxito em parar o automóvel.\n\nO conserto do veículo demorou três semanas, custou R$ 20.000,00 e 90% do valor foi pago pela seguradora Seguro Bom, nos termos do seguro contratado por Napoleão para cobrir os eventos referentes a danos materiais em favor do próprio segurado e de terceiros. Em que pese o fato de o reparo ter sido efetuado de forma adequada, a existência de sinistro ocasionou a depreciação de cerca de 20% do valor de mercado do automóvel em relação a um veículo semelhante que não fora sinistrado, avaliado nos mesmos R$ 120.000,00 pagos por Napoleão. Não obstante o aborrecimento, Napoleão não suportou danos em sua esfera moral.\n\nNapoleão, representante comercial autônomo, fazia uso diário do veículo para o exercício de sua atividade profissional, possuindo hipossuficiência técnica quanto ao funcionamento mecânico e eletrônico do automóvel.\n\nNo período em que permaneceu sem o automóvel, Napoleão perdeu cerca de R$ 30.000,00 em negócios que, comprovadamente, deixou de realizar por serem de clientes situados em localidades distantes do Rio de Janeiro, que foram atendidos por representantes comerciais que conseguiram se deslocar até o local.\n\nDiante dos fatos narrados, na qualidade de advogado(a) de Napoleão, elabore a peça processual que melhor atenda aos interesses do seu cliente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/650/137750_OAB%2047%20-%20PADR%c3%83O%20DE%20RESPOSTA%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pugna|postula|pleiteia",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
+    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar|apresentacao de|oferecimento de|oferta de)(?: as| suas)? )?(?:contrarrazoes|contra-razoes)|(?:apresentar|oferecer) resposta|contra-arrazoar|responder (?:ao|o) recurso",
+    "uf": ",? ?(?:[/-] ?)?rj\\b|,? \\(rj\\)|,? (?:no |do )?estado do rio de janeiro",
+    "autor": "(?:o )?(?:autor|requerente|demandante|napoleao)",
+    "re": "(?:a )?(?:re|requerida|demandada|fabricante|montadora|empresa re|botus(?: automoveis(?: do brasil)?(?: ltda\\.?)?)?)",
+    "condenado": "d[ao] (?:re|requerida|demandada|fabricante|reu|requerido|montadora|botus(?: automoveis(?: do brasil)?(?: ltda\\.?)?)?)",
+    "cdc": "(?:do |da )?(?:cdc|codigo de defesa do consumidor|lei (?:no |n\\. ?)?8\\.?078(?:/(?:19)?90|, de 1990)?)",
+    "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
+    "data": "\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]"
+  },
   "quesitos": [
     {
       "exige": "1. A ação deve ser ajuizada perante uma das Varas Cíveis da Comarca do Rio de Janeiro, RJ (0,10).",
@@ -13,9 +32,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?do rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "zona": "inicio",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?(?:uma das )?varas? civ(?:el|eis) (?:da comarca )?(?:do rio de janeiro|da capital(?: do estado)?(?: do rio de janeiro)?)(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -25,6 +44,18 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Autor indicado e qualificado.",
+          "aceita": "(?:(?:o |a )?(?:apelante|autor|autora|recorrente)[:,]? )?napoleao\\b(?:,? (?:ja|devidamente) qualificad[oa]\\b[^;]*|(?=[^;]*\\b(?:qualificad[oa]|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|representante comercial)\\b)(?=[^;]*\\b(?:vem|venho|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar)\\b)[^;]*)"
+        },
+        {
+          "pontos": 10,
+          "motivo": "Ré indicada: a fabricante.",
+          "aceita": "[^;]*?\\b(?:em face d[ae]|contra|re[:,]|requerid[ao][:,]|demandad[ao][:,])(?: a)?(?: (?:empresa|fabricante|sociedade|montadora))? botus\\b[^;]*"
+        }
       ]
     },
     {
@@ -32,6 +63,18 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas iniciais ou gratuidade de justiça.",
+          "aceita": "(?![^;]*\\b(?:conden\\w*|sucumbencia\\w*|onus)\\b)(?![^;]*\\b(?:nao|sem|deixa(?:r)? de|deixou de|deixando de)\\b (?:(?:foi|foram|e|esta|houve|ha|o|a|os|as|ser|sido|se|efetuado|realizado) ){0,3}(?:recolh\\w*|pag\\w*)\\b)(?=[^;]*\\bcustas\\b)(?=[^;]*\\b(?:recolh\\w*|pag[oa]s?|pagamento|comprov\\w*|guias?|anex\\w*|junt\\w*|efetuad\\w*)\\b)[^;]*",
+          "variantes": [
+            [
+              "(?![^;]*\\bnao\\b[^;]{0,20}\\b(?:faz jus|tem direito|requer)\\b)(?=[^;]*\\b(?:gratuidade(?: d[ae] justica)?|justica gratuita|assistencia judiciaria gratuita)\\b)(?=[^;]*\\b(?:{{pedir}}|concessao|deferimento|faz jus|tem direito|beneficios?)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -48,12 +91,26 @@
       "regras": [
         {
           "pontos": 20,
-          "aceita": "napoleao e consumidor(?: porque adquiriu o automovel como destinatario final)?",
-          "motivo": "Condição de consumidor de Napoleão.",
+          "motivo": "Napoleão é consumidor.",
+          "citacao": "{{livre}}2o?(?:,? caput)?,? (?:{{cdc}})",
           "adicional": {
-            "expressao": "destinatario final",
+            "expressao": "(?<!\\bnao (?:e|seja|sendo|ser|era|fosse|figura como|e o) )\\bdestinatario final\\b",
             "pontos": 40
-          }
+          },
+          "variantes": [
+            [
+              "(?:{{autor}})\\b(?![^;]{0,40}?\\bnao (?:e|se enquadra|se insere|pode ser)\\b)[^;]{0,40}? (?:e|(?:se enquadra|enquadra-se|se insere|insere-se) (?:no conceito de|como)|qualifica-se como|se qualifica como|deve ser considerado|e considerado|figura como|ostenta a condicao de) (?:um |legitimo |verdadeiro )?consumidor\\b[^;]*"
+            ],
+            [
+              "(?:ha|existe|configura-se|esta configurada|resta configurada|trata-se de|cuida-se de|e evidente a|esta caracterizada) (?:uma |a |clara )?relacao de consumo\\b[^;]*"
+            ],
+            [
+              "(?:a )?(?:condicao|qualidade) de consumidor d[oe] (?:autor|requerente|napoleao)\\b[^;]*"
+            ],
+            [
+              "(?:aplica-se|incide|e aplicavel)(?: ao caso| a especie| a hipotese)? o (?:codigo de defesa do consumidor|cdc)\\b[^;]{0,80}?\\b(?:consumidor|destinatario final|relacao de consumo)\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -67,6 +124,34 @@
         50,
         60,
         70
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Cabimento da inversão do ônus da prova.",
+          "citacao": "{{livre}}(?:6o?,? (?:inciso )?viii\\b(?:,? (?:{{cdc}}))?|373,? (?:§ ?1o?|paragrafo 1o?)(?!\\d)(?:,? {{cpc}})?)",
+          "adicional": {
+            "expressao": "(?<!\\bnao (?:ha|houve|existe|se verifica) )\\b(?:hipossuficien\\w*|verossimilhanca|verossime(?:l|is))\\b",
+            "pontos": 40
+          },
+          "variantes": [
+            [
+              "(?:(?:e|mostra-se|revela-se|afigura-se|torna-se) (?:plenamente )?(?:cabivel|possivel|necessaria|imperiosa|devida|de rigor|impositiva)|cabe|impoe-se|faz-se necessaria|aplica-se|e o caso de|deve ser (?:deferida|determinada|concedida|aplicada)|merece (?:ser )?(?:deferida|acolhida)) (?:a )?inversao do onus da prova\\b[^;]*"
+            ],
+            [
+              "(?:{{autor}})\\b[^;]{0,40}?(?<!nao )\\b(?:faz jus|tem direito) a inversao do onus da prova\\b[^;]*"
+            ],
+            [
+              "(?:faz jus|tem direito) (?:o autor|o consumidor|o requerente|napoleao) a inversao do onus da prova\\b[^;]*"
+            ],
+            [
+              "(?:a )?inversao do onus da prova(?: em favor d[oe] (?:autor|consumidor|requerente|napoleao)| em seu favor)? (?:e|mostra-se|revela-se|afigura-se|se impoe|deve ser (?:deferida|determinada|concedida))\\b[^;]*"
+            ],
+            [
+              "(?:em razao|por forca|diante|em virtude) d[ae] (?:sua |da )?(?:hipossuficiencia|verossimilhanca)\\b[^;]{0,120}?\\binversao do onus da prova\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -78,6 +163,36 @@
         40,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Responsabilidade objetiva do fabricante.",
+          "citacao": "{{livre}}(?:12(?:,? caput)?(?:,? (?:§ ?\\do?|paragrafo \\do?))?,? (?:{{cdc}})|931,? {{cc}})",
+          "variantes": [
+            [
+              "(?:{{re}})\\b[^;]{0,60}?(?<!nao )\\bresponde objetivamente\\b[^;]*"
+            ],
+            [
+              "(?:a )?responsabilidade (?:civil )?(?:d[ao] (?:re|fabricante|fornecedor(?:a)?|requerida|montadora|botus\\w*)\\b[^;]{0,40}? )?(?<!nao )(?:e|sera|seria) objetiva\\b[^;]*"
+            ],
+            [
+              "(?:aplica-se|incide)(?: ao caso| na especie| a hipotese)? a responsabilidade (?:civil )?objetiva\\b[^;]*"
+            ],
+            [
+              "(?:{{re}})\\b[^;]{0,60}?(?<!nao )\\b(?:deve responder|responde|respondera) (?:pelos danos|pelos prejuizos|pela reparacao|pela indenizacao)[^;]{0,80}?,? independentemente (?:da existencia |de prova |da prova |da demonstracao )?de culpa\\b[^;]*"
+            ],
+            [
+              "(?:trata-se de|cuida-se de|e caso de|ha) responsabilidade (?:civil )?objetiva\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Fato do produto: acidente de consumo.",
+          "citacao": "{{livre}}(?:12(?:,? caput)?(?:,? (?:§ ?\\do?|paragrafo \\do?))?,? (?:{{cdc}})|931,? {{cc}})",
+          "aceita": "(?!d[ao]s? )(?![^;]*\\bnao\\b(?:(?!\\b(?:mas|sim|senao|porem)\\b)[^;]){0,40}\\b(?:fato do produto|acidente de consumo)\\b)[^;]*\\b(?:fato do produto|acidente de consumo)\\b[^;]*"
+        }
       ]
     },
     {
@@ -86,6 +201,33 @@
         0,
         40,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "motivo": "Dever de indenizar os danos materiais.",
+          "citacao": "{{livre}}(?:6o?,? (?:inciso )?vi\\b(?:,? (?:{{cdc}}))?|12,? (?:{{cdc}})|(?:402|944|927)(?:,? (?:caput|paragrafo unico))?(?:,? {{cc}})?)",
+          "variantes": [
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:{{re}})\\b[^;]{0,40}?(?<!nao )\\b(?:tem o dever de|deve|devera|esta obrigad[ao] a|e obrigad[ao] a|fica obrigad[ao] a|tem a obrigacao de) (?:indenizar|reparar|ressarcir|compensar)\\b[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:e|mostra-se|revela-se) (?:devida|cabivel|necessaria|de rigor|impositiva) a (?:indenizacao|reparacao)(?: integral)?\\b[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:{{autor}})\\b[^;]{0,40}?(?<!nao )\\b(?:tem direito|faz jus) (?:a|ao) (?:indenizacao|reparacao|ressarcimento)\\b[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:a )?(?:indenizacao|reparacao) (?:deve|devera) (?:abranger|compreender|englobar|incluir|ser integral)\\b[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:cabe|incumbe|compete) (?:a re|ao fabricante|a fabricante|a requerida|a botus\\w*) (?:indenizar|reparar|ressarcir)\\b[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:{{re}})\\b[^;]{0,40}?(?<!nao )\\b(?:responde|deve responder) (?:por|pela reparacao de|pela indenizacao de) todos os (?:danos|prejuizos)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -95,6 +237,30 @@
         20,
         30,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Dano emergente: parcela do conserto paga pelo autor.",
+          "conjunto": {
+            "alcance": 2,
+            "padroes": [
+              "\\bdanos? emergentes?\\b",
+              "\\b2\\.000(?:,00)?\\b"
+            ]
+          }
+        },
+        {
+          "pontos": 30,
+          "motivo": "Dano emergente: desvalorização do veículo.",
+          "conjunto": {
+            "alcance": 2,
+            "padroes": [
+              "\\bdanos? emergentes?\\b",
+              "\\b24\\.000(?:,00)?\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -102,6 +268,19 @@
       "valores": [
         0,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Lucros cessantes: negócios que deixou de realizar.",
+          "conjunto": {
+            "alcance": 2,
+            "padroes": [
+              "\\blucros? cessantes?\\b",
+              "\\b30\\.000(?:,00)?\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -109,6 +288,23 @@
       "valores": [
         0,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Pedido de procedência com condenação a indenizar os danos materiais.",
+          "variantes": [
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela )?(?:total |integral )?procedencia(?: (?:total|integral))?(?: d[oa]s? (?:pedidos?|demanda|acao|pretensao))?\\b(?=[^;]*\\b(?:conden\\w*|indeniz\\w*|pagamento)\\b)(?=[^;]*\\b(?:indeniz\\w*|danos? materia\\w*|danos emergentes|lucros cessantes|56\\.000)\\b)[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:{{pedir}})\\b[^;]{0,60}?\\b(?:seja(?:m)?|que seja(?:m)?) julgad[oa]s? (?:totalmente |integralmente )?procedentes? (?:o pedido|os pedidos|a acao|a demanda|a pretensao)\\b(?=[^;]*\\b(?:indeniz\\w*|danos? materia\\w*|56\\.000)\\b)[^;]*"
+            ],
+            [
+              "(?:(?=[^;]*\\bmateria(?:l|is)\\b)|(?![^;]*\\bmora(?:l|is)\\b))(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,40}?\\b(?:ao pagamento de|a pagar|a indenizar)\\b[^;]{0,40}?\\b(?:indeniza\\w*|danos? materia\\w*|o autor|56\\.000)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -116,6 +312,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Condenação da ré nas custas e nos honorários.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:(?:ao pagamento|a pagar|ao reembolso) d(?:as|e|os)|n(?:as|os)|a(?:s|os)|em) (?:(?:custas|despesas)(?: processuais)?(?: e| bem como)(?: d(?:os|e)| nos| aos| em)? honorarios|honorarios(?: advocaticios| sucumbenciais)*(?: e| bem como)(?: d(?:as|e)| nas| as| em)? (?:custas|despesas))\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -123,6 +336,20 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de inversão do ônus da prova.",
+          "variantes": [
+            [
+              "(?:{{pedir}})\\b[^;]{0,60}?\\binversao do onus da prova\\b[^;]*"
+            ],
+            [
+              "(?:a |pela )?(?:concessao da |decretacao da |determinacao da |deferimento da )?inversao do onus da prova(?: em (?:favor|beneficio) d[oe] (?:autor|consumidor|requerente|napoleao)| em seu favor)?[,.]?"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -134,8 +361,21 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
-          "motivo": "Requerimento expresso de provas."
+          "motivo": "Protesto pela produção de provas.",
+          "variantes": [
+            [
+              "(?:(?:{{autor}}) )?(?:protesta|protesto|requer|requeiro|pugna|postula|pretende)(?:-se)? (?:provar o alegado )?(?:pela |a )?(?:producao|realizacao) de (?:todas as |todos os )?(?:provas?|meios de prova)\\b[^;]*"
+            ],
+            [
+              "(?:o |pelo )?protesto (?:pela|por) (?:producao de )?(?:todas as )?provas?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:producao|realizacao) de (?:prova|provas|pericia)\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{autor}}) )?(?:pretende|protesta|requer) provar (?:o alegado|o que alegado|suas alegacoes)\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -144,6 +384,23 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Opção quanto à audiência de conciliação.",
+          "variantes": [
+            [
+              "[^;]*?\\b(?:(?:nao )?(?:tem|possui|ha|manifesta|demonstra|declara|informa|registra)(?: o| seu)? (?:interesse|desinteresse)|(?:nao )?(?:opta|deseja|pretende)|dispensa|abre mao)\\b[^;]{0,60}?\\baudiencia (?:de conciliacao|de mediacao|conciliatoria|de autocomposicao)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:designacao|realizacao) (?:da |de )?audiencia (?:de conciliacao|de mediacao|conciliatoria|de autocomposicao)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:interesse|desinteresse|opcao)\\b[^;]{0,40}?\\b(?:na|pela|quanto a) (?:realizacao (?:da |de )?)?audiencia (?:de conciliacao|de mediacao|conciliatoria|de autocomposicao)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -151,6 +408,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Valor da causa.",
+          "aceita": "[^;]*?\\b(?:valor da causa|da-se a (?:presente )?causa|atribui-se a (?:presente )?causa|atribui a causa|confere-se a causa|valor (?:atribuido )?a causa|a causa (?:tem|vale))\\b[^;]{0,60}?\\b56\\.000(?:,00)?\\b[^;]*"
+        }
       ]
     },
     {
@@ -158,9 +422,34 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Petição inicial",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

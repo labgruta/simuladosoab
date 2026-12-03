@@ -18,6 +18,28 @@
     e.textContent = texto;
     return e;
   };
+  // Limite da peça, o mesmo do Worker. O contador muda a cada tecla; o aviso (role="status")
+  // só muda quando o texto troca de faixa, para o leitor de tela não anunciar cada caractere.
+  const LIMITE = 50000;
+  const milhar = n => n.toLocaleString('pt-BR');
+  const AVISOS = {
+    perto: 'Faltam menos de 5.000 caracteres para o limite de 50.000.',
+    cheio: 'Limite de 50.000 caracteres atingido.',
+    acima: 'O texto passa do limite de 50.000 caracteres. Reduza-o para corrigir.'
+  };
+  let faixa = null, colagemCortada = false;
+  function contar() {
+    const total = el('texto').value.length;
+    const atual = total > LIMITE ? 'acima' : total === LIMITE ? 'cheio' : total > LIMITE - 5000 ? 'perto' : '';
+    const detalhe = atual === 'perto' ? ' · restam ' + milhar(LIMITE - total)
+      : atual === 'acima' ? ' · excedem ' + milhar(total - LIMITE) : '';
+    el('contador').textContent = milhar(total) + ' de ' + milhar(LIMITE) + ' caracteres' + detalhe;
+    el('contador').dataset.faixa = atual;
+    if (colagemCortada) el('limite').textContent = 'O texto colado passou do limite e foi cortado em 50.000 caracteres. Confira o fim da peça.';
+    else if (atual !== faixa) el('limite').textContent = AVISOS[atual] ?? '';
+    colagemCortada = false;
+    faixa = atual;
+  }
   let casos, caso, tentativas;
   const chave = tipo => 'oab.redacao.' + caso.id + '.' + tipo;
   const selecionada = () => tentativas[el('historico').value];
@@ -26,6 +48,8 @@
     armazenar('oab.redacao.caso', caso.id);
     el('enunciado').replaceChildren(...caso.enunciado.split(/\n+/).map(p => no('p',p)));
     el('texto').value = ler(chave('rascunho'), '');
+    faixa = null;
+    contar();
     tentativas = ler(chave('tentativas'), []);
     el('salvo').textContent = el('texto').value ? 'Rascunho recuperado.' : '';
     el('aviso').textContent = '';
@@ -79,7 +103,17 @@
     const a = no('a',''); a.href=url; a.download=nome; a.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
   }
+  // A colagem que não cabe é cortada pelo navegador (maxlength): o aviso diz isso.
+  el('texto').onpaste = e => {
+    const t = el('texto');
+    const colado = (e.clipboardData?.getData('text') ?? '').replace(/\r\n?/g, '\n').length;
+    const livre = LIMITE - t.value.length + (t.selectionEnd - t.selectionStart);
+    if (colado <= livre) return;
+    if (livre > 0) colagemCortada = true;
+    else el('limite').textContent = 'Limite de 50.000 caracteres atingido. O texto colado não foi inserido.';
+  };
   el('texto').oninput = () => {
+    contar();
     el('salvo').textContent = armazenar(chave('rascunho'),el('texto').value)
       ? 'Rascunho salvo neste navegador.' : 'Armazenamento indisponível. Baixe o rascunho para guardá-lo.';
   };
@@ -98,12 +132,13 @@
   el('corrigir').onclick = async () => {
     const texto = el('texto').value;
     if (!texto.trim()) { el('salvo').textContent='Escreva sua peça antes de corrigir.'; el('texto').focus(); return; }
+    if (texto.length > LIMITE) { el('salvo').textContent='Reduza a peça para até 50.000 caracteres antes de corrigir.'; el('texto').focus(); return; }
     el('corrigir').disabled = el('casos').disabled = true;
     el('aviso').textContent='Corrigindo a cópia entregue…';
     try {
       const response = await fetch('/api/redacao/corrigir',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({caso:caso.id,versao:caso.versao,texto})});
-      if (!response.ok) throw new Error((await response.json()).erro);
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).erro);
       const relatorio = await response.json();
       tentativas.push({texto,relatorio,data:new Date().toISOString(),auto:[]});
       const ok = armazenar(chave('tentativas'),tentativas);

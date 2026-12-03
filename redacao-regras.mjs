@@ -74,9 +74,15 @@ function reconhecerVariantes(sequencias, frases, ler) {
 function avaliarConjunto(regra, frases, termos) {
   const { alcance, padroes } = regra.conjunto;
   const buscas = padroes.map(padrao => compilar(expandir(padrao, termos)));
+  // Cada frase é testada uma vez por padrão. A janela só consulta os resultados.
+  const marcas = buscas.map(busca => frases.map(frase => busca.test(frase.normal)));
+  const primeira = (marca, inicio, fim) => {
+    for (let i = inicio; i < fim; i++) if (marca[i]) return frases[i];
+    return undefined;
+  };
   for (let inicio = 0; inicio < frases.length; inicio++) {
     const janela = frases.slice(inicio, inicio + alcance);
-    const achadas = buscas.map(busca => janela.find(frase => busca.test(frase.normal)));
+    const achadas = marcas.map(marca => primeira(marca, inicio, inicio + janela.length));
     if (achadas.every(Boolean)) {
       const exemplos = janela.filter(frase => achadas.includes(frase));
       return { pontos: regra.pontos, citou: false, evidencias: exemplos.map(frase => evidencia(frase, regra.motivo)) };

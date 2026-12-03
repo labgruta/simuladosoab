@@ -21,7 +21,9 @@
     <article class="card"><h2>Enunciado</h2><div id="enunciado"></div></article>
     <section class="card">
       <h2><label for="texto">Sua peça</label></h2>
-      <textarea id="texto" rows="18" maxlength="60000" spellcheck="true" aria-describedby="envio"></textarea>
+      <textarea id="texto" rows="18" maxlength="50000" spellcheck="true" aria-describedby="contador envio"></textarea>
+      <p id="contador" class="small contador">0 de 50.000 caracteres</p>
+      <p id="limite" class="small" role="status"></p>
       <p id="salvo" class="small" role="status"></p>
       <p id="envio" class="small">O rascunho fica neste navegador. Ao corrigir, o texto é enviado à Cloudflare para análise por regras, sem cadastro. Use os dados fictícios do caso.</p>
       <div class="acoes"><button type="button" id="corrigir" class="btn primary">Corrigir</button>

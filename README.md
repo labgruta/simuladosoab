@@ -86,7 +86,7 @@ Execute `npx wrangler dev` e abra `/redigir`. O Worker expõe o enunciado antes 
 ### Fluxo da correção escrita
 
 1. A página de redação carrega o catálogo em `GET /api/redacao/casos`. Cada entrada contém o ID, a versão e o enunciado.
-2. Ao corrigir, `redigir.js` envia caso, versão e texto a `POST /api/redacao/corrigir`. O Worker limita o corpo a 256.000 bytes durante a leitura, valida a versão e aceita peças com até 60.000 unidades UTF-16, conforme o comprimento da string em JavaScript.
+2. Ao corrigir, `redigir.js` envia caso, versão e texto a `POST /api/redacao/corrigir`. O Worker limita o corpo a 256.000 bytes durante a leitura, valida a versão e aceita peças com até 50.000 unidades UTF-16, conforme o comprimento da string em JavaScript, e até 2.000 frases (cada linha conta como uma). O editor tem o mesmo limite de caracteres e mostra a contagem logo abaixo.
 3. `redacao-texto.mjs` separa e normaliza as frases, preservando o original para exibição. `redacao-regras.mjs` compara as frases e sequências previstas no espelho. `redacao-corretor.mjs` verifica o título e consolida parcelas, evidências e pendências por quesito.
 4. O navegador conserva o rascunho e as tentativas em `oab.redacao.*`. Cada tentativa guarda a cópia entregue, o relatório da versão usada e a autoavaliação separada.
 

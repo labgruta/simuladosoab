@@ -49,35 +49,68 @@ function semLinks(trecho) {
   return texto.replace(LINK_INTERNO, '$1');
 }
 
+// Também saem as marcas de citação (>) e de título (# a ######) do início da linha.
 function prepararLivre(trecho) {
   return semLinks(trecho)
     .replace(/\*\*|__/g, '').replace(/[–—]/g, '-')
-    .replace(/^(?:>\s*)+/, '').replace(/^(?:[-*+•]|[a-z]\)|\d{1,2}\))\s+/i, '')
+    .replace(/^(?:>\s*)+/, '').replace(/^#{1,6}\s+/, '').replace(/^(?:[-*+•]|[a-z]\)|\d{1,2}\))\s+/i, '')
     .replace(/\barts\.\s*/gi, 'arts ');
+}
+
+// Limites que mantêm o tempo de correção proporcional ao tamanho do texto, mesmo em texto colado sem pontuação.
+// Uma frase com mais de MAX_FRASE caracteres é dividida em trechos, cortados no último espaço antes do limite.
+// As citações do fim da frase são procuradas só nos últimos JANELA_FECHO caracteres.
+const MAX_FRASE = 1500;
+const JANELA_FECHO = 400;
+
+function dividirLonga(trecho) {
+  const partes = [];
+  let resto = trecho;
+  while (resto.length > MAX_FRASE) {
+    const espaco = resto.lastIndexOf(' ', MAX_FRASE);
+    const corte = espaco > MAX_FRASE / 2 ? espaco : MAX_FRASE;
+    partes.push(resto.slice(0, corte));
+    resto = resto.slice(corte);
+  }
+  partes.push(resto);
+  return partes;
+}
+
+function semFecho(normal) {
+  const inicio = Math.max(0, normal.length - JANELA_FECHO);
+  const fecho = FECHO.exec(normal.slice(inicio));
+  return fecho ? normal.slice(0, inicio + fecho.index) : normal;
 }
 
 // Formas comparadas no formato livre: a frase inteira e a frase sem o conectivo inicial e sem as citações das pontas.
 function formasLivres(normal) {
   const semAbertura = normal.replace(ABERTURA, '');
-  return [...new Set([normal, semAbertura, normal.replace(FECHO, ''), semAbertura.replace(FECHO, '')])].filter(Boolean);
+  return [...new Set([normal, semAbertura, semFecho(normal), semFecho(semAbertura)])].filter(Boolean);
 }
 
 export function soCitacao(normal) {
   return SO_CITACAO.test(normal);
 }
 
-// Cada linha do texto é um parágrafo. As frases guardam o parágrafo de origem.
+// Cada linha do texto é um parágrafo. Os trechos guardam o parágrafo de origem.
+function separarTrechos(texto, formatoLivre) {
+  return texto.split(/\n+/).flatMap((linha, paragrafo) => {
+    const partes = formatoLivre ? linha.split(SEPARADOR_LIVRE).flatMap(dividirLonga) : linha.split(SEPARADOR);
+    return partes.map(trecho => trecho.trim()).filter(Boolean).map(original => ({ original, paragrafo }));
+  });
+}
+
+// Contagem barata, feita antes da normalização: o Worker recusa textos com frases demais.
+export function contarFrases(texto, formatoLivre) {
+  return separarTrechos(texto, formatoLivre).length;
+}
+
 export function separarFrases(texto, formatoLivre) {
-  if (!formatoLivre) {
-    return texto.split(/\n+/).flatMap((linha, paragrafo) => linha.split(SEPARADOR)
-      .map(trecho => trecho.trim()).filter(Boolean)
-      .map(original => ({ original, paragrafo, normal: normalizar(original) })));
-  }
-  return texto.split(/\n+/).flatMap((linha, paragrafo) => linha.split(SEPARADOR_LIVRE)
-    .map(trecho => trecho.trim()).filter(Boolean)
-    .map(original => ({ original, paragrafo, normal: normalizar(prepararLivre(original)) }))
+  const trechos = separarTrechos(texto, formatoLivre);
+  if (!formatoLivre) return trechos.map(trecho => ({ ...trecho, normal: normalizar(trecho.original) }));
+  return trechos.map(trecho => ({ ...trecho, normal: normalizar(prepararLivre(trecho.original)) }))
     .filter(frase => frase.normal)
-    .map(frase => ({ ...frase, formas: formasLivres(frase.normal) })));
+    .map(frase => ({ ...frase, formas: formasLivres(frase.normal) }));
 }
 
 export function tituloIncompativel(frases, peca) {

@@ -1,8 +1,27 @@
 {
   "id": "36",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "João ajuizou ação monitória em face de Daniel, instruída com instrumento particular de confissão de dívida, assinada por Daniel e sem assinatura de testemunhas, em que Daniel confessa ser devedor da quantia de R$ 200.000,00 em favor de João, resultante de contrato de mútuo anteriormente firmado entre as partes, e assumindo o compromisso de efetuar a quitação integral do débito em 30 dias, a contar da assinatura do instrumento particular de confissão de dívida. João recolheu devidamente as custas judiciais.\n\nDaniel, regularmente citado, opõe embargos monitórios, sustentando como tese defensiva e não instruindo sua defesa com qualquer documento, que o valor pleiteado por João é excessivo, sem indicar o montante que entende correto. Em acréscimo, aponta que João somente lhe disponibilizou R$ 100.000,00, razão pela qual o pagamento do montante de R$ 200.000,00, em seu entender, é indevido.\n\nEm resposta aos embargos, João, preliminarmente, pugnou pelo não conhecimento dos embargos monitórios, ante a falta de indicação do valor que entende correto. Quanto ao mérito, aponta que o valor de R$ 200.000,00, alegadamente excessivo, é resultante da soma da quantia emprestada a Daniel, equivalente a R$ 180.000,00, e R$ 20.000,00 dizem respeito à cláusula penal e aos juros compensatórios que foram pactuados entre as partes na hipótese de descumprimento da avença.\n\nAlém disso, João apontou que houve o empréstimo do valor de R$ 180.000,00, instruindo sua resposta com extratos bancários que comprovam a efetiva transferência desta soma para Daniel.\n\nO juízo da 2a Vara Cível da Comarca do Rio de Janeiro, que não se manifestou na sentença acerca da preliminar levantada e da defesa apresentada por João, julgou procedentes os embargos monitórios, entendendo pela improcedência da pretensão de João, deixando de constituir o título executivo e o condenando ao pagamento das custas e honorários advocatícios. Após a prolação da sentença, foram rejeitados embargos de declaração por decisão publicada em 03/06/2021, quinta-feira.\n\nNa qualidade de advogado de João, elabore a peça processual cabível em defesa de seus interesses. O recurso deverá ser datado no último dia do prazo para sua apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/639/258315_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pugna|postula|pleiteia",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
+    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar|apresentacao de|oferecimento de|oferta de)(?: as| suas)? )?(?:contrarrazoes|contra-razoes)|(?:apresentar|oferecer) resposta|contra-arrazoar|responder (?:ao|o) recurso",
+    "uf": ",? ?(?:[/-] ?)?rj\\b|,? \\(rj\\)|,? (?:no |do )?estado do rio de janeiro",
+    "apelado": "apelad[oa]|recorrid[oa]|daniel|embargante|parte (?:contraria|adversa|apelada|recorrida)",
+    "embargante": "(?:o )?(?:apelado|recorrido|embargante|devedor|reu|requerido|mutuario|daniel)",
+    "condenado": "do (?:apelado|recorrido|embargante|reu|requerido)|de daniel|da parte (?:apelada|recorrida|contraria|adversa)",
+    "cf": "(?:d[ao] )?(?:cf(?:/(?:19)?88)?|crfb(?:/(?:19)?88)?|constituicao(?: federal| da republica)?)",
+    "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
+    "data": "24/0?6/(?:20)?21|24\\.0?6\\.(?:20)?21|24-0?6-(?:20)?21|24 de junho de 2021"
+  },
   "quesitos": [
     {
       "exige": "1. A apelação deve ser dirigida ao Juízo de Direito da 2a Vara Cível da Comarca do Rio de Janeiro (0,10).",
@@ -13,9 +32,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)2a vara civel (?:da comarca )?do rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
+          "zona": "inicio",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "aceita": "(?:{{enderecamento}})(?:2a|segunda) vara civel (?:da comarca )?(?:do rio de janeiro|da capital(?: do estado)?(?: do rio de janeiro)?)(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -24,6 +43,24 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Destinatário das razões.",
+          "aceita": "(?:(?:ao|a|o) )?(?:(?:egregio|colendo|excelentissimo|exmo\\.?|e\\.) )?(?:(?:senhor|sr\\.?) )?(?:desembargador(?: presidente)? do )?(?:tribunal de justica (?:do estado )?do rio de janeiro|tj ?[/-]? ?rj)[,.:]?",
+          "variantes": [
+            [
+              "(?:as )?razoes(?: de apelacao| do recurso| recursais)?\\b[^;]{0,60}?\\b(?:ao|para o|dirigidas ao|enderecadas ao|perante o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?do rio de janeiro|tj ?[/-]? ?rj)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\bremessa (?:dos autos |do recurso |da apelacao )?(?:ao|para o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?do rio de janeiro|tj ?[/-]? ?rj)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:remetid\\w*|encaminhad\\w*|remeter|encaminhar|remetam-se|encaminhem-se|subam|subirem)\\b[^;]{0,40}?\\b(?:ao|para o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?do rio de janeiro|tj ?[/-]? ?rj)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -32,6 +69,18 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Nome e qualificação do apelante.",
+          "aceita": "(?:(?:o |a )?(?:apelante|autor|autora|recorrente)[:,]? )?joao\\b(?:,? (?:ja|devidamente) qualificad[oa]\\b[^;]*|(?=[^;]*\\b(?:qualificad[oa]|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco)\\b)(?=[^;]*\\b(?:vem|venho|interpor|interpoe|apresentar|apresenta|recorrer|nos autos)\\b)[^;]*)"
+        },
+        {
+          "pontos": 10,
+          "motivo": "Nome e qualificação do apelado.",
+          "aceita": "[^;]*?\\b(?:em face d[aeo]|contra|apelad[oa][:,]?|recorrid[oa][:,]?)(?: [oa])? daniel\\b(?=[^;]*\\b(?:qualificad[oa]|brasileir[oa]|cpf|portador|inscrit[oa]|residente|domiciliad[oa]|endereco|pessoa fisica)\\b)[^;]*"
+        }
       ]
     },
     {
@@ -41,6 +90,19 @@
         10,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Prazo de 15 dias.",
+          "citacao": "1\\.?003,? (?:§ ?5o?|paragrafo 5o?)(?!\\d)(?:,? {{cpc}})?",
+          "aceita": "(?=[^;]*\\b(?:tempestiv\\w*|prazo)\\b)(?=[^;]*\\b(?:15|quinze)(?: \\(quinze\\))? dias(?: uteis)?\\b)(?![^;]*\\b(?:intempestiv\\w*|contrarrazoes|contra-razoes|contra-arrazoar|resposta|intimacao|intimad[oa]s?)\\b)(?![^;]*\\bnao (?:e|foi|esta|seria) tempestiv)[^;]*"
+        },
+        {
+          "pontos": 10,
+          "motivo": "Último dia do prazo.",
+          "aceita": "(?:(?:{{local}}),? (?:em )?(?:{{data}})[.,]?|(?=[^;]*\\b(?:prazo|tempestiv\\w*|termo final|ultimo dia)\\b)(?=[^;]*\\b(?:{{data}})\\b)(?![^;]*\\b(?:contrarrazoes|intimacao)\\b)[^;]*)"
+        }
       ]
     },
     {
@@ -49,6 +111,14 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Recolhimento do preparo.",
+          "citacao": "1\\.?007(?!\\d)(?:,? {{cpc}})?",
+          "aceita": "(?=[^;]*\\b(?:preparo|custas recursais|custas de preparo|porte de remessa)\\b)(?=[^;]*\\b(?:recolh\\w*|comprov\\w*|pag[oa]s?|pagamento|efetuad[oa]s?|guias?|anex\\w*|junt\\w*)\\b)(?![^;]*\\b(?:nao|sem|deixa(?:r)? de|deixou de|deixando de)\\b (?:(?:foi|foram|e|esta|houve|ha|o|a|os|as|ser|sido|se|efetuado|realizado) ){0,3}(?:recolh\\w*|pag\\w*|preparo|comprov\\w*|efetu\\w*)\\b)(?![^;]*\\b(?:dispens\\w*|isent\\w*|isencao)\\b)(?![^;]*\\bgratuidade (?:de justica |da justica )?(?:foi )?(?:deferida|concedida)\\b)[^;]*"
+        }
       ]
     },
     {
@@ -57,6 +127,30 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de intimação para contrarrazões.",
+          "citacao": "1\\.?010,? (?:§§? ?1o?|paragrafo 1o?)(?!\\d)(?:(?:,| e) ?(?:§ ?)?\\d+o?)*(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:a |pela )?intimacao d[aeo] (?:{{apelado}})(?:,? [^;]{0,40}?,?)? para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:que )?seja(?:m)? (?:o |a )?(?:{{apelado}}) intimad[oa]s? para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:que )?seja intimad[oa] (?:o |a )?(?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:a |pela )?intimacao d[aeo] (?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "intime-se (?:o |a )?(?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -64,6 +158,21 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Relato da monitória, dos embargos e da sentença.",
+          "conjunto": {
+            "alcance": 5,
+            "padroes": [
+              "\\bmonitori[ao]\\b",
+              "\\bembargos\\b",
+              "\\b(?:confissao de divida|divida|mutuo|emprestimo|emprestou|emprestad[oa]|200\\.000(?:,00)?)\\b",
+              "\\b(?:julg\\w* procedentes?|acolheu os embargos|acolhendo os embargos|procedencia dos embargos)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -76,8 +185,22 @@
       "regras": [
         {
           "pontos": 50,
-          "aceita": "a sentenca e nula (?:por ausencia de fundamentacao|porque nao foi fundamentada)",
-          "motivo": "Nulidade da sentença por falta de fundamentação."
+          "motivo": "Nulidade da sentença por falta de fundamentação.",
+          "citacao": "{{livre}}(?:489,? (?:§ ?1o?|paragrafo 1o?),? (?:inciso )?iv\\b(?:,? {{cpc}})?|11,? {{cpc}}|93,? (?:inciso )?ix\\b(?:,? (?:{{cf}}))?)",
+          "variantes": [
+            [
+              "(?:(?:preliminarmente|de inicio|inicialmente),? )?(?:a |esta |essa )?(?:r\\. |respeitavel |douta )?sentenca(?: (?:recorrida|apelada|impugnada|proferida|ora (?:recorrida|apelada)))?(?: [^;]{0,30}?)? (?<!nao )(?:e|esta|mostra-se|revela-se|encontra-se|afigura-se) (?:absolutamente |manifestamente |totalmente )?(?:nula|eivada de nulidade|viciada|maculada)\\b(?=[^;]*\\b(?:fundamenta\\w*|motiva\\w*|enfrent\\w*|nao (?:apreciou|examinou|analisou|se manifestou))\\b)[^;]*"
+            ],
+            [
+              "(?:(?:preliminarmente|de inicio|inicialmente),? )?(?:ha|houve|configura-se|configurou-se|e (?:evidente|clara|manifesta)|resta (?:evidente|configurada)) (?:a )?nulidade da (?:r\\. |respeitavel )?sentenca\\b(?=[^;]*\\b(?:fundamenta\\w*|motiva\\w*|enfrent\\w*)\\b)[^;]*"
+            ],
+            [
+              "(?:(?:preliminarmente|de inicio|inicialmente),? )?(?:a |esta )?(?:r\\. )?sentenca\\b[^;]{0,40}? deve ser (?:declarada|decretada|reconhecida) nula\\b(?=[^;]*\\b(?:fundamenta\\w*|motiva\\w*|enfrent\\w*)\\b)[^;]*"
+            ],
+            [
+              "(?:(?:preliminarmente|de inicio|inicialmente),? )?(?:a |esta )?(?:r\\. )?sentenca\\b[^;]{0,40}?(?<!nao )(?:carece|e (?:carente|desprovida|destituida)) de (?:fundamentacao|motivacao)\\b(?=[^;]*\\bnul\\w*\\b)[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -87,6 +210,24 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Falta do valor correto e do demonstrativo.",
+          "citacao": "702,? (?:§§? ?(?:\\d+o?(?:,| e) ?)*2o?|paragrafos? (?:\\d+o?(?:,| e) ?)*2o?)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:{{embargante}})\\b[^;]{0,100}?\\b(?:nao|deixou de|sem) (?:declarou|declarar|declarado|indicou|indicar|indicado|apontou|apontar|apontado|informou|informar|especificou|especificar|apresentou|apresentar|apresentado|juntou|juntar|trouxe|trazer|demonstrou|demonstrar)\\b[^;]{0,60}?\\b(?:(?:o )?(?:valor|montante|quantia) (?:que (?:entende|entendia|reputa|considera)(?:va)? (?:correto|devido)|correto|devido)|demonstrativo|memoria de calculo|planilha)\\b[^;]*"
+            ],
+            [
+              "(?:os embargos(?: monitorios)?|a alegacao de excesso|a defesa)\\b[^;]{0,80}?\\b(?:nao|sem) (?:indic|declar|apont|apresent|acompanh|instru|trouxe|vier|veio)\\w*\\b[^;]{0,60}?\\b(?:(?:o )?(?:valor|montante|quantia) (?:correto|devido)|demonstrativo|memoria de calculo|planilha)\\b[^;]*"
+            ],
+            [
+              "(?:nao houve|inexiste|inexistiu|faltou|ausente|houve omissao (?:quanto a|na)) (?:a )?(?:indicacao|declaracao|apresentacao)\\b[^;]{0,40}?\\b(?:(?:do )?(?:valor|montante) (?:correto|devido)|demonstrativo)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -95,6 +236,27 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Não conhecimento da alegação de excesso.",
+          "citacao": "702,? (?:§§? ?(?:\\d+o?(?:,| e) ?)*3o?|paragrafos? (?:\\d+o?(?:,| e) ?)*3o?)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:essa|tal|a|sua|esta|referida) (?:omissao|falha|ausencia|falta)\\b[^;]{0,80}? |(?:por isso|assim|portanto|logo),? (?:se )?)?(?<!nao )(?:impoe|enseja|ensejava|implica|implicava|acarreta|acarretava|leva(?:ria)? a|conduz(?:iria)? a|gera|determina|exige|justifica|autoriza|deveria ter levado a|deveria ter ensejado)(?: (?:a|o|em))? (?:nao conhecimento|rejeicao(?: liminar)?|desconsideracao|inadmissibilidade|nao apreciacao|nao exame)\\b(?=[^;]*\\bexcesso\\b)[^;]*"
+            ],
+            [
+              "(?:a |essa |esta |tal )?(?:alegacao|tese|arguicao|materia) de excesso\\b[^;]{0,80}? (?:nao (?:deve|devem|deveria|deveriam|pode|podem|poderia|poderiam) ser (?:conhecid|examinad|apreciad|analisad)\\w*|(?<!\\bnao )deve(?:m|ria|riam)? ser (?:liminarmente )?(?:rejeitad|desconsiderad)\\w*(?: liminarmente)?|(?<!\\bnao )(?:e|sao|seria|seriam) (?:inadmissive(?:l|is)|liminarmente rejeitad\\w*))\\b[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:excesso|liminarmente)\\b)os embargos(?: monitorios)?\\b[^;]{0,80}? (?:nao (?:deve|devem|deveria|deveriam|pode|podem|poderia|poderiam) ser (?:conhecid|examinad|apreciad|analisad)\\w*|(?<!\\bnao )deve(?:m|ria|riam)? ser (?:liminarmente )?(?:rejeitad|desconsiderad)\\w*(?: liminarmente)?|(?<!\\bnao )(?:e|sao|seria|seriam) (?:inadmissive(?:l|is)|liminarmente rejeitad\\w*))\\b[^;]*"
+            ],
+            [
+              "(?:o juiz|o juizo|o magistrado|o tribunal|o julgador)\\b[^;]{0,40}?\\b(?:deveria ter deixado|deve deixar|devia deixar|devera deixar|deixara|nao poderia ter examinado|nao deveria ter examinado|nao podia examinar) (?:de examinar )?a alegacao de excesso\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -103,6 +265,27 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Dever do mutuário de restituir o que recebeu.",
+          "citacao": "586(?!\\d)(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?:[^;]{0,40}?\\b)?(?:o mutuario|daniel|o apelado|o embargante|o devedor)\\b[^;]{0,120}?(?<!nao )\\b(?:e|esta|fica|encontra-se|era) obrigad[oa] a (?:restituir|devolver|pagar)\\b[^;]*"
+            ],
+            [
+              "(?:[^;]{0,40}?\\b)?(?:o mutuario|daniel|o apelado|o embargante|o devedor)\\b[^;]{0,120}?(?<!nao )\\b(?:deve|devera|tem o dever de|precisa) (?:restituir|devolver)\\b[^;]*"
+            ],
+            [
+              "(?:cabe|incumbe|compete) (?:ao mutuario|a daniel|ao apelado|ao devedor|ao embargante) (?:restituir|devolver)\\b[^;]*"
+            ],
+            [
+              "(?:o )?(?:dever|obrigacao) d[eo] (?:mutuario |apelado |devedor )?(?:restituir|devolver)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -110,6 +293,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Juros compensatórios pactuados.",
+          "aceita": "(?=[^;]*\\bjuros compensatorios\\b)(?=[^;]*\\b(?:acrescid\\w*|acrescimo|devid[oa]s?|incid\\w*|exigive(?:l|is)|cobranca|cobrar|pagar|pagamento|somad\\w*|deve(?:m|ra|rao)?|tem direito|aplica\\w*)\\b)(?![^;]*\\bnao (?:sao|e|seria|seriam|deve|devem|incidem|incide) (?:devid|exigive|cobrad|acrescid)?\\w*\\b[^;]{0,30}\\bjuros\\b)[^;]*"
+        }
       ]
     },
     {
@@ -118,6 +308,14 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Cláusula penal pactuada.",
+          "citacao": "408(?!\\d)(?:,? {{cc}})?",
+          "aceita": "(?=[^;]*\\bclausula penal\\b)(?=[^;]*\\b(?:acrescid\\w*|acrescimo|devid[oa]s?|incid\\w*|exigive(?:l|is)|cobranca|cobrar|pagar|pagamento|somad\\w*|deve(?:m|ra|rao)?|tem direito|aplica\\w*)\\b)(?![^;]*\\bnao (?:incide|e devida|sao devid\\w*|deve|e exigivel|se aplica)\\b)[^;]*"
+        }
       ]
     },
     {
@@ -125,6 +323,32 @@
       "valores": [
         0,
         25
+      ],
+      "regras": [
+        {
+          "pontos": 25,
+          "motivo": "Pedido de declaração de nulidade da sentença.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela |o |pelo )?(?:declaracao|decretacao|reconhecimento|pronunciamento)(?: (?:de|da))? (?:nulidade|invalidade) d[ae] (?:r\\. |respeitavel |douta )?sentenca\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,60}?\\b(?:seja|que seja) (?:declarada|decretada|reconhecida|pronunciada) (?:a )?(?:nulidade d[ae] (?:r\\. )?sentenca|nula a (?:r\\. )?sentenca)\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,40}? )?(?:a |pela )?(?:anulacao|cassacao|invalidacao) d[ae] (?:r\\. |respeitavel )?sentenca\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,60}?\\b(?:seja|que seja) (?:anulada|cassada|invalidada) a (?:r\\. |respeitavel )?sentenca\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,60}?\\b(?:que )?a (?:r\\. |respeitavel )?sentenca (?:recorrida |apelada )?seja (?:anulada|cassada|invalidada|declarada nula)\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}})|(?:o |pelo )?(?:conhecimento e (?:o )?)?provimento)\\b[^;]{0,80}?\\b(?<!nao )(?:(?:anular|cassar|invalidar|declarar nula) a|(?:decretar|declarar|reconhecer) a nulidade da) (?:r\\. |respeitavel )?sentenca\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -132,6 +356,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de reforma da sentença.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela )?reforma (?:integral |total )?d[ae] (?:r\\. |respeitavel |douta )?sentenca\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\b(?:reform(?:ar|ando-se|e|ada|ando)|seja reformada)\\b[^;]{0,20}\\bsentenca\\b)[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:o |pelo )?(?:conhecimento e (?:o )?)?(?:integral )?provimento (?:d[oa] (?:presente )?(?:recurso|apelacao)|ao recurso|a apelacao)\\b(?=[^;]*\\b(?:reform\\w*|procedente\\w*|revis\\w*|conver\\w*|nulidade|anula\\w*)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -139,6 +380,26 @@
       "valores": [
         0,
         15
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Improcedência dos embargos monitórios.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,120}?\\b|(?:a |pela )?reforma\\b[^;]{0,120}?\\b|(?:o |pelo )?provimento\\b[^;]{0,120}?\\b)?(?:a |pela |o |pelo )?(?:julgar|julgue|julgando-se|julgamento de|julgamento pela|declarar|declarando-se|seja(?:m)? julgad[oa]s?) (?:totalmente |integralmente )?(?:improcedentes?|improcedencia)\\b[^;]{0,40}?\\b(?:d?os )?embargos(?! de declaracao)\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,120}?\\b|(?:a |pela )?reforma\\b[^;]{0,120}?\\b|(?:o |pelo )?provimento\\b[^;]{0,120}?\\b)?(?:a |pela )?(?:rejeicao|rejeitar|rejeitando-se|improcedencia) (?:d?os )?embargos(?: monitorios)?(?! de declaracao)\\b[^;]*"
+            ],
+            [
+              "os embargos(?: monitorios)? (?:devem|deveriam|merecem) ser (?:julgados improcedentes|rejeitados)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:que )?(?:os )?embargos(?: monitorios)?(?! de declaracao) sejam (?:julgados (?:totalmente |integralmente )?improcedentes|rejeitados)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -146,6 +407,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Constituição do título executivo judicial.",
+          "aceita": "[^;]*?\\b(?<!(?:deixou|deixando|deixa|deixar|sem) de )(?<!sem )(?:constituir|constituicao|constituindo-se|constituir-se|constitua|constituira-se|constituido|formacao|formar|conversao|converter|convertendo-se)\\b[^;]{0,60}?\\btitulo executivo\\b[^;]*"
+        }
       ]
     },
     {
@@ -154,6 +422,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas processuais ou inversão da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:(?:ao pagamento|a pagar|ao reembolso) d(?:as|e)|nas|as|em) (?:custas|despesas)\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Honorários ou inversão da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:(?:ao pagamento|a pagar) d(?:as|e|os)|n(?:as|os)|a(?:s|os)|em) (?:(?:custas|despesas)(?: processuais)? e (?:d(?:os|e) |nos |aos |em )?)?honorarios\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -161,9 +461,34 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Apelação cível",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

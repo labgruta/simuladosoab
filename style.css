@@ -405,6 +405,10 @@ a.btn { display: inline-block; text-decoration: none; }
 .redigir textarea { width:100%; resize:vertical; padding:1em; line-height:1.6; }
 .redigir textarea, .redigir select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; }
 .redigir select { padding:.4em; max-width:100%; }
+.redigir .contador { margin-top:.2em; color:var(--muted); font-variant-numeric:tabular-nums; }
+.redigir .contador[data-faixa="perto"] { color:var(--warn); }
+.redigir .contador[data-faixa="cheio"], .redigir .contador[data-faixa="acima"] { color:var(--bad); font-weight:600; }
+.redigir #limite:empty { margin:0; }
 .redigir .card { margin-block:1rem; }
 .redigir #relatorio section { padding-block:1rem; border-top:1px solid var(--line); }
 .redigir #relatorio { overflow-wrap:anywhere; }

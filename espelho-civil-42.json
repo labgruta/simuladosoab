@@ -1,8 +1,29 @@
 {
   "id": "42",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Elvira Freitas, aposentada, com 82 anos de idade, residente e domiciliada em Belo Horizonte, MG, celebrou contrato de empréstimo consignado com o Banco XYZ S.A., em uma agência localizada no bairro de Lourdes, na capital mineira, sendo informada de que os valores das prestações seriam descontados diretamente em seu benefício previdenciário. Posteriormente, tentou celebrar contrato de mútuo com outra instituição financeira, mas o crédito foi negado devido a um débito relativo ao contrato de cartão de crédito consignado, utilizado na função saque, com o Banco XYZ S.A.\n\nNesse momento, teve ciência de que, além do contrato de empréstimo consignado, houve a celebração do contrato de cartão de crédito com juros acima do primeiro contrato. Realmente, havia sacado quantia pecuniária, contudo acreditava ser fruto do empréstimo consignado. Inconformada, Elvira ingressou em Juízo contra o Banco XYZ S.A., sustentando que o requerido agiu de forma arbitrária e abusiva ao realizar a contratação de cartão de crédito consignado sem antes lhe esclarecer todos os pontos do contrato. Ela alegou a necessidade da revisão do contrato de crédito, com conversão do negócio jurídico para a modalidade de empréstimo consignado comum com juros menores. Além disso, sustentou sua condição de idosa e se tratar de um contrato de adesão, sendo a interpretação em seu favor.\n\nNo despacho da exordial, foram negados os benefícios da justiça gratuita à autora, não tendo sido oposto agravo de instrumento. Em contestação, o Banco alegou a validade do contrato e sua boa-fé subjetiva, visto que não teve a intenção de causar dano ao consumidor e sim, aumentar a linha de crédito. A sentença proferida pelo juízo de uma Vara Cível da Comarca de Belo Horizonte julgou improcedente o pedido da autora com o argumento da celebração válida do contrato e da falta de comprovação de dolo ou culpa da ré, condenando a autora à litigância de má-fé pelo Art. 80, inciso III, do CPC, visto que a intenção da autora era não pagar o valor total devido.\n\nNo que tange à alegação do contrato de adesão, o douto Juízo compreendeu a validade dos termos e da adesão da consumidora. Por conseguinte, a autora foi condenada ao pagamento dos ônus de sucumbência, sendo os honorários sucumbenciais fixados em 10% do valor da causa e multa de 5% do valor da causa devido à litigância de má-fé.\n\nA sentença foi publicada na segunda-feira, dia 14 de outubro de 2024, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) de Elvira, a peça processual cabível para a defesa dos interesses de sua cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. A peça processual deverá ser datada no último dia do prazo para a apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/645/1345564_OAB%2042%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pugna|postula|pleiteia",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
+    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar|apresentacao de|oferecimento de|oferta de)(?: as| suas)? )?(?:contrarrazoes|contra-razoes)|(?:apresentar|oferecer) resposta|contra-arrazoar|responder (?:ao|o) recurso",
+    "uf": ",? ?(?:[/-] ?)?mg\\b|,? \\(mg\\)|,? (?:no |do )?estado de minas gerais",
+    "reu": "(?:o )?(?:banco(?: xyz(?: s\\.?\\s?a\\.?)?)?(?: apelado)?|apelado|recorrido|requerido|reu|fornecedor|instituicao financeira(?: apelada| recorrida)?)",
+    "apelado": "apelad[oa]|recorrid[oa]|banco(?: xyz(?: s\\.?\\s?a\\.?)?)?(?: apelado)?|instituicao financeira(?: apelada| recorrida)?|parte (?:contraria|adversa|apelada|recorrida)",
+    "condenado": "d[ao] (?:apelad[oa]|recorrid[oa]|banco(?: xyz(?: s\\.?\\s?a\\.?)?)?|reu|requerido|instituicao financeira)|da parte (?:apelada|recorrida|contraria|adversa)",
+    "consumidora": "(?:a )?(?:apelante|consumidora|autora|mutuaria|recorrente|elvira(?: freitas)?)",
+    "cdc": "(?:do |da )?(?:cdc|codigo de defesa do consumidor|lei (?:no |n\\. ?)?8\\.?078(?:/(?:19)?90|, de 1990)?)",
+    "estatuto": "(?:d[ao] )?(?:lei (?:no |n\\. ?)?10\\.?741(?:/(?:20)?03|, de 2003)?|estatuto d[ao] (?:pessoa )?idos[ao])",
+    "local": "belo horizonte(?:/mg| ?- ?mg|, mg| \\(mg\\))?|local(?:\\.{2,})?",
+    "data": "0?4/11/(?:20)?24|0?4\\.11\\.(?:20)?24|0?4-11-(?:20)?24|0?4 de novembro de 2024"
+  },
   "quesitos": [
     {
       "exige": "1. A apelação deve ser dirigida ao Juízo de Direito da XX Vara Cível da Comarca de Belo Horizonte (0,10).",
@@ -13,9 +34,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)xx vara civel (?:da comarca )?de belo horizonte(?: ?[/,-] ?[a-z]{2})?",
+          "zona": "inicio",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?vara civel (?:da comarca )?de belo horizonte(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -24,6 +45,24 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Destinatário das razões.",
+          "aceita": "(?:(?:ao|a|o) )?(?:(?:egregio|colendo|excelentissimo|exmo\\.?|e\\.) )?(?:(?:senhor|sr\\.?) )?(?:desembargador(?: presidente)? do )?(?:tribunal de justica (?:do estado )?de minas gerais|tj ?[/-]? ?mg)[,.:]?",
+          "variantes": [
+            [
+              "(?:as )?razoes(?: de apelacao| do recurso| recursais)?\\b[^;]{0,60}?\\b(?:ao|para o|dirigidas ao|enderecadas ao|perante o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?de minas gerais|tj ?[/-]? ?mg)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\bremessa (?:dos autos |do recurso |da apelacao )?(?:ao|para o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?de minas gerais|tj ?[/-]? ?mg)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:remetid\\w*|encaminhad\\w*|remeter|encaminhar|remetam-se|encaminhem-se|subam|subirem)\\b[^;]{0,40}?\\b(?:ao|para o) (?:(?:egregio|colendo|e\\.) )?(?:tribunal de justica (?:do estado )?de minas gerais|tj ?[/-]? ?mg)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -31,6 +70,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Nome e qualificação da apelante.",
+          "aceita": "(?:(?:o |a )?(?:apelante|autor|autora|recorrente)[:,]? )?elvira(?: freitas)?\\b(?:,? (?:ja|devidamente) qualificad[oa]\\b[^;]*|(?=[^;]*\\b(?:qualificad[oa]|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|aposentad[oa])\\b)(?=[^;]*\\b(?:vem|venho|interpor|interpoe|apresentar|apresenta|recorrer|nos autos)\\b)[^;]*)"
+        }
       ]
     },
     {
@@ -38,6 +84,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Nome e qualificação do apelado.",
+          "aceita": "[^;]*?\\b(?:em face d[aeo]|contra|apelad[oa][:,]?|recorrid[oa][:,]?)(?: [oa])? banco(?: xyz(?: s\\.?\\s?a\\.?)?)?(?=[^;]*\\b(?:qualificad[oa]|pessoa juridica|cnpj|sede|inscrit[oa]|endereco)\\b)[^;]*"
+        }
       ]
     },
     {
@@ -50,8 +103,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "o prazo para interpor a apelacao e de (?:15|quinze) dias uteis",
-          "motivo": "Prazo recursal em dias úteis."
+          "motivo": "Prazo de 15 dias úteis.",
+          "citacao": "1\\.?003,? (?:§ ?5o?|paragrafo 5o?)(?!\\d)(?:,? {{cpc}})?",
+          "aceita": "(?=[^;]*\\b(?:tempestiv\\w*|prazo)\\b)(?=[^;]*\\b(?:15|quinze)(?: \\(quinze\\))? dias uteis\\b)(?![^;]*\\b(?:intempestiv\\w*|contrarrazoes|contra-razoes|contra-arrazoar|resposta|intimacao|intimad[oa]s?)\\b)(?![^;]*\\bnao (?:e|foi|esta|seria) tempestiv)[^;]*"
         }
       ]
     },
@@ -60,6 +114,13 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Recolhimento do preparo.",
+          "aceita": "(?=[^;]*\\b(?:preparo|custas recursais|custas de preparo|porte de remessa)\\b)(?=[^;]*\\b(?:recolh\\w*|comprov\\w*|pag[oa]s?|pagamento|efetuad[oa]s?|guias?|anex\\w*|junt\\w*)\\b)(?![^;]*\\b(?:nao|sem|deixa(?:r)? de|deixou de|deixando de)\\b (?:(?:foi|foram|e|esta|houve|ha|o|a|os|as|ser|sido|se|efetuado|realizado) ){0,3}(?:recolh\\w*|pag\\w*|preparo|comprov\\w*|efetu\\w*)\\b)(?![^;]*\\b(?:dispens\\w*|isent\\w*|isencao)\\b)(?![^;]*\\bgratuidade (?:de justica |da justica )?(?:foi )?(?:deferida|concedida)\\b)[^;]*"
+        }
       ]
     },
     {
@@ -68,6 +129,30 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de intimação para contrarrazões.",
+          "citacao": "1\\.?010,? (?:§§? ?1o?|paragrafo 1o?)(?!\\d)(?:(?:,| e) ?(?:§ ?)?\\d+o?)*(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:a |pela )?intimacao d[aeo] (?:{{apelado}})(?:,? [^;]{0,40}?,?)? para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:que )?seja(?:m)? (?:o |a )?(?:{{apelado}}) intimad[oa]s? para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) nao (?:haja|houver) retratacao|em seguida|ato continuo|outrossim|ademais|por fim|ainda),? )?(?:{{pedir}}) (?:que )?seja intimad[oa] (?:o |a )?(?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:a |pela )?intimacao d[aeo] (?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "intime-se (?:o |a )?(?:{{apelado}}) para,? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -76,6 +161,14 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Prioridade de tramitação pela idade da apelante.",
+          "citacao": "(?:1\\.?048,? (?:inciso )?i\\b(?:,? {{cpc}})?|3o?,? (?:§ ?2o?|paragrafo 2o?)(?!\\d),? (?:{{estatuto}}))",
+          "aceita": "(?=[^;]*\\bprioridade\\b)(?=[^;]*\\b(?:tramitacao|processamento|julgamento|andamento)\\b)(?=[^;]*\\b(?:82|oitenta e dois|idos[ao]s?|idade|80 anos|octogenari\\w*|maior de (?:60|80|sessenta|oitenta) anos)\\b)(?![^;]*\\bnao (?:tem|possui|faz jus|ha|cabe)\\b[^;]{0,30}\\bprioridade\\b)[^;]*"
+        }
       ]
     },
     {
@@ -83,6 +176,21 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Relato do contrato, do cartão consignado e da sentença.",
+          "conjunto": {
+            "alcance": 6,
+            "padroes": [
+              "\\bconsignad[oa]\\b",
+              "\\bcartao de credito\\b",
+              "\\bimproceden(?:te|tes|cia)\\b",
+              "\\b(?:ma[- ]fe|litigancia)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -91,6 +199,30 @@
         0,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Violação do dever de informação.",
+          "citacao": "{{livre}}(?:6o?,? (?:inciso )?iii\\b|54-d,? (?:inciso )?i\\b)(?:,? (?:{{cdc}}))?",
+          "variantes": [
+            [
+              "(?:a conduta d[oa] )?(?:{{reu}})(?: (?:tambem|ainda|claramente|nitidamente))? (?<!nao )(?:violou|descumpriu|infringiu|desrespeitou|feriu|ofendeu|afrontou|(?:nao|deixou de) (?:observou|observar|cumpriu|cumprir|respeitou|respeitar)) (?:o |seu )?dever (?:legal )?de (?:informacao|informar|esclarecimento|esclarecer|transparencia)\\b[^;]*"
+            ],
+            [
+              "(?:houve|ha|configurou-se|configura-se|ocorreu|resta configurada|restou configurada|esta configurada|ficou configurada|esta caracterizada|ficou caracterizada|e (?:clara|evidente|manifesta|patente)) (?:a |clara |evidente |manifesta |nitida )?(?:violacao|ofensa|afronta|descumprimento|inobservancia|desrespeito) (?:a|ao|do) (?:direito (?:a|de) informacao|dever de informa(?:cao|r))\\b[^;]*"
+            ],
+            [
+              "(?:o )?dever de informa(?:cao|r)\\b[^;]{0,60}? (?:foi|restou|ficou) (?:claramente |manifestamente )?(?:violado|descumprido|desrespeitado|inobservado|ignorado|ofendido)\\b[^;]*"
+            ],
+            [
+              "(?:{{reu}})\\b[^;]{0,30}? (?:nao|deixou de) (?:informou|informar|esclareceu|esclarecer|prestou|prestar|explicou|explicar)\\b[^;]{0,80}?\\b(?:adequad\\w*|clar\\w*|devid\\w*|suficient\\w*|corret\\w*|precis\\w*|ostensiv\\w*|modalidade|cartao de credito|natureza)\\b[^;]*"
+            ],
+            [
+              "(?:a )?(?:violacao|ofensa|afronta|descumprimento|inobservancia) (?:a|ao|do) dever de informa(?:cao|r)\\b[^;]{0,80}?\\b(?:e|esta|ficou|restou|mostra-se|revela-se) (?:clara|evidente|manifesta|caracterizada|configurada|patente|comprovada)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -99,6 +231,30 @@
         0,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Violação da boa-fé objetiva.",
+          "citacao": "{{livre}}(?:(?:51,? (?:inciso )?iv\\b|4o?,? (?:inciso )?iii\\b)(?:,? (?:{{cdc}}))?|(?:113|422)(?:,? {{cc}})?)",
+          "variantes": [
+            [
+              "(?:(?:a conduta|a atuacao|o comportamento) d[oa] )?(?:{{reu}})(?: (?:tambem|ainda|claramente|nitidamente))? (?<!nao )(?:violou|descumpriu|infringiu|desrespeitou|feriu|ofendeu|afrontou|(?:nao|deixou de) (?:observou|observar|respeitou|respeitar)) (?:o principio da |a )?boa[- ]fe objetiva\\b[^;]*"
+            ],
+            [
+              "(?:houve|ha|configurou-se|configura-se|ocorreu|resta configurada|restou configurada|esta configurada|ficou configurada|esta caracterizada|ficou caracterizada|e (?:clara|evidente|manifesta|patente)) (?:a |clara |evidente |manifesta |nitida )?(?:violacao|ofensa|afronta|desrespeito|inobservancia|quebra) (?:a|ao principio da|do principio da|da) boa[- ]fe objetiva\\b[^;]*"
+            ],
+            [
+              "(?:o principio da |a )?boa[- ]fe objetiva\\b[^;]{0,60}? (?:foi|restou|ficou) (?:claramente |manifestamente )?(?:violad[ao]|desrespeitad[ao]|inobservad[ao]|ofendid[ao]|afrontad[ao]|quebrad[ao])\\b[^;]*"
+            ],
+            [
+              "(?:a conduta|a atuacao|o comportamento) d[oa] (?:{{reu}}) (?:e|foi|mostra-se|revela-se) (?:contraria|incompativel|ofensiva) (?:a|com a|ao principio da) boa[- ]fe objetiva\\b[^;]*"
+            ],
+            [
+              "(?:{{reu}})\\b[^;]{0,30}? (?:nao agiu|deixou de agir|nao atuou) (?:com|de acordo com a|conforme a|segundo a|pautad[oa] na) boa[- ]fe objetiva\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -107,6 +263,30 @@
         0,
         40,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "motivo": "Condição de pessoa idosa da consumidora.",
+          "citacao": "{{livre}}2o?,? (?:{{estatuto}})",
+          "variantes": [
+            [
+              "(?:{{consumidora}})\\b(?![^;]{0,40}?\\bnao (?:e|era|seria)\\b)[^;]{0,40}? (?:e|era|sendo) (?:pessoa |consumidora |mutuaria )?(?:idosa|hipervulneravel)\\b[^;]*"
+            ],
+            [
+              "(?:por (?:se tratar de|ser)|tratando-se de|sendo) (?:pessoa |consumidora |mutuaria )?idosa\\b[^;]*"
+            ],
+            [
+              "(?:a )?(?:condicao|qualidade) de (?:pessoa )?idosa d[ae] (?:apelante|consumidora|autora|mutuaria|elvira)\\b[^;]*"
+            ],
+            [
+              "(?:deve|devem|deveria) ser considerad[ao] (?:a condicao de (?:pessoa )?idosa|que a (?:apelante|consumidora|autora|mutuaria) e (?:pessoa )?idosa)\\b[^;]*"
+            ],
+            [
+              "(?:{{consumidora}})\\b[^;]{0,30}? (?:tem|possui|conta com) (?:82|oitenta e dois) anos\\b[^;]{0,60}?\\bidos[ao]\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -118,6 +298,30 @@
         40,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Contrato de adesão.",
+          "citacao": "{{livre}}(?:47(?:,? (?:{{cdc}}))?|423(?:,? {{cc}})?)(?!\\d)",
+          "variantes": [
+            [
+              "(?:(?:como|considerando que|tendo em vista que|uma vez que|ja que|visto que|dado que|porque) )?(?:o |este |esse |tal )?(?:contrato|negocio juridico|pacto|instrumento|ajuste)\\b(?![^;]{0,60}?\\bnao (?:e|era|configura|constitui|se caracteriza|caracteriza)\\b)[^;]{0,60}? (?:e|era|configura|constitui|caracteriza-se como|consubstancia|se caracteriza como|enquadra-se como) (?:um |verdadeiro |tipico )?(?:contrato )?de adesao\\b[^;]*"
+            ],
+            [
+              "(?:por se tratar|tratando-se|trata-se|cuida-se|por ser|sendo|como se trata)(?: de)? (?:um |de )?contrato de adesao\\b[^;]*"
+            ],
+            [
+              "(?:a contratacao|o contrato|a avenca|o negocio) (?:se deu|ocorreu|foi (?:celebrad[ao]|firmad[ao]|formalizad[ao]|realizad[ao])) (?:por meio de|mediante|em|sob a forma de|na forma de|via) (?:um )?contrato de adesao\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Interpretação mais favorável à consumidora.",
+          "citacao": "{{livre}}(?:47(?:,? (?:{{cdc}}))?|423(?:,? {{cc}})?)(?!\\d)",
+          "aceita": "(?![^;]*\\bnao (?:deve|devem|pode|podem|cabe|se aplica|ha)\\b[^;]{0,40}\\binterpret)(?:(?=[^;]*\\b(?:interpretad[ao]s?|interpretacao|interpretar)\\b[^;]{0,60}?\\b(?:mais favoravel|favoravelmente|em favor|pro)\\b[^;]{0,20}?\\b(?:consumidora?|aderente|apelante|autora|mutuaria|parte aderente|parte mais fraca)\\b)|(?=[^;]*\\bin dubio pro (?:consumidor|aderente)\\b))[^;]*"
+        }
       ]
     },
     {
@@ -126,6 +330,33 @@
         0,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Ausência de litigância de má-fé.",
+          "citacao": "{{livre}}80,? (?:inciso )?iii\\b(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:nao (?:houve|ha|ocorreu|existe|existiu|se configurou|se configura|restou configurada|ficou configurada|esta configurada|se caracteriza|se caracterizou|ficou caracterizada|restou caracterizada)|inexiste|inexistiu|e inexistente|nao ha que se falar em) (?:a |qualquer |em )?litigancia de ma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?:{{consumidora}})\\b[^;]{0,30}? (?:nao|jamais|em nenhum momento) (?:litigou|agiu|atuou|procedeu) (?:de|com) ma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?:a )?condenacao (?:da (?:apelante|autora|recorrente) )?(?:por|em) litigancia de ma[- ]fe (?:e|foi|se mostra|mostra-se|revela-se) (?:indevida|injusta|descabida|incabivel|ilegal|equivocada|improcedente|ilegitima|abusiva)\\b[^;]*"
+            ],
+            [
+              "(?:a )?(?:conduta|atuacao|postura) d[ae] (?:apelante|autora|recorrente|consumidora|elvira)\\b[^;]{0,40}? nao (?:configura|caracteriza|se enquadra (?:em|como)) (?:litigancia de )?ma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?:[^;]{0,120}?\\b)?nao se (?:aplica|configura|verifica) (?:a hipotese d)?o art 80,? (?:inciso )?iii\\b[^;]*"
+            ],
+            [
+              "(?:o )?(?:pedido|ajuizamento|exercicio)\\b[^;]{0,80}?\\bnao (?:configura|caracteriza|constitui) (?:litigancia de )?ma[- ]fe\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -133,6 +364,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de conhecimento do recurso.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:o |pelo )?conhecimento (?:e (?:o )?(?:integral )?provimento )?d[oa] (?:presente )?(?:recurso|apelacao)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) (?:que )?seja (?:o (?:presente )?recurso|a (?:presente )?apelacao) conhecid[oa]\\b[^;]*"
+            ],
+            [
+              "(?:o (?:presente )?recurso|a (?:presente )?apelacao) (?:deve|merece) ser conhecid[oa]\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -142,6 +390,31 @@
         20,
         30,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de provimento para reformar a sentença.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela )?reforma (?:integral |total )?d[ae] (?:r\\. |respeitavel |douta )?sentenca\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\b(?:reform(?:ar|ando-se|e|ada|ando)|seja reformada)\\b[^;]{0,20}\\bsentenca\\b)[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:o |pelo )?(?:conhecimento e (?:o )?)?(?:integral )?provimento (?:d[oa] (?:presente )?(?:recurso|apelacao)|ao recurso|a apelacao)\\b(?=[^;]*\\b(?:reform\\w*|procedente\\w*|revis\\w*|conver\\w*|nulidade|anula\\w*)\\b)[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:o )?(?:conhecimento e (?:o )?)?provimento\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 30,
+          "motivo": "Revisão do cartão consignado para empréstimo consignado.",
+          "aceita": "(?:(?:{{pedir}})\\b[^;]{0,120}?\\b|(?:o |pelo )?(?:integral )?provimento\\b[^;]{0,120}?\\b|(?:a |pela )?reforma\\b[^;]{0,120}?\\b)?(?:a |pela )?(?:revisao|revisar|revisando-se|conversao|converter|convertendo-se|convertendo-o|readequacao|readequar|adequacao|adequar|transformacao|transformar)\\b[^;]{0,80}?\\b(?:cartao de credito|contrato|negocio)\\b[^;]{0,120}?\\bemprestimo consignado\\b[^;]*"
+        }
       ]
     },
     {
@@ -149,6 +422,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de afastamento da condenação por má-fé.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}})\\b[^;]{0,60}? )?(?:a |pela |o |pelo )?(?:revogacao|reforma|exclusao|afastamento|cassacao|anulacao|desconstituicao|cancelamento)(?: integral| total)? d[ae] (?:condenacao|multa|penalidade|sancao|pena)\\b[^;]{0,60}?\\bma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,60}?\\b(?:afast\\w*|revog\\w*|exclu\\w*|cass\\w*|cancel\\w*|reform\\w*)\\b[^;]{0,40}?\\b(?:condenacao|multa|penalidade)\\b[^;]{0,60}?\\bma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:que )?seja(?:m)? (?:afastad|revogad|excluid|cassad|cancelad|reformad)\\w* (?:a )?(?:condenacao|multa|penalidade)\\b[^;]{0,60}?\\bma[- ]fe\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -156,6 +446,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Condenação do apelado na sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:(?:ao pagamento|a pagar|ao reembolso) d(?:as|e|os)|n(?:as|os)|a(?:s|os)|em) (?:(?:custas|despesas)(?: processuais)?(?: e| bem como)(?: d(?:os|e)| nos| aos| em)? honorarios|honorarios(?: advocaticios| sucumbenciais)*(?: e| bem como)(?: d(?:as|e)| nas| as| em)? (?:custas|despesas))\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -163,9 +470,34 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Apelação cível",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

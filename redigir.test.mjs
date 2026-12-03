@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import casos from './redacao-casos.mjs';
 import {corrigir} from './redacao-corretor.mjs';
+import {separarFrases} from './redacao-texto.mjs';
 import worker from './worker.mjs';
 
 const piloto = casos[0];
@@ -183,7 +184,7 @@ test('API · limites em bytes e caracteres, inclusive UTF-8 dividido entre bloco
     method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body,
     duplex: 'half'
   });
-  const dados = { caso: piloto.id, versao: piloto.versao, texto: 'á'.repeat(60000) };
+  const dados = { caso: piloto.id, versao: piloto.versao, texto: 'á'.repeat(50000) };
   const bytes = new TextEncoder().encode(JSON.stringify(dados));
   const corte = bytes.indexOf(0xc3) + 1;
   const blocos = new ReadableStream({
@@ -202,4 +203,207 @@ test('API · limites em bytes e caracteres, inclusive UTF-8 dividido entre bloco
   const noLimite = corpo + ' '.repeat(256000 - new TextEncoder().encode(corpo).length);
   assert.equal((await entregar(noLimite)).status, 200);
   assert.equal((await entregar(noLimite + ' ')).status, 413);
+});
+
+test('API · até 2.000 frases, e cada linha conta como uma', async () => {
+  const linhas = n => ({ caso: piloto.id, versao: piloto.versao, texto: 'Requer.\n'.repeat(n) });
+  assert.equal((await post(linhas(2000))).status, 200);
+  const recusa = await post(linhas(2001));
+  assert.equal(recusa.status, 400);
+  assert.match((await recusa.json()).erro, /até 2\.000 frases/);
+});
+
+test('Formato livre · frase sem pontuação é dividida e o custo cresce com o texto', () => {
+  const citacoes = 'art. 12 do CDC, art. 702, § 2º, do CPC, '.repeat(1300).slice(0, 50000);
+  const frases = separarFrases(citacoes, true);
+  assert.ok(frases.length > 30 && frases.every(f => f.original.length <= 1500));
+  assert.equal(frases.map(f => f.original).join(' ').replace(/\s+/g, ' '), citacoes.trim().replace(/\s+/g, ' '));
+  // Antes do limite por frase e da janela das citações finais, este texto levava cerca de 500 ms.
+  for (const id of ['34', '36']) {
+    const caso = casos.find(c => c.id === id);
+    const inicio = performance.now();
+    corrigir(caso, citacoes);
+    corrigir(caso, 'em face de Daniel e do Banco XYZ contra Botus '.repeat(1100).slice(0, 50000));
+    assert.ok(performance.now() - inicio < 100, 'Exame ' + id + ' lento demais');
+  }
+});
+
+const referencias = [['36', 'apelacao-36.md'], ['42', 'apelacao-42.md'], ['47', 'inicial-47.md']];
+for (const [id, arquivo] of referencias) {
+  test('Exame ' + id + ' · peça de referência pela API confirma os ' + casos.find(c => c.id === id).quesitos.length + ' quesitos', async () => {
+    const {readFile} = await import('node:fs/promises');
+    const texto = await readFile(new URL('./testes/' + arquivo, import.meta.url), 'utf8');
+    const caso = casos.find(c => c.id === id);
+    const resposta = await post({caso: id, versao: caso.versao, texto});
+    assert.equal(resposta.status, 200);
+    const r = await resposta.json();
+    assert.equal(r.confirmados, 500);
+    assert.ok(r.quesitos.every(q => q.pendente === 0 && q.evidencias.length > 0));
+    for (const q of r.quesitos) for (const e of q.evidencias) assert.ok(texto.includes(e.trecho));
+    // O enunciado colado não vale como peça: no máximo a exposição dos fatos (0,10).
+    assert.ok(corrigir(caso, caso.enunciado).confirmados <= 10);
+  });
+}
+
+const sondas = {
+  47: [
+    [1, 10, 'Ao Juízo de Direito da Vara Cível da Comarca da Capital do Estado do Rio de Janeiro'],
+    [1, 10, 'Exmo. Sr. Dr. Juiz de Direito da __ Vara Cível da Comarca do Rio de Janeiro/RJ'],
+    [1, 0, 'Ao Juízo de Direito da Vara Cível da Comarca de São Paulo/SP'],
+    [1, 0, 'Ao Egrégio Tribunal de Justiça do Estado do Rio de Janeiro'],
+    [2, 20, 'NAPOLEÃO, brasileiro, representante comercial, residente no Rio de Janeiro, vem propor ação indenizatória em face de BOTUS AUTOMÓVEIS DO BRASIL LTDA., pessoa jurídica de direito privado, com sede no endereço ...'],
+    [2, 10, 'NAPOLEÃO, brasileiro, representante comercial, vem propor ação indenizatória em face de CARROS BONS LTDA., pessoa jurídica de direito privado.'],
+    [3, 10, 'Requer a concessão da gratuidade de justiça, nos termos do art. 98 do CPC.'],
+    [3, 10, 'Junta-se o comprovante de recolhimento das custas iniciais.'],
+    [3, 0, 'As custas não foram recolhidas.'],
+    [4, 70, 'Napoleão é consumidor, pois adquiriu o veículo como destinatário final (art. 2º do CDC).'],
+    [4, 30, 'O autor se enquadra no conceito de consumidor do art. 2º do CDC.'],
+    [4, 0, 'Napoleão não é consumidor, pois usa o veículo em sua atividade profissional.'],
+    [4, 0, 'A ré é fornecedora, nos termos do art. 3º do CDC.'],
+    [5, 60, 'Faz jus o autor à inversão do ônus da prova, por ser hipossuficiente.'],
+    [5, 70, 'É cabível a inversão do ônus da prova, ante a verossimilhança das alegações (art. 6º, VIII, do CDC).'],
+    [5, 0, 'Não é cabível a inversão do ônus da prova.'],
+    [6, 40, 'A responsabilidade do fabricante é objetiva, independentemente de culpa, nos termos do art. 12 do CDC.'],
+    [6, 20, 'Trata-se de fato do produto, pois o defeito causou um acidente de consumo.'],
+    [6, 0, 'A responsabilidade da ré é subjetiva.'],
+    [6, 60, 'A responsabilidade do fornecedor pelo fato do produto é objetiva (art. 12 do CDC).'],
+    [6, 20, 'Não se trata de mero vício do produto, mas de fato do produto.'],
+    [6, 0, 'Não se trata de fato do produto.'],
+    [6, 0, 'A responsabilidade da ré não é objetiva.'],
+    [7, 50, 'A ré deve indenizar todos os danos materiais sofridos pelo autor (art. 6º, VI, do CDC).'],
+    [7, 0, 'A ré não tem o dever de indenizar.'],
+    [7, 0, 'A ré deve indenizar os danos morais sofridos pelo autor.'],
+    [7, 40, 'A ré deve indenizar os danos materiais e morais sofridos pelo autor.'],
+    [8, 50, 'Os danos emergentes correspondem aos R$ 2.000,00 pagos pelo autor no conserto e aos R$ 24.000,00 da desvalorização do veículo.'],
+    [8, 0, 'Os danos emergentes somam R$ 20.000,00.'],
+    [9, 50, 'Os lucros cessantes são de R$ 30.000,00, valor dos negócios que o autor deixou de fazer.'],
+    [9, 0, 'Não há lucros cessantes.'],
+    [9, 0, 'Requer indenização por danos morais de R$ 30.000,00.'],
+    [10, 30, 'Requer a procedência do pedido para condenar a ré a pagar indenização por danos materiais de R$ 56.000,00.'],
+    [10, 30, 'Requer seja julgado procedente o pedido, condenando-se a ré ao pagamento de R$ 56.000,00 a título de danos materiais.'],
+    [10, 0, 'Requer a improcedência do pedido.'],
+    [10, 0, 'Requer a condenação da ré ao pagamento de indenização por danos morais.'],
+    [10, 30, 'Requer a condenação da ré ao pagamento de indenização por danos materiais e morais.'],
+    [11, 20, 'Requer a condenação da ré nas custas e nos honorários advocatícios.'],
+    [11, 20, 'Requer a condenação da ré ao pagamento dos ônus da sucumbência.'],
+    [11, 20, 'Requer a condenação da ré em custas e honorários advocatícios.'],
+    [11, 0, 'Requer a condenação do autor nas custas e nos honorários advocatícios.'],
+    [12, 20, 'Requer a inversão do ônus da prova.'],
+    [12, 0, 'O autor dispensa a inversão do ônus da prova.'],
+    [13, 10, 'Protesta provar o alegado por todos os meios de prova admitidos.'],
+    [13, 10, 'Requer a produção de prova pericial e documental.'],
+    [13, 0, 'Não há provas a produzir.'],
+    [14, 10, 'O autor não tem interesse na audiência de conciliação.'],
+    [14, 10, 'O autor opta pela realização de audiência de conciliação ou de mediação (art. 319, VII, do CPC).'],
+    [15, 10, 'Dá-se à causa o valor de R$ 56.000,00 (cinquenta e seis mil reais).'],
+    [15, 10, 'Valor da causa: R$ 56.000,00.'],
+    [15, 0, 'Dá-se à causa o valor de R$ 120.000,00.'],
+    [16, 10, 'Rio de Janeiro, data.\nAdvogado\nOAB/RJ nº'],
+  ],
+  42: [
+    [1, 10, 'Ao Juízo de Direito da ... Vara Cível da Comarca de Belo Horizonte/MG'],
+    [1, 0, 'Ao Egrégio Tribunal de Justiça do Estado de Minas Gerais'],
+    [2, 10, 'Egrégio Tribunal de Justiça do Estado de Minas Gerais'],
+    [2, 10, 'Ao Egrégio TJMG.'],
+    [2, 0, 'Egrégio Tribunal de Justiça do Estado de São Paulo'],
+    [3, 10, 'ELVIRA, já qualificada nos autos da ação revisional, vem interpor apelação.'],
+    [4, 10, 'ELVIRA, já qualificada nos autos da ação revisional movida em face do BANCO XYZ S.A., também qualificado, vem interpor apelação.'],
+    [5, 20, 'A apelação é tempestiva, interposta no prazo de 15 dias úteis (art. 1.003, § 5º, do CPC).'],
+    [5, 0, 'Requer a intimação do apelado para apresentar contrarrazões no prazo de 15 dias úteis.'],
+    [6, 20, 'O preparo foi recolhido, conforme guia anexa.'],
+    [6, 20, 'Requer a juntada do comprovante do preparo.'],
+    [6, 0, 'A apelante é isenta de preparo.'],
+    [6, 0, 'Deixa de recolher o preparo por ser beneficiária da gratuidade de justiça.'],
+    [7, 30, 'Requer a intimação do apelado para apresentar contrarrazões no prazo legal (art. 1.010, § 1º, do CPC).'],
+    [7, 0, 'Requer a intimação da apelante para apresentar contrarrazões.'],
+    [8, 30, 'Requer a prioridade de tramitação, por ser a apelante pessoa idosa, com 82 anos (art. 1.048, I, do CPC).'],
+    [8, 0, 'A apelante não tem direito à prioridade de tramitação.'],
+    [9, 10, 'Elvira contratou empréstimo consignado com o banco. Depois, descobriu um cartão de crédito consignado. A sentença julgou o pedido improcedente e a condenou por litigância de má-fé.'],
+    [9, 0, 'Elvira contratou empréstimo.'],
+    [10, 40, 'O banco descumpriu o dever de informação (art. 6º, III, do CDC).'],
+    [10, 0, 'O banco cumpriu o dever de informação.'],
+    [10, 0, 'Não houve violação ao dever de informação.'],
+    [10, 30, 'O banco não informou de forma clara que se tratava de cartão de crédito consignado.'],
+    [11, 40, 'Houve violação da boa-fé objetiva (art. 422 do CC).'],
+    [11, 0, 'Não houve violação à boa-fé objetiva.'],
+    [11, 0, 'O banco agiu de boa-fé.'],
+    [12, 50, 'Elvira é idosa e hipervulnerável, protegida pelo Estatuto da Pessoa Idosa (art. 2º da Lei 10.741/2003).'],
+    [12, 0, 'Elvira não é idosa.'],
+    [12, 40, 'A apelante, com 82 anos, é pessoa idosa e hipervulnerável.'],
+    [13, 60, 'Trata-se de contrato de adesão, cujas cláusulas devem ser interpretadas de maneira mais favorável ao consumidor (art. 47 do CDC).'],
+    [13, 0, 'O contrato não é de adesão.'],
+    [13, 30, 'O contrato firmado é de adesão.'],
+    [14, 40, 'Não há litigância de má-fé, pois a apelante exerceu regularmente o direito de ação, não se aplicando o art. 80, III, do CPC.'],
+    [14, 0, 'A apelante litigou de má-fé.'],
+    [14, 0, 'Houve litigância de má-fé.'],
+    [14, 30, 'A apelante não agiu de má-fé, pois apenas exerceu o seu direito de ação.'],
+    [15, 20, 'Requer o conhecimento do recurso.'],
+    [15, 20, 'Requer seja o recurso conhecido e provido.'],
+    [16, 50, 'Requer o provimento do recurso para reformar a sentença e converter o cartão de crédito consignado em empréstimo consignado.'],
+    [16, 0, 'Requer o desprovimento do recurso.'],
+    [16, 20, 'Requer o provimento do recurso para reformar a sentença.'],
+    [18, 20, 'Requer a condenação do apelado nas custas e nos honorários advocatícios.'],
+    [17, 20, 'Requer o afastamento da multa por litigância de má-fé.'],
+    [17, 0, 'Requer a manutenção da condenação por litigância de má-fé.'],
+    [18, 20, 'Requer a inversão dos ônus de sucumbência.'],
+    [18, 0, 'Requer a condenação da apelante nas custas e nos honorários.'],
+    [19, 10, 'Belo Horizonte, 04/11/2024.\nAdvogado\nOAB/MG nº'],
+  ],
+  36: [
+    [1, 10, 'Ao Juízo de Direito da 2ª Vara Cível da Comarca do Rio de Janeiro'],
+    [1, 0, 'Ao Juízo de Direito da 2ª Vara Cível da Comarca de Niterói'],
+    [2, 10, 'Ao Egrégio Tribunal de Justiça do Estado do Rio de Janeiro'],
+    [3, 20, 'JOÃO, já qualificado nos autos da ação monitória ajuizada em face de DANIEL, também qualificado, vem interpor apelação.'],
+    [4, 30, 'A apelação é tempestiva, pois interposta no prazo de 15 dias úteis, cujo último dia é 24/06/2021 (art. 1.003, § 5º, do CPC).'],
+    [5, 20, 'Junta-se o comprovante do preparo (art. 1.007 do CPC).'],
+    [5, 0, 'O apelante deixou de recolher o preparo.'],
+    [6, 30, 'Requer a intimação do apelado para oferecer contrarrazões (art. 1.010, § 1º, do CPC).'],
+    [6, 0, 'Requer a intimação do apelante para oferecer contrarrazões.'],
+    [7, 10, 'João propôs ação monitória contra Daniel para cobrar dívida de R$ 200.000,00. Daniel opôs embargos monitórios. A sentença julgou procedentes os embargos.'],
+    [7, 0, 'João propôs ação monitória contra Daniel.'],
+    [8, 60, 'A sentença é nula por falta de fundamentação, pois não enfrentou os argumentos deduzidos, o que viola o art. 489, § 1º, IV, do CPC.'],
+    [8, 0, 'A sentença está devidamente fundamentada.'],
+    [8, 0, 'A sentença não é nula por falta de fundamentação.'],
+    [9, 60, 'Daniel não apontou o valor que entende correto nem apresentou demonstrativo da dívida (art. 702, § 2º, do CPC).'],
+    [9, 0, 'Daniel indicou o valor que entende correto e apresentou demonstrativo da dívida.'],
+    [10, 60, 'A alegação de excesso não deve ser conhecida (art. 702, § 3º, do CPC).'],
+    [10, 0, 'A alegação de excesso deve ser conhecida.'],
+    [10, 0, 'A alegação de excesso não deve ser rejeitada.'],
+    [10, 50, 'Os embargos monitórios devem ser liminarmente rejeitados.'],
+    [10, 50, 'Os embargos não devem ser conhecidos quanto ao excesso.'],
+    [10, 0, 'Os embargos devem ser rejeitados.'],
+    [11, 60, 'O mutuário deve restituir ao mutuante o que dele recebeu (art. 586 do CC).'],
+    [11, 0, 'Daniel não é obrigado a restituir o valor recebido.'],
+    [12, 10, 'Incidem os juros compensatórios pactuados.'],
+    [12, 0, 'Não incidem os juros compensatórios.'],
+    [13, 20, 'É devida a cláusula penal pactuada (art. 408 do CC).'],
+    [13, 0, 'A cláusula penal não é devida.'],
+    [14, 25, 'Requer a declaração de nulidade da sentença.'],
+    [14, 25, 'Requer seja anulada a sentença.'],
+    [14, 0, 'Requer a manutenção da sentença.'],
+    [14, 25, 'Requer que a sentença seja anulada.'],
+    [14, 25, 'Requer o conhecimento e provimento do recurso para anular a sentença.'],
+    [14, 25, 'Requer o provimento do recurso para decretar a nulidade da sentença.'],
+    [15, 20, 'Requer a reforma da sentença.'],
+    [16, 15, 'Requer que os embargos monitórios sejam julgados improcedentes.'],
+    [16, 15, 'Requer a rejeição dos embargos monitórios.'],
+    [16, 0, 'Requer a procedência dos embargos monitórios.'],
+    [16, 0, 'Requer que os embargos de declaração sejam rejeitados.'],
+    [17, 10, 'Requer a constituição do título executivo judicial.'],
+    [17, 0, 'O juízo deixou de constituir o título executivo judicial.'],
+    [18, 20, 'Requer a condenação do apelado ao pagamento das custas e dos honorários advocatícios.'],
+    [18, 20, 'Requer a inversão do ônus da sucumbência.'],
+    [18, 0, 'Requer a condenação do apelante nas custas e nos honorários.'],
+    [18, 10, 'Requer a condenação do apelado nas custas.'],
+    [18, 20, 'Requer a condenação do apelado nas custas e nos honorários advocatícios.'],
+    [19, 10, 'Rio de Janeiro, 24 de junho de 2021.\nAdvogado\nOAB/RJ nº'],
+  ],
+};
+test('Exames 36, 42 e 47 · paráfrases pontuam; negação, parte trocada e dano moral, não', () => {
+  for (const [id, tabela] of Object.entries(sondas)) {
+    const caso = casos.find(c => c.id === id);
+    for (const [n, esperado, texto] of tabela) {
+      assert.equal(corrigir(caso, texto).quesitos[n - 1].pontos, esperado, 'Exame ' + id + ', Q' + n + ': ' + texto);
+    }
+  }
 });

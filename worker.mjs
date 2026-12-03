@@ -1,8 +1,12 @@
 import casos from './redacao-casos.mjs';
 import { corrigir, prepararCaso } from './redacao-corretor.mjs';
+import { contarFrases } from './redacao-texto.mjs';
 
 const MAX_BYTES_ENTREGA = 256000;
-const MAX_CARACTERES_PECA = 60000;
+const MAX_CARACTERES_PECA = 50000;
+// Uma peça real de 50.000 caracteres tem cerca de 550 frases. Milhares de linhas curtas não formam uma peça
+// e passariam dos 10 ms de CPU da correção.
+const MAX_FRASES_PECA = 2000;
 const catalogo = casos.map(({ id, versao, enunciado }) => ({ id, versao, enunciado }));
 
 // A compilação dos padrões fica na carga do Worker (limite próprio de 1 s), fora dos 10 ms de CPU
@@ -28,7 +32,10 @@ function corrigirEntrega(corpo) {
   }
   const { texto } = entrega;
   if (typeof texto !== 'string' || !texto.trim() || texto.length > MAX_CARACTERES_PECA) {
-    return json({ erro: 'Escreva entre 1 e 60.000 caracteres.' }, 400);
+    return json({ erro: 'Escreva entre 1 e 50.000 caracteres.' }, 400);
+  }
+  if (contarFrases(texto, caso.formatoLivre) > MAX_FRASES_PECA) {
+    return json({ erro: 'A correção aceita até 2.000 frases, e cada linha conta como uma frase. Revise a pontuação e as quebras de linha.' }, 400);
   }
   return json(corrigir(caso, texto));
 }
