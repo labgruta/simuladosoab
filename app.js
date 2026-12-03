@@ -368,14 +368,15 @@ async function draw() {
   const avail = Object.fromEntries(ids.map((id) => [id, pools[id].length]));
   const plan = allocate(ids, st.qty, avail);
   const items = [];
+  const tier = (q) => (seen.has(q.id) ? 2 : recent.has(q.id) ? 1 : 0);
   for (const id of ids) {
-    const tier = (q) => (seen.has(q.id) ? 2 : recent.has(q.id) ? 1 : 0);
-    const list = shuffle(pools[id].slice()).sort((a, b) => tier(a) - tier(b));
+    const list = shuffle(pools[id]).sort((a, b) => tier(a) - tier(b));
     for (const q of list.slice(0, plan[id])) items.push({ ...q, s: id });
   }
   if (!items.length) throw new Error("Não há questões para esse filtro.");
   const drawn = items.map((q) => q.id);
-  store.set("oab.recent", drawn.concat([...recent].filter((x) => !drawn.includes(x))).slice(0, RECENT_MAX));
+  const drawnIds = new Set(drawn);
+  store.set("oab.recent", drawn.concat([...recent].filter((x) => !drawnIds.has(x))).slice(0, RECENT_MAX));
   let label = sel.preset ? PRESETS[sel.preset].label : ids.map((id) => BY_ID[id].short).join(", ");
   if (st.rec) label += " (temas recorrentes)";
   const cfg = { ids, preset: sel.preset, st };
@@ -411,13 +412,17 @@ async function startNew() {
     btn.textContent = "Sortear simulado"; updatePlan();
   }
 }
+function questaoParaPdf(q, materia) {
+  const { name, short } = BY_ID[materia];
+  return { ...q, s: materia, subjectName: name, subjectShort: short, topicName: topicName(materia, q.t) };
+}
 async function downloadPdf() {
   const btn = $("#pdfBtn");
   btn.disabled = true; btn.textContent = "Gerando PDF…";
   try {
     const { items, label } = await draw();
     const now = new Date();
-    const rich = items.map((q) => ({ ...q, subjectName: BY_ID[q.s].name, subjectShort: BY_ID[q.s].short, topicName: topicName(q.s, q.t) }));
+    const rich = items.map(q => questaoParaPdf(q, q.s));
     await window.SimuladoPdf.baixar(rich, { label, date: now.toLocaleDateString("pt-BR") }, `simulado-oab-${stamp(now)}.pdf`, pdfLayout());
     toast(`PDF com ${items.length} questões baixado. Clique de novo para sortear outra prova.`);
   } catch (e) {
@@ -735,7 +740,7 @@ async function downloadCorrection(h, btn) {
     h.qs.forEach(([id, s], i) => {
       const q = cache[s].find((x) => x.id === id);
       if (!q) return; // questão que saiu do banco depois do simulado
-      items.push({ ...q, s, subjectName: BY_ID[s].name, subjectShort: BY_ID[s].short, topicName: topicName(s, q.t) });
+      items.push(questaoParaPdf(q, s));
       respostas.push(h.ans[i] ?? null);
     });
     if (!items.length) throw new Error("As questões deste simulado não estão mais no banco.");

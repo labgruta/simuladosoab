@@ -32,7 +32,7 @@ Na tela inicial, o botão "2ª fase" (ou o endereço `#segunda-fase`) abre o tre
 - `index.html`, `style.css`, `app.js`: o app (HTML/CSS/JS puro, sem build).
 - `tema.js`: aplica a fonte e as cores salvas antes de desenhar a página (usado por todas as páginas).
 - `pdf.js`: geração da prova e da correção em PDF.
-- `fase2.js`, `pecas.json`: 2ª fase (treino da peça cabível) e seu banco de casos. As funções de reconhecer a peça, ler artigos e corrigir rodam também no Node, para testes.
+- `fase2-nucleo.js` reúne as regras de peça cabível, leitura de artigos, correção e resumo de desempenho. No navegador, `fase2.js` conecta essas funções à tela, ao histórico e ao banco `pecas.json`. No Node, `require("./fase2.js")` continua expondo o núcleo.
 - `privacidade.html`, `privacidade.js`: política de privacidade, com o botão que apaga os dados do navegador. O link fica no rodapé da tela inicial.
 - `404.html`: página de endereço inexistente.
 - `_headers`: cabeçalhos de segurança (CSP e outros). O Cloudflare lê e não publica. Veja os comentários no arquivo.
@@ -82,3 +82,12 @@ A licença MIT não cobre:
 ## Redigir peça
 
 Execute `npx wrangler dev` e abra `/redigir`. O Worker expõe o enunciado antes da entrega e aplica as regras do espelho versionado em `espelho-civil-*.json` ao receber a peça. Os valores são centésimos de ponto. Formulações sem reconhecimento ficam para conferência. Alterações nos critérios exigem nova versão. As tentativas guardam o texto e o relatório recebido. Os espelhos reproduzem os critérios históricos da OAB/FGV.
+
+### Fluxo da correção escrita
+
+1. A página de redação carrega o catálogo em `GET /api/redacao/casos`. Cada entrada contém o ID, a versão e o enunciado.
+2. Ao corrigir, `redigir.js` envia caso, versão e texto a `POST /api/redacao/corrigir`. O Worker limita o corpo a 256.000 bytes durante a leitura, valida a versão e aceita peças com até 60.000 unidades UTF-16, conforme o comprimento da string em JavaScript.
+3. `redacao-texto.mjs` separa e normaliza as frases, preservando o original para exibição. `redacao-regras.mjs` compara as frases e sequências previstas no espelho. `redacao-corretor.mjs` verifica o título e consolida parcelas, evidências e pendências por quesito.
+4. O navegador conserva o rascunho e as tentativas em `oab.redacao.*`. Cada tentativa guarda a cópia entregue, o relatório da versão usada e a autoavaliação separada.
+
+Para verificar o catálogo, os espelhos, as peças de referência e as respostas HTTP, rode `node --test redigir.test.mjs` na raiz do repositório.
