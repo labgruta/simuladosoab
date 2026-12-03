@@ -49,17 +49,35 @@ const Fase2Nucleo = (() => {
     [/ (excecao|objecao) de pre ?executividade /, "Exceção de pré-executividade"],
     [/ cumprimento (de|da) sentenca /, "Cumprimento de sentença"],
     [/ execucao /, "Execução"],
-    [/ habeas (corpus|data) /, "Habeas corpus"],
+    [/ habeas corpus /, "Habeas corpus"],
+    [/ habeas data /, "Habeas data"],
     [/ embargos /, "Embargos"],
   ];
   const NOMES_DE_ACAO = / (inicial|exordial|acao|acoes|demanda|consignacao|indenizat[a-z]*|interdicao|curatela|monitoria|revisional|cobranca|usucapiao|despejo|reintegracao|interdito proibitorio|manutencao de posse|obrigacao de (nao )?fazer|declaratoria|anulatoria|divorcio|alimentos|investigacao de paternidade|inventario|adjudicacao compulsoria|reparacao|rescisao|resolucao contratual|busca e apreensao|pauliana) /;
   const TUTELA = / (tutelas?|liminar|liminarmente|cautelar|curatela provisoria|curador provisorio|antecipacao|antecipada|antecipatoria) /;
 
-  // {tipo:"peca", id} | {tipo:"inadequada", nome} | {tipo:"especificar", qual} | {tipo:"nada"} | {tipo:"vazio"}
   function reconhecerPeca(texto) {
-    const t = " " + normalizar(texto).replace(/[^a-z0-9]+/g, " ").trim() + " ";
-    if (!t.trim()) return { tipo: "vazio" };
+    const frase = normalizar(texto).trim();
+    if (!frase) return { tipo: "vazio" };
+    // A peça impugnada e a justificativa podem mencionar outros instrumentos.
+    const afirmacao = frase.split(/\b(?:pois|porque|uma vez que)\b/)[0];
+    const contexto = /\b(?:contra|em face (?:de|da|do))\s+(?:(?:a|o|uma?)\s+)?(?:sentenca|acordao|decisao|despacho|indeferimento|deferimento|contestacao|apelacao|agravo|recurso|embargos)\b/;
+    const prefixo = afirmacao.split(contexto)[0].trim();
+    const titulo = prefixo || afirmacao;
+    const opcoes = titulo.replace(/\bc\s*\//g, "com ").replace(/\bcontestacao\s*\/\s*reconvencao\b/g, "contestacao com reconvencao").split(/\bou\b|\s*\/\s*|(?:\be|[,;])(?=\s+(?:a |o )?(?:apelacao|agravo|recurso especial|contestacao|embargos)\b)/);
+    const nomes = opcoes.map(classificarNome).filter(r => r.tipo !== "nada");
+    if (nomes.some(r => r.qual === "afirmativa")) return { tipo: "especificar", qual: "afirmativa" };
+    if (new Set(nomes.map(r => r.id || r.nome || r.qual)).size > 1) {
+      return { tipo: "especificar", qual: "unica" };
+    }
+    // A barra também faz parte de citações e de combinações como contestação c/ reconvenção.
+    return classificarNome(titulo);
+  }
+
+  function classificarNome(texto) {
+    const t = " " + texto.replace(/[^a-z0-9]+/g, " ").trim() + " ";
     const tem = (re) => re.test(t);
+    if (tem(/ (?:nao (?:cabe |cabera |(?:e |seria )(?:cabivel )?|se trata de |se interpoe )?|descarto |incabivel )(?:uma? |a |o )?(?:apelacao|apelo|agravo|recurso|resp|contestacao|embargos|acao|inicial|peticao|reconvencao) /)) return { tipo: "especificar", qual: "afirmativa" };
     if (tem(/ contrarrazo(es|ao)? | contrarrazoes /)) return { tipo: "inadequada", nome: "Contrarrazões" };
     if (tem(/ replica | impugnacao a contestacao /)) return { tipo: "inadequada", nome: "Réplica" };
     if (tem(/ aresp | agravo (interno|regimental|retido|em recurso|em resp|nos proprios autos) /)) return { tipo: "inadequada", nome: "Agravo interno ou em recurso especial" };
@@ -67,11 +85,18 @@ const Fase2Nucleo = (() => {
     if (tem(/ agravo de instrumento | agravo instrumental /)) return { tipo: "peca", id: "agravo" };
     if (tem(/ agravo /)) return { tipo: "especificar", qual: "agravo" };
     if (tem(/ apelacao | apelo /)) return { tipo: "peca", id: "apelacao" };
-    if (tem(/ reconvencao | reconvencional /)) return { tipo: "peca", id: "contestacao-reconvencao" };
+    if (tem(/ contestacao /) && tem(/ sem (?:pedido de )?reconvencao /)) return { tipo: "peca", id: "contestacao" };
+    if (tem(/ reconvencao | reconvencional /)) {
+      if (tem(/ contestacao /)) return { tipo: "peca", id: "contestacao-reconvencao" };
+      return { tipo: "especificar", qual: "defesa" };
+    }
     if (tem(/ contestacao /)) return { tipo: "peca", id: "contestacao" };
     for (const [re, nome] of INADEQUADAS) if (tem(re)) return { tipo: "inadequada", nome };
     const inicial = tem(NOMES_DE_ACAO);
-    if (tem(TUTELA)) return { tipo: "peca", id: "inicial-tutela" };
+    if (inicial && tem(/ sem (?:pedido (?:de )?)?(?:tutela|liminar) /)) return { tipo: "peca", id: "inicial" };
+    if (tem(TUTELA) && !tem(/ tutela (?:da |de )?evidencia /)) {
+      return inicial ? { tipo: "peca", id: "inicial-tutela" } : { tipo: "especificar", qual: "pedido" };
+    }
     if (inicial) return { tipo: "peca", id: "inicial" };
     if (tem(/ recurso /)) return { tipo: "especificar", qual: "recurso" };
     return { tipo: "nada" };

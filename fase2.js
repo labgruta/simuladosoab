@@ -78,12 +78,14 @@
       box.replaceChildren(el("p", { class: "muted", text: "Cole um caso acima, informe a peça do gabarito e toque em “Usar este caso”." }));
       $("#f2CabOrigem").textContent = "Caso colado";
     } else {
-      box.replaceChildren(...caso.enunciado.map((p) => el("p", { text: p })), caso.comando ? el("p", { class: "f2-cmd", text: caso.comando + " (Valor: 5,00)" }) : null);
+      box.replaceChildren(...caso.enunciado.map((p) => el("p", { text: p })));
+      if (caso.comando) box.append(el("p", { class: "f2-cmd", text: caso.comando + " (Valor: 5,00)" }));
       $("#f2CabOrigem").textContent = caso.fonte === "banco" ? "Banco de casos" : "Caso colado";
     }
     limparResposta();
   }
   function limparResposta() {
+    for (const b of $$("[data-f2modo]")) b.disabled = false;
     for (const r of $$('input[name="f2peca"]')) { r.checked = false; r.disabled = false; }
     for (const id of ["#f2ExtensoTxt", "#f2Fund"]) { $(id).value = ""; $(id).disabled = false; }
     $("#f2ExtensoLido").textContent = ""; $("#f2FundLido").textContent = ""; $("#f2Aviso").textContent = "";
@@ -159,10 +161,14 @@
     for (const b of $$("[data-f2modo]")) b.setAttribute("aria-pressed", String(b.dataset.f2modo === m));
     $("#f2Escolha").hidden = m !== "escolha";
     $("#f2Extenso").hidden = m !== "extenso";
+    renderFundLido();
   }
   function textoReconhecido(r) {
     if (r.tipo === "peca") return ["Reconhecido: ", PECA[r.id].nome];
     if (r.tipo === "inadequada") return ["Reconhecido: ", r.nome + " (fora das 7 peças do treino)"];
+    if (r.qual === "defesa" || r.qual === "pedido") return ["", "Indique o nome completo da peça em que formularia esse pedido."];
+    if (r.qual === "unica") return ["", "Você indicou mais de uma peça. Escreva apenas a que apresentaria."];
+    if (r.qual === "afirmativa") return ["", "Indique diretamente a peça que você apresentaria."];
     if (r.tipo === "especificar") return ["", r.qual === "agravo" ? "Especifique o agravo: de instrumento, interno…" : "Especifique o recurso: apelação, agravo de instrumento, recurso especial…"];
     if (r.tipo === "nada") return ["", "Não reconheci a peça. Use o nome usual (ex.: apelação, contestação, petição inicial)."];
     return ["", ""];
@@ -171,11 +177,15 @@
     const [rot, val] = textoReconhecido(reconhecerPeca($("#f2ExtensoTxt").value));
     $("#f2ExtensoLido").replaceChildren(rot, rot ? el("strong", { text: val }) : val);
   }
+  function artigosDaResposta() {
+    const nome = modo() === "extenso" ? $("#f2ExtensoTxt").value : "";
+    return [...new Set([...extrairArtigos(nome), ...extrairArtigos($("#f2Fund").value)])];
+  }
   function renderFundLido() {
     const v = $("#f2Fund").value.trim();
-    const arts = extrairArtigos(v);
+    const arts = artigosDaResposta();
     const p = $("#f2FundLido");
-    if (!v) { p.textContent = ""; return; }
+    if (!v && !arts.length) { p.textContent = ""; return; }
     p.replaceChildren(arts.length ? "Artigos lidos: " : "Nenhum artigo reconhecido. Escreva como “art. 1.009 do CPC”.", arts.length ? el("strong", { text: listaArtigos(arts) }) : "");
   }
   function lerResposta() {
@@ -187,6 +197,7 @@
     return { ...reconhecerPeca(texto), texto };
   }
   function travar(sim) {
+    for (const b of $$("[data-f2modo]")) b.disabled = sim;
     for (const r of $$('input[name="f2peca"]')) r.disabled = sim;
     $("#f2ExtensoTxt").disabled = sim; $("#f2Fund").disabled = sim; $("#f2Corrigir").disabled = sim;
   }
@@ -200,7 +211,7 @@
     const resp = lerResposta();
     if (resp.tipo === "vazio") { aviso.textContent = modo() === "escolha" ? "Marque uma das peças." : "Escreva o nome da peça."; return; }
     if (resp.tipo === "especificar" || resp.tipo === "nada") { aviso.textContent = textoReconhecido(resp)[1]; return; }
-    const artigos = extrairArtigos($("#f2Fund").value);
+    const artigos = artigosDaResposta();
     const res = corrigir(caso.gabarito, resp, artigos);
     st.respondido = true;
     travar(true);
@@ -286,7 +297,7 @@
     aplicarModo(modo());
     for (const b of $$("[data-f2modo]")) b.addEventListener("click", () => aplicarModo(b.dataset.f2modo));
     for (const b of $$("[data-f2fonte]")) b.addEventListener("click", () => escolherFonte(b.dataset.f2fonte));
-    $("#f2ExtensoTxt").addEventListener("input", renderReconhecido);
+    $("#f2ExtensoTxt").addEventListener("input", () => { renderReconhecido(); renderFundLido(); });
     $("#f2Fund").addEventListener("input", renderFundLido);
     for (const id of ["#f2ExtensoTxt", "#f2Fund"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") aoCorrigir(); });
     $("#f2Corrigir").addEventListener("click", aoCorrigir);
