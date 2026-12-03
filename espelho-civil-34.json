@@ -1,8 +1,25 @@
 {
   "id": "34",
-  "versao": "2026-12-02.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Para adquirir um carro de luxo da marca Tenz, Alexandre aceitou o contrato de compra e venda imposto pela Concessionária Alfa, no qual havia cláusula estipulando que eventual conflito entre as partes seria solucionado por arbitragem.\n\nDuas semanas após a aquisição, Alexandre sofreu um acidente decorrente de uma falha no sistema de airbag do veículo, que, por sorte, não lhe custou a vida. Fato é que, três meses após o acidente, a Concessionária Alfa realizou o recall de alguns veículos da marca Tenz, dentre os quais estava o veículo adquirido por Alexandre.\n\nAssim que soube desse recall, Alexandre ajuizou uma ação pelo procedimento comum contra a Concessionária Alfa, visando reaver o valor pago na compra do veículo e uma indenização pelos prejuízos decorrentes do acidente de carro.\n\nA Concessionária Alfa apresentou uma contestação genérica, na qual não impugnou os argumentos apresentados por Alexandre, gerando presunção de veracidade sobre esses, e tampouco mencionou a existência de cláusula compromissória no contrato de compra e venda.\n\nApós a apresentação de réplica, o MM. Juízo da 5ª Vara Cível de Maceió intimou as partes, de ofício e com fundamento no Art. 10 do CPC, para se manifestarem sobre a eventual ausência de jurisdição do Poder Judiciário em virtude da existência de cláusula compromissória existente no contrato de compra e venda.\n\nAlexandre não apresentou manifestação, enquanto a Concessionária Alfa defendeu que somente um tribunal arbitral escolhido pelas partes possuiria competência para solucionar a controvérsia sub judice.\n\nEm seguida, o MM. Juízo da 5ª Vara Cível de Maceió acolheu a preliminar de convenção de arbitragem e extinguiu o processo, sem resolução de mérito, na forma do Art. 485, inciso VII, do CPC.\n\nA sentença foi publicada em 01/07/2021, quinta-feira, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) de Alexandre, a peça processual cabível para defesa dos interesses de seu cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. O recurso deverá ser datado no último dia do prazo para apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00).",
   "fonte": "https://oab.fgv.br/arq/637/192578_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "re": "a re|a apelada|a recorrida|a concessionaria(?: alfa)?|a fornecedora|a vendedora|a parte (?:re|apelada|recorrida|contraria|adversa)",
+    "dare": "da re|da apelada|da recorrida|da concessionaria(?: alfa)?|da fornecedora|da vendedora",
+    "convencao": "(?:a )?(?:existencia (?:da |de )?)?(?:convencao (?:de arbitragem|arbitral)|clausula (?:compromissoria|arbitral)(?: de arbitragem)?|arbitragem)",
+    "contestacao": "(?:em |na |em sua |na sua |em sede de |em preliminar de |na preliminar de |como preliminar (?:de|da) )?(?:contestacao|defesa)(?: generica)?",
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pugna|postula",
+    "imediato": "desde logo|de imediato|imediatamente",
+    "interpor": "interpoe|interpor|vem interpor|apresenta|apresentar|oferece|oferecer|ofertar|maneja|manejar",
+    "tribunal": "(?:e(?:gregio)?\\.? )?tribunal",
+    "aceitacao": "aceitou (?:tacitamente )?a jurisdicao estatal e renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral)|renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral) e aceitou (?:tacitamente )?a jurisdicao estatal",
+    "data": "22/07/(?:20)?21|22\\.07\\.(?:20)?21|22 de julho de 2021",
+    "maceio": "maceio(?:/al| ?- ?al| \\(al\\))?",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar)(?: as| suas)? (?:contrarrazoes|contra-razoes|resposta)|contra-arrazoar|responder (?:ao|o) recurso)",
+    "apelado": "apelada|recorrida|concessionaria(?: alfa)?|parte (?:contraria|adversa|apelada|recorrida)",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente),?)?",
+    "condenado": "d[ae] (?:apelada|recorrida|re|concessionaria(?: alfa)?)|do (?:apelado|recorrido)"
+  },
   "quesitos": [
     {
       "exige": "1. A apelação deve ser dirigida ao Juízo de Direito da 5ª Vara Cível da Comarca de Maceió (0,10).",
@@ -13,7 +30,7 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)5a vara civel (?:da comarca )?de maceio(?: ?[/,-] ?[a-z]{2})?",
+          "aceita": "(?:(?:ao|a|o) )?(?:(?:excelentissimo|exmo\\.?|meritissimo|mm\\.?) )?(?:(?:senhor|sr\\.?) )?(?:(?:doutor|dr\\.?) )?(?:(?:juizo|juiz|juiza)(?: de direito)? da |desembargador )?(?:egr[e]?gio )?5a vara civel (?:da comarca )?de maceio(?: ?[/,-] ?[a-z]{2}| \\(al\\))?",
           "motivo": "Destinatário indicado no endereçamento.",
           "zona": "inicio"
         }
@@ -28,7 +45,7 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:ao |egregio )?(?:tribunal de justica (?:do estado )?de alagoas|tj/?al)",
+          "aceita": "(?:(?:ao|a|o) )?(?:(?:egregio|colendo|excelentissimo|exmo\\.?) )?(?:(?:senhor|sr\\.?) )?(?:desembargador(?: presidente)? do )?(?:tribunal de justica (?:do estado )?de alagoas|tj/?al)",
           "motivo": "Destinatário das razões."
         }
       ]
@@ -43,23 +60,29 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "apelante[:,]? alexandre,? ja qualificad[oa] nos autos",
+          "aceita": "apelante[:,]? alexandre,? (?:ja |devidamente )?qualificad[oa](?: nos autos)?",
           "motivo": "Identificação e qualificação da parte.",
           "variantes": [
             [
               "alexandre,? ja qualificado nos autos(?: da acao (?:ajuizada|proposta|movida) em face da concessionaria alfa,? (?:igualmente|tambem ja|ja) qualificada)?(?:, por (?:intermedio de )?seu advogado\\b[^;]{0,240}, interpor)?",
               "recurso de apelacao"
+            ],
+            [
+              "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,240}?\\b(?:{{interpor}})\\b[^;]{0,60}?\\bapelacao\\b[^;]*"
             ]
           ]
         },
         {
           "pontos": 10,
-          "aceita": "apelada[:,]? concessionaria alfa,? ja qualificad[oa] nos autos",
+          "aceita": "apelad[ao][:,]? concessionaria alfa,? (?:(?:ja|devidamente|tambem|igualmente) )*qualificad[oa](?: nos autos)?",
           "motivo": "Identificação e qualificação da parte.",
           "variantes": [
             [
               "alexandre,? ja qualificado nos autos(?: da acao (?:ajuizada|proposta|movida) em face da concessionaria alfa,? (?:igualmente|tambem ja|ja) qualificada)(?:, por (?:intermedio de )?seu advogado\\b[^;]{0,240}, interpor)?",
               "recurso de apelacao"
+            ],
+            [
+              "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,160}?\\bconcessionaria alfa,? (?:(?:ja|tambem|igualmente|devidamente) )+qualificad[ao]\\b[^;]{0,240}?\\b(?:{{interpor}})\\b[^;]{0,60}?\\bapelacao\\b[^;]*"
             ]
           ]
         }
@@ -78,16 +101,25 @@
           "pontos": 10,
           "aceita": "(?:o prazo (?:recursal|para (?:a )?apelacao) e de|a apelacao e tempestiva por ter sido interposta (?:no prazo de|em)) (?:15|quinze) dias(?: uteis)?",
           "motivo": "Prazo de interposição.",
-          "citacao": "1\\.?003,? § ?5o?,? do cpc",
+          "citacao": "1\\.?003,? § ?5o?(?:,? (?:do cpc|do codigo de processo civil))?",
           "variantes": [
             [
               "(?:a sentenca foi publicada em \\d{2}/\\d{2}/\\d{4}, iniciando-se a contagem do prazo recursal em \\d{2}/\\d{2}/\\d{4} e encerrando-se em \\d{2}/\\d{2}/\\d{4}, considerando o prazo de |o prazo recursal e de )(?:15|quinze) dias(?: uteis)?(?:,? conforme (?:os? )?arts?\\.? (?:[\\d.]+(?:, | e ))*(?<citacao>1\\.?003,? § ?5o?,? do cpc))?"
+            ],
+            [
+              "(?:(?:publicada a sentenca|a sentenca foi publicada|tendo sido publicada a sentenca|considerando que a sentenca foi publicada|como a sentenca foi publicada) em [^,;]{4,40}, )?o prazo (?:recursal |legal |de apelacao |para (?:a )?(?:interposicao (?:da |do )?)?(?:apelacao|recurso) )?(?:e |, )?de (?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ],
+            [
+              "(?:o (?:presente )?recurso|a (?:presente )?apelacao) e tempestiv[oa]\\b[^;]{0,120}?\\bprazo (?:legal |recursal )?de (?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ],
+            [
+              "(?:o (?:presente )?recurso|a (?:presente )?apelacao) (?:e|foi) (?:interpost[oa]|apresentad[oa]) (?:dentro do|no) prazo (?:legal |recursal )?de (?:15|quinze) dias(?: uteis)?\\b[^;]*"
             ]
           ]
         },
         {
           "pontos": 10,
-          "aceita": "(?:maceio(?:/al)?,? |o prazo (?:termina|encerra-se) em )?(?:22/07/(?:20)?21|22 de julho de 2021)",
+          "aceita": "(?:{{maceio}},? (?:em )?|o prazo (?:termina|encerra-se|se encerra|findou|finda|vence) em )?(?:{{data}})",
           "motivo": "Último dia do prazo."
         }
       ]
@@ -101,11 +133,23 @@
       "regras": [
         {
           "pontos": 20,
-          "aceita": "(?:o preparo (?:recursal )?foi (?:devidamente )?recolhido|junta-se (?:a guia|o comprovante) de recolhimento do preparo)",
+          "aceita": "(?:o preparo (?:recursal )?(?:foi|esta) (?:devidamente )?(?:recolhido|comprovado|efetuado|pago)|junta-se (?:a guia|o comprovante) de recolhimento do preparo)",
           "motivo": "Recolhimento do preparo.",
           "variantes": [
             [
               "(?:informa que |informa-se que )?(?:segue anexo|junta(?:-se)?|anexa(?:-se)?) (?:a guia|o comprovante) de recolhimento do preparo(?: recursal)?(?:,? nos termos do art 1\\.?007 (?:do cpc|do codigo de processo civil))?"
+            ],
+            [
+              "(?:(?:informa|declara)(?:-se)? que )?(?:segue(?:m)?(?: em)? anex[oa]s?|seguem? junt[oa]s?|junta(?:-se)?|juntam-se|anexa(?:-se)?|anexam-se|junto|anexo|apresenta(?:-se)?) (?:a |o |as |os )?(?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das|de) (?:preparo|custas(?: recursais| de preparo)?)(?: recursal)?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) a juntada d[oa]s? (?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das) (?:preparo|custas(?: recursais)?)\\b[^;]*"
+            ],
+            [
+              "(?:o preparo(?: recursal)?|as custas recursais) (?:foi|foram|esta|estao) (?:devidamente )?(?:recolhid[oa]s?|comprovad[oa]s?|efetuad[oa]s?|pag[oa]s?|anexad[oa]s?)\\b[^;]*"
+            ],
+            [
+              "(?:comprova(?:-se)?|demonstra(?:-se)?) (?:o )?(?:recolhimento|pagamento) do preparo\\b[^;]*"
             ]
           ]
         }
@@ -123,10 +167,19 @@
           "pontos": 20,
           "aceita": "(?:requer|requer-se|requeiro) a intimacao da (?:apelada|recorrida|concessionaria alfa) para (?:apresentar|oferecer) contrarrazoes",
           "motivo": "Pedido de intimação para contrarrazões.",
-          "citacao": "1\\.?010,? § ?1o?,? do cpc",
+          "citacao": "1\\.?010,? (?:§ ?1o?|§§ ?1o?(?:(?:,| e) ?(?:§ ?)?\\d+o?)*)(?:,? (?:do cpc|do codigo de processo civil))?",
           "variantes": [
             [
               "(?:caso mantida a sentenca, )?(?:requer(?:-se)?|requeiro) a intimacao da (?:apelada|recorrida) para (?:apresentar|oferecer) contrarrazoes(?:, no prazo de 15 dias)?(?:,? e a (?:posterior )?remessa dos autos ao tribunal de justica (?:do estado )?de alagoas(?:, independentemente de juizo de admissibilidade)?)?(?:, conforme (?:o )?art (?<citacao>1\\.?010,? §§? ?1o?(?: e 3o?)?,? do cpc))?"
+            ],
+            [
+              "(?:(?:(?:caso|se|uma vez|sendo|na hipotese de (?:ser )?)? ?mantida a (?:r\\. |respeitavel )?sentenca|nao havendo (?:juizo de )?retratacao|(?:caso|se) (?:nao (?:haja|houver) retratacao|(?:vossa excelencia|v\\. exa\\.?|o juizo) (?:mantenha|mantiver) a sentenca|mantenha a sentenca)|em seguida|ato continuo),? )?(?:{{pedir}}) (?:a |pela )?intimacao da (?:{{apelado}}) para,? (?:querendo,? )?{{contrarrazoes}}\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) (?:que )?seja (?:a )?(?:{{apelado}}) intimad[ao] para,? (?:querendo,? )?{{contrarrazoes}}\\b[^;]*"
+            ],
+            [
+              "(?:a |pela )?intimacao da (?:{{apelado}}) para,? (?:querendo,? )?{{contrarrazoes}}\\b[^;]*"
             ]
           ]
         }
@@ -142,13 +195,17 @@
         {
           "pontos": 20,
           "motivo": "Relato da aquisição, do acidente, do recall e da ação proposta.",
-          "variantes": [
-            [
-              "(?:o apelante|alexandre) (?:adquiriu|comprou) (?:um |o )?(?:veiculo|carro) (?:da marca )?tenz (?:junto a|da) (?:apelada|concessionaria alfa)(?:, mediante contrato de adesao que continha clausula compromissoria de arbitragem)?",
-              "(?:duas semanas (?:apos a aquisicao|depois), )?(?:(?:o apelante|alexandre) )?sofreu (?:um )?acidente (?:decorrente de|por) falha no (?:sistema de )?airbag do veiculo, posteriormente incluido em recall(?: promovido pela apelada)?",
-              "(?:diante disso, )?(?:(?:o apelante|alexandre) )?ajuizou (?:uma )?acao visando a restituicao do valor pago(?: pelo veiculo)? e a indenizacao pelos prejuizos (?:decorrentes do|do) acidente"
+          "conjunto": {
+            "alcance": 4,
+            "padroes": [
+              "\\b(?:adquir\\w*|compr(?:ou|ar|ado|ada|a)|aquisicao)\\b",
+              "\\bairbags?\\b",
+              "\\bacidente\\b",
+              "\\brecall\\b",
+              "\\b(?:restituicao|reaver|devolucao|reembolso)\\b",
+              "\\b(?:indenizacao|reparacao|indenizar|reparar|ressarcimento)\\b"
             ]
-          ]
+          }
         }
       ]
     },
@@ -166,24 +223,49 @@
       "regras": [
         {
           "pontos": 20,
-          "aceita": "(?:a re|a apelada|a recorrida|a concessionaria(?: alfa)?) (?:nao (?:suscitou|alegou|invocou|arguiu)|deixou de (?:suscitar|alegar|invocar|arguir)) (?:a convencao de arbitragem|a clausula (?:compromissoria|arbitral)|a arbitragem) (?:na|em sua|em) (?:contestacao|defesa)",
+          "aceita": "{{re}} (?:nao (?:suscitou|alegou|invocou|arguiu|mencionou)|deixou de (?:suscitar|alegar|invocar|arguir|mencionar)) {{convencao}} {{contestacao}}",
           "motivo": "Omissão da ré na contestação.",
-          "inverte": "(?:a re|a apelada|a recorrida|a concessionaria(?: alfa)?) (?:suscitou|alegou|invocou|arguiu) (?:a convencao de arbitragem|a clausula (?:compromissoria|arbitral)|a arbitragem) (?:na|em sua|em) (?:contestacao|defesa)",
-          "citacao": "337,? § ?6o?,? do cpc",
+          "inverte": "{{re}} (?:suscitou|alegou|invocou|arguiu) {{convencao}} {{contestacao}}",
+          "citacao": "337(?:,? (?:inciso )?x)?(?:,? e)?,? (?:§ ?6o?|§§ ?(?:\\d+o?(?:,| e) ?)*6o?|paragrafo 6o?)(?:,? (?:do cpc|do codigo de processo civil|do mesmo codigo))?",
           "variantes": [
             [
               "(?:a re|a apelada|a recorrida|a concessionaria(?: alfa)?) apresentou contestacao generica, deixando de (?:impugnar especificamente os fatos narrados e de )?(?:alegar|suscitar|invocar) a (?:existencia de )?(?:convencao de arbitragem|clausula compromissoria)"
+            ],
+            [
+              "{{re}} apresentou (?:uma )?(?:contestacao|defesa)(?: generica)?,? (?:sem (?:mencionar|alegar|suscitar|invocar|arguir)|deixando de (?:impugnar especificamente os fatos(?: narrados)?(?: na (?:peticao )?inicial)? e de )?(?:alegar|suscitar|invocar|arguir|mencionar)|e nao (?:alegou|suscitou|invocou|arguiu|mencionou)|na qual nao (?:alegou|suscitou|invocou|arguiu|mencionou)) {{convencao}}"
+            ],
+            [
+              "(?:cabia|incumbia|competia) {{re}} (?:alegar|suscitar|arguir|invocar) {{convencao}} {{contestacao}}",
+              "(?:sua|essa|tal|a) (?:omissao|inercia)\\b[^;]*"
+            ],
+            [
+              "(?:cabia|incumbia|competia) {{re}} (?:alegar|suscitar|arguir|invocar) {{convencao}} {{contestacao}},? (?:o que (?:nao (?:fez|ocorreu|o fez)|deixou de fazer)|mas (?:nao o fez|se omitiu|silenciou)|porem (?:nao o fez|se omitiu|silenciou))"
+            ],
+            [
+              "(?:somente|apenas|so) (?:apos a|depois da) (?:apresentacao da )?replica,?[^;]{0,80}?,? {{re}} (?:invocou|suscitou|alegou|arguiu|mencionou|defendeu|sustentou)\\b[^;]*"
+            ],
+            [
+              "{{re}} (?:so|somente|apenas) (?:invocou|suscitou|alegou|arguiu|mencionou) {{convencao}} (?:apos a|depois da) replica\\b[^;]*"
+            ],
+            [
+              "(?:ao|por) (?:deixar de|nao) (?:suscitar|alegar|invocar|arguir) {{convencao}} {{contestacao}}, {{re}}\\b[^;]*"
             ]
           ]
         },
         {
           "pontos": 40,
-          "aceita": "(?:(?:por isso|assim|portanto),? )?(?:a re|a apelada|a recorrida|a concessionaria(?: alfa)?) (?:aceitou a jurisdicao estatal e renunciou (?:ao juizo arbitral|a arbitragem)|renunciou (?:ao juizo arbitral|a arbitragem) e aceitou a jurisdicao estatal)",
+          "aceita": "{{re}} (?:{{aceitacao}})",
           "motivo": "Aceitação da jurisdição estatal e renúncia à arbitragem.",
-          "citacao": "337,? § ?6o?,? do cpc",
+          "citacao": "337(?:,? (?:inciso )?x)?(?:,? e)?,? (?:§ ?6o?|§§ ?(?:\\d+o?(?:,| e) ?)*6o?|paragrafo 6o?)(?:,? (?:do cpc|do codigo de processo civil|do mesmo codigo))?",
           "variantes": [
             [
               "(?:(?:assim|portanto|ademais|diante disso|no (?:presente caso|caso concreto)),? )?(?:conforme (?:o )?art (?<citacao>337,? § ?6o?,? do cpc), )?a (?:ausencia|falta) de alegacao da convencao de arbitragem (?:implica|importa) (?:a )?aceitacao da jurisdicao estatal e (?:a )?renuncia ao juizo arbitral"
+            ],
+            [
+              "(?:(?:a|sua|essa|tal) (?:omissao|inercia|ausencia de alegacao|falta de alegacao|nao alegacao)(?: d[ae] (?:re|apelada|recorrida|concessionaria(?: alfa)?))?(?: (?:da|de) (?:convencao de arbitragem|clausula (?:compromissoria|arbitral)|materia))?(?: {{contestacao}})?|o silencio d[ae] (?:re|apelada|recorrida|concessionaria(?: alfa)?)(?: {{contestacao}})?) (?:implicou|implica|importou|importa|acarretou|acarreta|configurou|configura|caracterizou|caracteriza|significou|significa|representou|representa|gerou|gera|resultou em|resulta em|equivale a|equivaleu a) (?:a |em )?aceitacao (?:tacita )?da jurisdicao estatal e (?:a |em )?renuncia (?:tacita )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral|ao procedimento arbitral)"
+            ],
+            [
+              "(?:ao|por) (?:deixar de|nao) (?:suscitar|alegar|invocar|arguir) {{convencao}}(?: {{contestacao}})?, {{re}} (?:{{aceitacao}})\\b[^;]*"
             ]
           ]
         }
@@ -201,12 +283,15 @@
           "pontos": 50,
           "aceita": "no contrato de adesao,? a clausula (?:arbitral|compromissoria) (?:so|somente) (?:e|seria) eficaz se alexandre (?:iniciasse a arbitragem ou concordasse com sua instituicao|concordasse com sua instituicao)",
           "motivo": "Eficácia da cláusula condicionada à iniciativa ou anuência do aderente.",
-          "citacao": "4o?,? § ?2o?,? da lei (?:n[o.]? )?9\\.?307/(?:19)?96",
+          "citacao": "4o?,? § ?2o?,? da (?:lei (?:no |n\\. ?)?9\\.?307(?:/(?:19)?96|, de 1996)|lei de arbitragem)",
           "variantes": [
             [
               "(?:alem disso, )?o art (?<citacao>4o?,? § ?2o?,? da lei (?:no? )?9\\.?307/(?:19)?96) (?:estabelece|preve) requisitos (?:especificos )?para a eficacia da clausula compromissoria nos contratos de adesao",
               "(?:no caso concreto, )?a clausula foi imposta (?:unilateralmente )?pela (?:apelada|concessionaria), nao havendo (?:demonstracao|prova) de que (?:o consumidor|alexandre) tenha concordado (?:especificamente )?com a instituicao da arbitragem(?:, observadas as exigencias legais)?",
               "ao ajuizar a demanda perante o poder judiciario, (?:o apelante|alexandre) manifestou sua opcao pela jurisdicao estatal"
+            ],
+            [
+              "(?:(?:em|nos?) contratos? de adesao,? |(?:por se tratar|tratando-se) de contrato de adesao,? )?(?:a (?:eficacia|validade) da clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:depende|dependia|dependeria|esta condicionada|estava condicionada|fica condicionada|ficaria condicionada|pressupoe|pressupunha|exige|exigia) (?:de (?:que )?|a |da |do )?|a clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:so|somente|apenas) (?:tera|tem|teria|e|seria|sera) (?:eficacia|eficaz|valida)(?: se| caso| quando|,? desde que) )(?:(?:o )?(?:aderente|consumidor|apelante|autor)|alexandre) (?:tomar a iniciativa de instituir|tomasse a iniciativa de instituir|tome a iniciativa de instituir|iniciar|iniciasse|inicie|instituir|instituisse|institua)(?: a arbitragem| o procedimento arbitral| o juizo arbitral)?,? ou (?:se )?(?:concordar|concordasse|concorde|anuir|anuisse|consentir|consentisse)(?:,? expressamente,?| expressamente)? com (?:a )?(?:sua )?instituicao(?: da arbitragem)?"
             ]
           ]
         }
@@ -226,7 +311,7 @@
           "pontos": 30,
           "aceita": "(?:o tribunal deve julgar (?:de imediato|imediatamente) o merito|cabe ao tribunal o julgamento imediato do merito)(?:,? (?:pois|porque) a (?:re|apelada) apresentou contestacao generica)?",
           "motivo": "Julgamento imediato do mérito.",
-          "citacao": "1\\.?013,? § ?3o?,? (?:inciso )?i,? do cpc",
+          "citacao": "1\\.?013,? § ?3o?,? (?:inciso )?i\\b(?:,? (?:do cpc|do codigo de processo civil))?",
           "adicional": {
             "expressao": "contestacao generica",
             "pontos": 20
@@ -243,6 +328,15 @@
               "nos termos do art (?<citacao>1\\.?013,? § ?3o?,? (?:inciso )?i,? do cpc), estando o processo em condicoes de imediato julgamento, o tribunal devera decidir desde logo o merito ao reformar sentenca fundada no art 485 do cpc",
               "(?:(?:assim|portanto|ademais|diante disso|no (?:presente caso|caso concreto)),? )?(?:a re|a apelada|a recorrida|a concessionaria(?: alfa)?) apresentou (?<adicional>contestacao generica)(?:, deixando de impugnar especificamente os fatos narrados(?: na peticao inicial)?(?:, os quais se presumem verdadeiros(?:, conforme o art 341 do cpc)?)?)?",
               "(?:(?:assim|portanto|ademais|diante disso|no (?:presente caso|caso concreto)),? )?(?:estando a causa madura, )?(?:mostra-se cabivel|e cabivel|requer-se) o julgamento imediato do merito pelo tribunal"
+            ],
+            [
+              "(?:(?:como|uma vez que|ja que|visto que|considerando que|tendo em vista que|porquanto|dado que|estando|sendo|se) [^;]{0,120}?,? )?(?:(?:cabe|compete|incumbe) ao {{tribunal}}|o {{tribunal}} (?:deve|devera|pode|podera|tem o dever de)|(?:deve|devera|pode|podera) o {{tribunal}}|impoe-se ao {{tribunal}}) (?:(?:julgar|decidir|apreciar|examinar) (?:{{imediato}}),? (?:o )?merito|(?:julgar|decidir|apreciar|examinar) o merito,? (?:{{imediato}})|proceder (?:(?:{{imediato}}) )?ao (?:julgamento|exame) (?:imediato )?do merito)\\b[^;]*"
+            ],
+            [
+              "(?:(?:e|mostra-se|revela-se|afigura-se) (?:cabivel|possivel|imperioso|necessario|de rigor)|impoe-se|requer-se) (?:o )?(?:julgamento (?:imediato|desde logo) do merito|imediato julgamento do merito)\\b[^;]*"
+            ],
+            [
+              "(?:aplica-se|incide|e aplicavel)(?: ao caso| na especie)? a teoria da causa madura\\b[^;]*"
             ]
           ]
         }
@@ -258,7 +352,18 @@
         {
           "pontos": 20,
           "aceita": "a (?:re|concessionaria alfa) nao impugnou especificamente (?:o defeito (?:do|no) produto e (?:a )?sua responsabilidade)",
-          "motivo": "Ausência de impugnação específica do defeito e da responsabilidade."
+          "motivo": "Ausência de impugnação específica do defeito e da responsabilidade.",
+          "variantes": [
+            [
+              "(?:a contestacao(?: generica)?|a defesa(?: generica)?|a peca de defesa|{{re}}) (?:deixou|deixa) (?:sem impugnacao especifica|de impugnar especificamente|sem controversia|incontroversos?|de contestar especificamente) (?:o defeito|a falha|o vicio)[^;]{0,120}?\\b(?:e|bem como|nem) [^;]{0,80}?\\bresponsabilidade\\b[^;]*"
+            ],
+            [
+              "{{re}}(?: {{contestacao}})? nao (?:impugnou|contestou|refutou) especificamente (?:o defeito|a falha|o vicio)[^;]{0,120}?\\b(?:e|bem como|nem) [^;]{0,80}?\\bresponsabilidade\\b[^;]*"
+            ],
+            [
+              "(?:o defeito|a falha|o vicio)[^;]{0,120}? e (?:a )?(?:sua )?responsabilidade[^;]{0,80}? nao foram (?:especificamente )?(?:impugnad[oa]s|contestad[oa]s)\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -274,7 +379,21 @@
           "pontos": 50,
           "aceita": "(?:a responsabilidade (?:civil )?da concessionaria alfa e objetiva|a concessionaria alfa responde objetivamente (?:pelo defeito do produto|pelos danos causados pelo defeito))",
           "motivo": "Responsabilidade objetiva da concessionária.",
-          "citacao": "12,? do (?:cdc|codigo de defesa do consumidor)"
+          "citacao": "12(?:,? caput)?(?:(?:,| e) 1[34])?,? do (?:cdc|codigo de defesa do consumidor)",
+          "variantes": [
+            [
+              "{{re}} responde objetivamente\\b[^;]*"
+            ],
+            [
+              "{{re}} (?:deve )?responde(?:r)? (?:pelos danos|pelos prejuizos|pela reparacao dos danos|pelo defeito do produto|pelo fato do produto)[^;]{0,80}?,? independentemente (?:da existencia |de prova |da prova )?de culpa\\b[^;]*"
+            ],
+            [
+              "a responsabilidade (?:civil )?(?:{{dare}}) (?:e|sera|seria) objetiva\\b[^;]*"
+            ],
+            [
+              "(?:aplica-se|incide)(?: ao caso| na especie)? a responsabilidade (?:civil )?objetiva (?:{{dare}})\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -293,6 +412,9 @@
             [
               "(?:requer(?:-se)? )?a reforma da sentenca(?: que extinguiu o processo sem resolucao do merito)?(?:, afastando-se a convencao de arbitragem)?",
               "a aplicacao da teoria da causa madura(?:, nos termos do art 1\\.?013,? § ?3o?,? (?:inciso )?i,? do cpc)?, com (?:o )?julgamento de procedencia dos pedidos(?: formulados na (?:peticao )?inicial)?(?:, condenando-se a (?:apelada|re|recorrida) a restituicao do valor pago(?: pelo veiculo)? e a indenizacao pelos prejuizos (?:decorrentes do|do) acidente)?"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\b(?:a reforma d[ao]|reformar a|reformando-se a|reforme a|seja reformada a) (?:r\\. |douta |respeitavel )?sentenca\\b)(?=[^;]*\\b(?:(?:julgamento|julgar|julgando-se|julgue|seja julgad[oa]|sejam julgad[oa]s|apreciar|apreciacao|exame|examinar|decidir)\\b[^;]{0,30}?\\b(?:{{imediato}})\\b|(?:{{imediato}})\\b[^;]{0,30}?\\b(?:julgamento|julgad[oa]s?|julgar|procedentes?|merito)\\b|imediato julgamento|causa madura))[^;]*"
             ]
           ]
         }
@@ -311,7 +433,7 @@
           "aceita": "(?:requer|requer-se|requeiro) a procedencia (?:dos pedidos|do pedido)(?:,? com a condenacao da re a restituicao do valor pago e (?:a )?indenizacao pelos prejuizos (?:decorrentes )?do acidente)?",
           "motivo": "Pedido de procedência.",
           "adicional": {
-            "expressao": "restituicao do valor pago",
+            "expressao": "\\b(?:restituicao|devolucao|reembolso) (?:integral )?(?:do valor|do preco|da quantia|das quantias|dos valores|da importancia) (?:integral )?pag[oa]s?\\b[^;]{0,160}?\\b(?:indenizacao|reparacao|ressarcimento|indenizar|reparar)\\b[^;]{0,60}?\\b(?:prejuizos|danos)\\b",
             "pontos": 20
           },
           "variantes": [
@@ -320,6 +442,12 @@
             ],
             [
               "a aplicacao da teoria da causa madura(?:, nos termos do art 1\\.?013,? § ?3o?,? (?:inciso )?i,? do cpc)?, com (?:o )?julgamento de procedencia dos pedidos(?: formulados na (?:peticao )?inicial)?(?:, (?<adicional>condenando-se a (?:apelada|re|recorrida) a restituicao do valor pago(?: pelo veiculo)? e a indenizacao pelos prejuizos (?:decorrentes do|do) acidente))?"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\b(?:procedencia|procedentes?)\\b)[^;]*"
+            ],
+            [
+              "(?:a |o )?(?:procedencia|julgamento de procedencia|integral procedencia) d[oa]s? (?:pedidos?|demanda|acao)\\b[^;]*"
             ]
           ]
         }
@@ -340,6 +468,15 @@
           "variantes": [
             [
               "(?:requer(?:-se)? )?a condenacao (?:da (?:apelada|recorrida|re)|do recorrido) ao pagamento das custas(?: processuais)?(?: e dos honorarios(?: advocaticios)?(?: sucumbenciais)?)?"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) ao pagamento d(?:as|e) (?:custas|despesas)(?: processuais)?\\b[^;]*"
             ]
           ]
         },
@@ -350,6 +487,15 @@
           "variantes": [
             [
               "(?:requer(?:-se)? )?a condenacao (?:da (?:apelada|recorrida|re)|do recorrido) ao pagamento (?:das custas(?: processuais)? e )?dos honorarios(?: advocaticios)?(?: sucumbenciais)?"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) ao pagamento d(?:as|e|os) (?:(?:custas|despesas)(?: processuais)? e (?:d(?:os|e) )?)?honorarios\\b[^;]*"
             ]
           ]
         }
@@ -367,9 +513,13 @@
           "motivo": "Fechamento com local, data, identificação profissional e OAB.",
           "variantes": [
             [
-              "maceio(?:/al)?,? (?:22/07/(?:20)?21|22 de julho de 2021)",
+              "{{maceio}},? (?:em )?(?:{{data}})",
               "advogad(?:o\\(a\\)|[oa])",
-              "oab(?:/[a-z]{2})? (?:no?\\.? )?(?:[.]{2,3}|\\d+)"
+              "oab(?:/[a-z]{2})?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
+            ],
+            [
+              "{{maceio}},? (?:em )?(?:{{data}})",
+              "advogad(?:o\\(a\\)|[oa])[^;]{0,40}?\\boab(?:/[a-z]{2})?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
             ]
           ]
         }

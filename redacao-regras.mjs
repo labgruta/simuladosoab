@@ -1,14 +1,47 @@
+import { soCitacao } from './redacao-texto.mjs';
+
 // Os padrões vêm do espelho e precisam abranger a frase inteira.
 function fraseInteira(padrao, sufixo = '') {
   return new RegExp('^(?:' + padrao + ')' + sufixo + '$');
 }
 
+// {{nome}} dentro de um padrão vira o trecho definido em "termos" no espelho.
+function expandir(padrao, termos = {}) {
+  return padrao.replace(/\{\{(\w+)\}\}/g, (_, nome) => {
+    if (!Object.hasOwn(termos, nome)) throw new Error('Termo desconhecido no espelho: ' + nome);
+    return '(?:' + termos[nome] + ')';
+  });
+}
+
+// No formato livre, cada padrão é compilado uma vez e reaproveitado entre correções.
+const compilados = new Map();
+function compilar(fonte) {
+  if (!compilados.has(fonte)) compilados.set(fonte, new RegExp(fonte));
+  return compilados.get(fonte);
+}
+const fraseLivre = padrao => compilar('^(?:' + padrao + ')$');
+// A citação conta quando o dispositivo aparece depois de "art." ou "arts." na mesma frase.
+const buscaCitacao = citacao => compilar('\\b(?:arts?|artigos?) (?:[^;]{0,80}?[ ,])?(?<![\\d.])(?:' + citacao + ')');
+
+const lerNormal = (padrao, frase) => padrao.exec(frase.normal);
+// A frase vale inteira ou sem o conectivo inicial e as citações das pontas (ver redacao-texto.mjs).
+function lerFormas(padrao, frase) {
+  for (const forma of frase.formas) {
+    const resultado = padrao.exec(forma);
+    if (resultado) return resultado;
+  }
+  return null;
+}
+
+const DIVERGENCIA = 'A frase afirma que a ré invocou a cláusula na defesa. Confira a divergência com o espelho.';
+const evidencia = (frase, motivo) => ({ trecho: frase.original, motivo });
+
 // Interrompe no primeiro trecho divergente e guarda só as capturas usadas na pontuação.
-function compararSequencia(sequencia, frases, inicio) {
+function compararSequencia(sequencia, frases, inicio, ler) {
   let citou = false;
   let adicional = false;
   for (let deslocamento = 0; deslocamento < sequencia.length; deslocamento++) {
-    const resultado = sequencia[deslocamento].exec(frases[inicio + deslocamento].normal);
+    const resultado = ler(sequencia[deslocamento], frases[inicio + deslocamento]);
     if (!resultado) return null;
     citou ||= Boolean(resultado.groups?.citacao);
     adicional ||= Boolean(resultado.groups?.adicional);
@@ -16,42 +49,57 @@ function compararSequencia(sequencia, frases, inicio) {
   return { citou, adicional };
 }
 
-function reconhecerVariantes(variantes, frases) {
+function reconhecerVariantes(sequencias, frases, ler) {
   const exemplos = new Set();
+  const todas = new Set();
   let citou = false;
   let adicional = false;
-  for (const variante of variantes) {
-    const sequencia = variante.map(padrao => fraseInteira(padrao));
+  for (const sequencia of sequencias) {
     for (let i = 0; i <= frases.length - sequencia.length; i++) {
-      const captura = compararSequencia(sequencia, frases, i);
+      const captura = compararSequencia(sequencia, frases, i, ler);
       if (!captura) continue;
+      const trecho = frases.slice(i, i + sequencia.length);
       if (!exemplos.size || (captura.citou && !citou) || (captura.adicional && !adicional)) {
-        for (const frase of frases.slice(i, i + sequencia.length)) exemplos.add(frase);
+        for (const frase of trecho) exemplos.add(frase);
       }
+      for (const frase of trecho) todas.add(frase);
       citou ||= captura.citou;
       adicional ||= captura.adicional;
     }
   }
-  return { citou, adicional, exemplos };
+  return { citou, adicional, exemplos, todas };
 }
 
-export function avaliarRegra(regra, frases) {
+// Fatos narrados: todos os elementos precisam aparecer numa janela de frases consecutivas.
+function avaliarConjunto(regra, frases, termos) {
+  const { alcance, padroes } = regra.conjunto;
+  const buscas = padroes.map(padrao => compilar(expandir(padrao, termos)));
+  for (let inicio = 0; inicio < frases.length; inicio++) {
+    const janela = frases.slice(inicio, inicio + alcance);
+    const achadas = buscas.map(busca => janela.find(frase => busca.test(frase.normal)));
+    if (achadas.every(Boolean)) {
+      const exemplos = janela.filter(frase => achadas.includes(frase));
+      return { pontos: regra.pontos, citou: false, evidencias: exemplos.map(frase => evidencia(frase, regra.motivo)) };
+    }
+  }
+  return { pontos: 0, citou: false, evidencias: [] };
+}
+
+function avaliarLegado(regra, frases, termos) {
   const sufixo = regra.citacao
     ? '(?:,? (?:conforme |nos termos do |na forma do |segundo (?:o )?)?(?:art(?:igo)? )' + regra.citacao + ')?'
     : '';
   if (regra.inverte) {
-    const inversa = fraseInteira(regra.inverte, sufixo);
+    const inversa = fraseInteira(expandir(regra.inverte, termos), sufixo);
     const contraria = frases.find(frase => inversa.test(frase.normal));
-    if (contraria) return { pontos: 0, citou: false, evidencias: [{
-      trecho: contraria.original,
-      motivo: 'A frase afirma que a ré invocou a cláusula na defesa. Confira a divergência com o espelho.'
-    }] };
+    if (contraria) return { pontos: 0, citou: false, evidencias: [evidencia(contraria, DIVERGENCIA)] };
   }
 
   const candidatas = regra.zona === 'inicio' ? frases.slice(0, 3) : frases;
-  const aceita = regra.aceita && fraseInteira(regra.aceita, sufixo);
+  const aceita = regra.aceita && fraseInteira(expandir(regra.aceita, termos), sufixo);
   const validas = aceita ? candidatas.filter(frase => aceita.test(frase.normal)) : [];
-  const variante = reconhecerVariantes(regra.variantes ?? [], candidatas);
+  const sequencias = (regra.variantes ?? []).map(variante => variante.map(padrao => fraseInteira(expandir(padrao, termos))));
+  const variante = reconhecerVariantes(sequencias, candidatas, lerNormal);
   const exemplos = new Set([...validas.slice(0, 1), ...variante.exemplos]);
   if (!exemplos.size) return { pontos: 0, citou: false, evidencias: [] };
 
@@ -70,6 +118,64 @@ export function avaliarRegra(regra, frases) {
       exemplos.add(citada);
     }
   }
-  const evidencias = Array.from(exemplos, frase => ({ trecho: frase.original, motivo: regra.motivo }));
-  return { pontos, citou, evidencias };
+  return { pontos, citou, evidencias: Array.from(exemplos, frase => evidencia(frase, regra.motivo)) };
+}
+
+function avaliarLivre(regra, frases, termos) {
+  const padrao = texto => expandir(texto, termos);
+  if (regra.inverte) {
+    const inversa = fraseLivre(padrao(regra.inverte));
+    const contraria = frases.find(frase => lerFormas(inversa, frase));
+    if (contraria) return { pontos: 0, citou: false, evidencias: [evidencia(contraria, DIVERGENCIA)] };
+  }
+
+  const candidatas = regra.zona === 'inicio' ? frases.slice(0, 3) : frases;
+  const aceita = regra.aceita && fraseLivre(padrao(regra.aceita));
+  const validas = aceita ? candidatas.filter(frase => lerFormas(aceita, frase)) : [];
+  const sequencias = (regra.variantes ?? []).map(variante => variante.map(texto => fraseLivre(padrao(texto))));
+  const variante = reconhecerVariantes(sequencias, candidatas, lerFormas);
+  const exemplos = new Map([...validas.slice(0, 1), ...variante.exemplos].map(frase => [frase, regra.motivo]));
+  if (!exemplos.size) return { pontos: 0, citou: false, evidencias: [] };
+
+  // A citação e a parcela adicional valem na frase reconhecida ou em outra frase do mesmo parágrafo.
+  // Frase que só cita o dispositivo continua sem valor próprio.
+  const reconhecidas = [...new Set([...validas, ...variante.todas])];
+  const paragrafos = new Set(reconhecidas.map(frase => frase.paragrafo));
+  const vizinhas = frases.filter(frase => paragrafos.has(frase.paragrafo) && !reconhecidas.includes(frase)
+    && !soCitacao(frase.normal));
+  const procurar = (busca, motivoVizinha) => {
+    const propria = reconhecidas.find(frase => busca.test(frase.normal));
+    const fonte = propria ?? vizinhas.find(frase => busca.test(frase.normal));
+    if (fonte && !exemplos.has(fonte)) exemplos.set(fonte, propria ? regra.motivo : motivoVizinha);
+    return Boolean(fonte);
+  };
+
+  let pontos = regra.pontos;
+  if (regra.adicional && (variante.adicional
+    || procurar(compilar(padrao(regra.adicional.expressao)), 'Parcela do quesito no mesmo parágrafo.'))) {
+    pontos += regra.adicional.pontos;
+  }
+  const citou = variante.citou
+    || Boolean(regra.citacao && procurar(buscaCitacao(padrao(regra.citacao)), 'Dispositivo citado no mesmo parágrafo.'));
+  const ordem = [...exemplos].sort(([a], [b]) => frases.indexOf(a) - frases.indexOf(b));
+  return { pontos, citou, evidencias: ordem.map(([frase, motivo]) => evidencia(frase, motivo)) };
+}
+
+export function avaliarRegra(regra, frases, { formatoLivre = false, termos = {} } = {}) {
+  if (regra.conjunto) return avaliarConjunto(regra, frases, termos);
+  return formatoLivre ? avaliarLivre(regra, frases, termos) : avaliarLegado(regra, frases, termos);
+}
+
+// Compila os padrões do formato livre e executa cada um duas vezes: o V8 gera o código nativo
+// na segunda execução. Chamada na carga do Worker, tira esse custo do tempo de CPU das correções.
+export function prepararRegra(regra, { formatoLivre = false, termos = {} } = {}) {
+  const padrao = texto => expandir(texto, termos);
+  const exercitar = expressao => { expressao.test('a'); expressao.test('a'); };
+  for (const texto of regra.conjunto?.padroes ?? []) exercitar(compilar(padrao(texto)));
+  if (!formatoLivre) return;
+  for (const texto of [regra.aceita, regra.inverte, ...(regra.variantes ?? []).flat()].filter(Boolean)) {
+    exercitar(fraseLivre(padrao(texto)));
+  }
+  if (regra.citacao) exercitar(buscaCitacao(padrao(regra.citacao)));
+  if (regra.adicional) exercitar(compilar(padrao(regra.adicional.expressao)));
 }

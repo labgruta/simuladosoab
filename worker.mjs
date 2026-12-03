@@ -1,9 +1,13 @@
 import casos from './redacao-casos.mjs';
-import { corrigir } from './redacao-corretor.mjs';
+import { corrigir, prepararCaso } from './redacao-corretor.mjs';
 
 const MAX_BYTES_ENTREGA = 256000;
 const MAX_CARACTERES_PECA = 60000;
 const catalogo = casos.map(({ id, versao, enunciado }) => ({ id, versao, enunciado }));
+
+// A compilação dos padrões fica na carga do Worker (limite próprio de 1 s), fora dos 10 ms de CPU
+// de cada requisição no plano gratuito.
+for (const caso of casos) prepararCaso(caso);
 
 function json(dados, status = 200) {
   return Response.json(dados, { status, headers: {

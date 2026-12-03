@@ -109,6 +109,75 @@ test('XXXIV · segunda apelação com fundamentos complementares e os 16 quesito
   assert.ok(r.quesitos.every(q => q.pendente === 0 && q.evidencias.length > 0));
 });
 
+test('XXXIV · terceira apelação, concisa e com links de referência, confirma os 16 quesitos', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const texto = await readFile(new URL('./testes/apelacao-34-concisa.md', import.meta.url), 'utf8');
+  const resposta = await post({caso:piloto.id, versao:piloto.versao, texto});
+  assert.equal(resposta.status, 200);
+  const r = await resposta.json();
+  assert.equal(r.confirmados, 500);
+  assert.ok(r.quesitos.every(q => q.pendente === 0 && q.evidencias.length > 0));
+  for (const q of r.quesitos) for (const e of q.evidencias) {
+    assert.ok(texto.includes(e.trecho));
+    assert.doesNotMatch(e.trecho, /\]\(https?:/);
+  }
+  const citacao = r.quesitos[7].evidencias.find(e => e.motivo === 'Dispositivo citado no mesmo parágrafo.');
+  assert.match(citacao.trecho, /art\. 337, X e §§ 5º e 6º/);
+});
+
+test('XXXIV · links, citação no mesmo parágrafo e frase que só cita o dispositivo', () => {
+  const pontos = (n, texto) => avaliar(texto).quesitos[n - 1].pontos;
+  assert.equal(pontos(5, 'Junta-se o comprovante do preparo. [fonte](https://exemplo.invalid/a.pdf?x=1)'), 20);
+  assert.equal(pontos(5, 'Junta-se o comprovante do preparo [fonte](https://exemplo.invalid/a.pdf)'), 20);
+  assert.equal(pontos(6, 'Requer a intimação da apelada para apresentar contrarrazões, conforme o [art. 1.010, § 1º, do CPC](https://exemplo.invalid).'), 30);
+  const tese = 'A ré não alegou a convenção de arbitragem na contestação.';
+  assert.equal(pontos(8, tese + ' Incide o art. 337, § 6º, do CPC.'), 30);
+  assert.equal(pontos(8, tese + ' Art. 337, § 6º, do CPC.'), 20);
+  assert.equal(pontos(8, tese + '\nIncide o art. 337, § 6º, do CPC.'), 20);
+  const julgamento = 'Cabe ao Tribunal julgar desde logo o mérito, conforme o art. 1.013, § 3º, I, do CPC.';
+  assert.equal(pontos(10, julgamento), 40);
+  assert.equal(pontos(10, 'A ré apresentou contestação genérica. ' + julgamento), 60);
+  assert.equal(pontos(10, 'A ré apresentou contestação genérica.\n' + julgamento), 40);
+});
+
+test('XXXIV · paráfrases pontuam; negação e parte trocada, não', () => {
+  const pontos = (n, texto) => avaliar(texto).quesitos[n - 1].pontos;
+  const casos = [
+    [1, 10, 'Exmo. Sr. Dr. Juiz de Direito da 5ª Vara Cível da Comarca de Maceió – AL'],
+    [3, 20, 'ALEXANDRE, já qualificado nos autos, que move em face de CONCESSIONÁRIA ALFA, igualmente qualificada, vem, por seu advogado, interpor RECURSO DE APELAÇÃO.'],
+    [3, 0, 'Apelante: Alexandre\nApelada: Concessionária Alfa'],
+    [4, 20, 'O recurso é tempestivo, pois interposto no prazo de 15 dias úteis (art. 1.003, § 5º, do CPC).'],
+    [5, 0, 'O preparo não foi recolhido.'],
+    [6, 30, 'Requer seja a apelada intimada para, querendo, apresentar contrarrazões (art. 1.010, § 1º, do CPC).'],
+    [6, 0, 'Requer a intimação do apelante para apresentar contrarrazões.'],
+    [7, 20, 'Alexandre comprou um carro da Concessionária Alfa. O airbag falhou e ele sofreu um acidente. O veículo entrou em recall, e ele pediu a restituição do valor pago e indenização.'],
+    [7, 0, 'Alexandre comprou um carro. O airbag falhou e houve um acidente.'],
+    [8, 50, 'A omissão da ré em contestação importa aceitação da jurisdição estatal e renúncia ao juízo arbitral, nos termos do art. 337, § 6º, do CPC.'],
+    [8, 0, 'Sua omissão não implicou aceitação da jurisdição estatal e renúncia ao juízo arbitral.'],
+    [8, 0, 'Cabia à apelada alegar a convenção de arbitragem em preliminar de contestação, e ela o fez.'],
+    [9, 60, 'Tratando-se de contrato de adesão, a cláusula compromissória só teria eficácia se o consumidor tomasse a iniciativa de instituir a arbitragem ou concordasse expressamente com sua instituição (art. 4º, § 2º, da Lei 9.307/96).'],
+    [9, 0, 'A eficácia da cláusula compromissória não depende de o aderente iniciar a arbitragem ou concordar com sua instituição.'],
+    [10, 60, 'Aplica-se a teoria da causa madura (art. 1.013, § 3º, I, do CPC), uma vez que a ré apresentou contestação genérica.'],
+    [10, 0, 'Não cabe ao Tribunal julgar desde logo o mérito.'],
+    [11, 20, 'A ré não impugnou especificamente o defeito do produto nem a sua responsabilidade.'],
+    [11, 0, 'A ré não impugnou especificamente os fatos narrados na inicial.'],
+    [12, 60, 'A responsabilidade da concessionária é objetiva, nos termos do art. 12 do CDC.'],
+    [12, 0, 'A apelada não responde objetivamente pelos danos.'],
+    [13, 20, 'Requer seja reformada a sentença, com o imediato julgamento do mérito pelo Tribunal.'],
+    [13, 0, 'Requer a reforma da sentença e o retorno dos autos à origem.'],
+    [14, 40, 'Requer sejam julgados procedentes os pedidos, condenando-se a ré à devolução do valor pago e à indenização pelos danos sofridos.'],
+    [14, 0, 'Requer a improcedência dos pedidos.'],
+    [15, 0, 'Requer a condenação do apelante ao pagamento das custas.'],
+    [16, 10, 'Maceió/AL, 22 de julho de 2021.\nAdvogado(a) — OAB/UF nº …'],
+  ];
+  for (const [n, esperado, texto] of casos) assert.equal(pontos(n, texto), esperado, 'Q' + n + ': ' + texto);
+});
+
+test('Espelho · termo desconhecido interrompe a correção', () => {
+  const quebrado = {...piloto, quesitos: [{exige: 'Teste.', valores: [0, 10], regras: [{pontos: 10, aceita: '{{inexistente}}', motivo: 'Teste.'}]}]};
+  assert.throws(() => corrigir(quebrado, 'Qualquer texto.'), /Termo desconhecido no espelho: inexistente/);
+});
+
 test('API · limites em bytes e caracteres, inclusive UTF-8 dividido entre blocos', async () => {
   const entregar = body => req('corrigir', {
     method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body,
