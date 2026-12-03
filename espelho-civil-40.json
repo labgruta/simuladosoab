@@ -1,8 +1,23 @@
 {
   "id": "40",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Paulo Cruz, servidor público federal, e Cristina Silva Cruz, autônoma, residentes e domiciliados em Campina Grande, no Estado da Paraíba, contraíram matrimônio sem pacto antenupcial em 2018. Em 16 de dezembro de 2021, nasceu Júlia, a única filha do casal. Não obstante eles tenham sempre mantido um bom relacionamento, concluíram que não mais permaneceriam casados.\n\nPaulo e Cristina eram solteiros antes do casamento, portanto, nunca viveram em união estável ou matrimônio com qualquer pessoa, não tendo outros descendentes.\n\nDiante da decisão, procuram você, na qualidade de advogado(a) para tomar as providências necessárias para formalizar a extinção do vínculo conjugal e a partilha dos bens, bem como as questões relativas à filha.\n\nEm reunião conjunta, informam que decidiram pela guarda compartilhada, mas que Júlia manterá residência fixa com a mãe, tendo o pai direito à convivência em dois dias da semana, além dos finais de semana alternados. Concordaram que não será devida pensão alimentícia entre eles e que as despesas da filha serão igualmente repartidas, pois possuem capacidade financeira semelhante.\n\nAcordam ainda que Paulo Cruz pagará R$ 3.000,00 (três mil reais), que corresponde a 20% (vinte por cento) dos seus rendimentos, a título de pensão para a filha menor. Pactuaram, ainda, que alterarão as comemorações de Natal e réveillon, cabendo à mãe os anos pares. Como Cristina é cristã e o pai, ateu, estabeleceram que no feriado de Páscoa, Júlia passará com a genitora. No que tange aos demais feriados, nada foi estabelecido.\n\nO casal deseja realizar a partilha de bens no curso do divórcio. Assim, informaram que o patrimônio deles é constituído de dois imóveis. Um apartamento, residência do casal, localizado em Catolé, um bairro de Campina Grande, no Estado da Paraíba, adquirido onerosamente em janeiro de 2021, no valor atual de R$ 600.000,00 (seiscentos mil reais). Destaca-se que 50% (cinquenta por cento) do valor pago por este imóvel adveio da herança legítima do pai de Cristina, que faleceu em 2019, circunstância reconhecida por Paulo. O outro bem é uma loja comercial, situada a 100 (cem) metros da residência do casal, adquirida por meio de compra e venda em 2022, avaliada em R$ 200.000,00 (duzentos mil reais). Todos os dois bens encontram-se pagos e quitados.\n\nSalienta-se que Cristina e Júlia manterão residência no apartamento supracitado, devendo Paulo sair do bem.\n\nPor fim, Cristina informa que voltará a usar o nome de solteira, e eles acordam o rateio das despesas processuais.\n\nNa qualidade de advogado(a) de Paulo e Cristina, elabore a peça processual cabível para a defesa imediata dos interesses de seus clientes, indicando seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/643/3765060_B002%20-%20GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente|igualmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?|ilustrissim[oa]|ilmo\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)?(?: titular)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,}|\\[?n\\.?o?\\]?)a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "data": "(?:\\.{2,}|_+|\\d{1,2}o?) de (?:\\.{2,}|_+|[a-z]+) de (?:\\.{2,}|_+|\\d{4})\\.*|\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "uf": ",? ?(?:[/-] ?)?pb\\b|,? \\(pb\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?paraiba\\b",
+    "local": "campina grande(?:/pb| ?- ?pb|, pb| \\(pb\\))?|local(?:\\.{2,})?"
+  },
   "quesitos": [
     {
       "exige": "1. Juízo de Direito da Vara de Campina Grande, PB (0,10).",
@@ -13,9 +28,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara (?:de familia )?(?:da comarca )?de campina grande(?: ?[/,-] ?[a-z]{2})?",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "zona": "inicio",
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?(?:uma das )?varas?(?: (?:de familia(?: e sucessoes)?|civ(?:el|eis)|unica))?(?: (?:da comarca|do foro|do juizo))? de campina grande(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -25,6 +40,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Interessado Paulo Cruz indicado e qualificado.",
+          "variantes": [
+            [
+              "(?:(?:requerentes?|interessad[oa]s?|conjuges?|divorciandos?|autor(?:es)?)\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:paulo(?: cruz)?)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:paulo(?: cruz)?)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:paulo(?: cruz)?)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Interessada Cristina Silva Cruz indicada e qualificada.",
+          "variantes": [
+            [
+              "(?:(?:requerentes?|interessad[oa]s?|conjuges?|divorciandos?|autora)\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:cristina(?: silva cruz)?)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:cristina(?: silva cruz)?)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:cristina(?: silva cruz)?)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -36,6 +83,27 @@
         35,
         40,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 25,
+          "motivo": "Divórcio consensual.",
+          "citacao": "{{livre}}731(?:,? caput)?(?!,? (?:i|ii|iii|iv|inciso)\\b)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:consensual|mutuo (?:acordo|consentimento)|amigavel|de comum acordo|estao de acordo|em comum acordo))(?=[^;]*\\b(?:divorcio))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:consensual|mutuo (?:acordo|consentimento)|amigavel|de comum acordo|estao de acordo|em comum acordo))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 15,
+          "motivo": "Procedimento de jurisdição voluntária.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:jurisdicao voluntaria|procedimento voluntario))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:jurisdicao voluntaria|procedimento voluntario))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -43,6 +111,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Exposição dos fatos.",
+          "conjunto": {
+            "alcance": 4,
+            "padroes": [
+              "\\b(?:casaram|casamento|casados|matrimonio)\\b",
+              "\\b(?:julia|filha)\\b",
+              "\\b(?:apartamento|loja|imove\\w*|patrimonio|bens)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -55,8 +137,13 @@
       "regras": [
         {
           "pontos": 20,
-          "aceita": "(?:a guarda da filha sera compartilhada|os requerentes acordaram na guarda compartilhada da filha)",
-          "motivo": "Guarda compartilhada."
+          "motivo": "Guarda compartilhada.",
+          "citacao": "{{livre}}1\\.?584,? (?:inciso )?i\\b(?!,? (?:§|paragrafo))(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:compartilhad\\w*|compartilhamento))(?=[^;]*\\b(?:guarda))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:compartilhad\\w*|compartilhamento))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -66,6 +153,21 @@
         0,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Plano de convivência.",
+          "citacao": "{{livre}}(?:1\\.?583,? (?:§ ?2o?|paragrafo 2o?|paragrafo segundo)(?!\\d)(?:,? {{cc}})?|731,? (?:inciso )?iii\\b(?:,? {{cpc}})?)",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:convivencia|visita\\w*|convivio))(?=[^;]*\\b(?:dois dias|2 dias|fins? de semana|finais de semana|natal|reveillon|pascoa|ferias|feriados))(?![^;]*\\bnada foi estabelecido\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:plano de convivencia|regime de (?:convivencia|visitas)|calendario de (?:convivencia|visitas)))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:plano de convivencia|regime de (?:convivencia|visitas)|calendario de (?:convivencia|visitas)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -77,6 +179,27 @@
         30,
         35,
         45
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Regime da comunhão parcial.",
+          "citacao": "{{livre}}1\\.?640(?:,? caput)?(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:comunhao parcial))(?=[^;]*\\b(?:regime|casad\\w*|casamento|matrimonio))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:comunhao parcial))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 15,
+          "motivo": "Inexistência de pacto antenupcial.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:(?:sem|nao (?:houve|ha|celebraram|fizeram|firmaram|existe|existiu)|ausencia de|inexistencia de|falta de|nenhum)[^;]{0,30}?pacto antenupcial|pacto antenupcial[^;]{0,20}?\\b(?:inexist\\w*|ausente)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -88,6 +211,31 @@
         40,
         45,
         55
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Loja comercial: 50% para cada cônjuge.",
+          "citacao": "{{livre}}(?:1\\.?658|1\\.?660,? (?:inciso )?i\\b)(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:50 ?%|cinquenta por cento|metade|meacao|partes iguais|igualmente|meeiro|meia))(?=[^;]*\\b(?:loja|imovel comercial|ponto comercial|sala comercial))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:50 ?%|cinquenta por cento|metade|meacao|partes iguais|igualmente|meeiro|meia))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:loja|imovel comercial|ponto comercial|sala comercial))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:loja|imovel comercial|ponto comercial|sala comercial))[^;]*",
+              "(?=[^;]*\\b(?:50 ?%|cinquenta por cento|metade|meacao|partes iguais|igualmente|meeiro))(?=[^;]*\\b(?:cada (?:conjuge|um)|ambos|conjuges|igualmente|partes iguais))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:50 ?%|cinquenta por cento|metade|meacao|partes iguais|igualmente|meeiro))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 15,
+          "motivo": "Loja adquirida onerosamente na constância do casamento.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:loja|imovel comercial|ponto comercial|sala comercial|bem comum|bens comuns))(?=[^;]*\\b(?:oneros\\w*|constancia do casamento|na vigencia do casamento|durante o casamento|apos o casamento))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:loja|imovel comercial|ponto comercial|sala comercial|bem comum|bens comuns))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -99,6 +247,33 @@
         40,
         45,
         55
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Apartamento: só 50% entram na comunhão.",
+          "citacao": "{{livre}}1\\.?659,? (?:inciso )?i\\b(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:apenas|somente|tao somente|so|unicamente|exclusivamente))(?=[^;]*\\b(?:apartamento|imovel residencial|residencia do casal))(?=[^;]*\\b(?:50 ?%|cinquenta por cento|metade))(?=[^;]*\\b(?:comunhao|partilh\\w*|comunica\\w*|comum|meacao))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:apenas|somente|tao somente|so|unicamente|exclusivamente))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:apartamento|imovel residencial|residencia do casal))(?=[^;]*\\b(?:50 ?%|cinquenta por cento|metade))(?=[^;]*\\b(?:exclu\\w*|nao (?:entra|entram|integra|integram|se comunica|se comunicam)|incomunica\\w*|particular\\w*|sub-?rog\\w*|heranca))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:75 ?%|setenta e cinco por cento))(?=[^;]*\\b(?:cristina|virago|mulher|esposa|requerente))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 15,
+          "motivo": "Exclusão de 50% por sub-rogação da herança.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:sub-?rog\\w*|heranca|herdad\\w*|bens? (?:herdados?|particular\\w*)))(?=[^;]*\\b(?:exclu\\w*|nao (?:entra|entram|integra|integram|se comunica|comunica)|particular|incomunica\\w*|fora da comunhao|pertence\\w* (?:exclusivamente )?a cristina))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -108,6 +283,26 @@
         10,
         15,
         25
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Júlia e Cristina continuam no apartamento.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:julia|filha|cristina|mae|genitora))(?=[^;]*\\b(?:resid\\w*|morar|morando|habitar|habitando|permanec\\w*|continu\\w*|manter|manterao))(?=[^;]*\\b(?:apartamento|imovel|lar conjugal|residencia do casal|casa))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:julia|filha|cristina|mae|genitora))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Paulo deixa de habitar o imóvel.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:paulo|pai|genitor|varao|marido))(?=[^;]*\\b(?:deixar\\w* (?:de habitar|de residir|de morar|o imovel|o apartamento|o lar)|sair\\w*|saira|desocupar\\w*|retirar-se|se retirar\\w*|mudar-se|nao (?:mais )?(?:residira|habitara|morara)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -115,6 +310,17 @@
       "valores": [
         0,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Pensão alimentícia de R$ 3.000,00.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:3\\.000|tres mil))(?=[^;]*\\b(?:pensao|alimentos|alimenticia|pagara|pagar))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:3\\.000|tres mil))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -123,6 +329,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Retorno ao nome de solteira.",
+          "citacao": "{{livre}}1\\.?571,? (?:§ ?2o?|paragrafo 2o?|paragrafo segundo)?(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:nome de solteira|nome anterior|nome original|patronimico de solteira|sobrenome de solteira|cristina silva\\b(?! cruz)))(?=[^;]*\\b(?:volt\\w*|retorn\\w*|voltara|passara|retomar\\w*|readquir\\w*|usar|adotar\\w*|exclu\\w*|suprim\\w*|retir\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:nome de solteira|nome anterior|nome original|patronimico de solteira|sobrenome de solteira|cristina silva\\b(?! cruz)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -130,6 +348,17 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de homologação do acordo.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:homologa\\w*))(?=[^;]*\\b(?:acordo|divorcio|transacao|termos|avenca|ajuste))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:homologa\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -137,6 +366,23 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de intimação do Ministério Público.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?(?:intimacao|oitiva|manifestacao|intervencao|ciencia) do (?:ministerio publico|mp|parquet|orgao ministerial)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:seja intimado|seja ouvido|se manifeste|intervenha) o (?:ministerio publico|mp|parquet)\\b[^;]*"
+            ],
+            [
+              "(?:o )?(?:ministerio publico|parquet) (?:deve|devera) (?:ser intimado|ser ouvido|intervir|se manifestar)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -144,6 +390,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Juntada ou produção de prova documental.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:junt\\w*|anex\\w*|segue\\w*|seguem|acompanh\\w*|instru\\w*))(?=[^;]*\\b(?:documento\\w*|certid\\w*|matricula\\w*|comprovante\\w*|escritura\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:junt\\w*|anex\\w*|segue\\w*|seguem|acompanh\\w*|instru\\w*))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:prova documental|producao de provas?))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:prova documental|producao de provas?))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -151,6 +411,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas iniciais ou gratuidade de justiça.",
+          "variantes": [
+            [
+              "(?![^;]*\\b(?:conden\\w*|sucumbencia\\w*|onus)\\b)(?![^;]*\\b(?:nao|sem|deixa(?:r)? de|deixou de|deixando de)\\b (?:(?:foi|foram|e|esta|houve|ha|o|a|os|as|ser|sido|se|efetuado|realizado) ){0,3}(?:recolh\\w*|pag\\w*)\\b)(?=[^;]*\\bcustas\\b)(?=[^;]*\\b(?:recolh\\w*|pag[oa]s?|pagamento|comprov\\w*|guias?|anex\\w*|junt\\w*|efetuad\\w*)\\b)[^;]*"
+            ],
+            [
+              "(?![^;]*\\bnao\\b[^;]{0,20}\\b(?:faz jus|tem direito|requer)\\b)(?=[^;]*\\b(?:gratuidade(?: d[ae] justica)?|justica gratuita|assistencia judiciaria gratuita)\\b)(?=[^;]*\\b(?:{{pedir}}|concessao|deferimento|faz jus|tem direito|beneficios?)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -158,6 +432,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Indicação do valor da causa.",
+          "aceita": "[^;]*?\\b(?:valor da causa|da-se a (?:presente )?(?:causa|acao|reconvencao)|atribui-se a (?:presente )?(?:causa|acao|reconvencao)|atribui a causa|confere-se a causa|valor (?:atribuido )?a (?:causa|reconvencao)|a causa (?:tem|vale)|valor da reconvencao)\\b[^;]{0,60}?\\br\\$ ?\\d[\\d.]*(?:,\\d{2})?|\\d[\\d.]*,\\d{2}\\b[^;]*"
+        }
       ]
     },
     {
@@ -165,6 +446,28 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Assinatura das partes ou procuração com poderes específicos.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:procurac\\w*|mandato|instrumento de mandato))(?=[^;]*\\b(?:poderes? (?:especific|especiais|expressos)\\w*))(?![^;]*\\bsem (?:os )?poderes)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:assinatura|assinad\\w*|assinam|subscrev\\w*|subscrit\\w*))(?=[^;]*\\b(?:partes|requerentes|interessad\\w*|conjuges|divorciandos|paulo|cristina|ambos))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:assinatura|assinad\\w*|assinam|subscrev\\w*|subscrit\\w*))(?![^;]*\\bnao (?:assinam|assinaram|assinou)\\b)(?![^;]*\\b(?:testemunhas|confissao de divida|firmado entre as partes)\\b)[^;]*"
+            ],
+            [
+              "paulo(?: cruz)?[.,]?",
+              "cristina(?: silva cruz| silva| cruz)?[.,]?"
+            ],
+            [
+              "cristina(?: silva cruz| silva| cruz)?[.,]?",
+              "paulo(?: cruz)?[.,]?"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -172,9 +475,59 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "paulo(?: cruz)?[.,]?",
+              "cristina(?: silva cruz| silva| cruz)?[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "paulo(?: cruz)?[.,]?",
+              "cristina(?: silva cruz| silva| cruz)?[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "paulo(?: cruz)?[.,]?",
+              "cristina(?: silva cruz| silva| cruz)?[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Petição inicial",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

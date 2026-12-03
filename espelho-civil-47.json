@@ -1,6 +1,6 @@
 {
   "id": "47",
-  "versao": "2026-12-03.1",
+  "versao": "2026-12-03.2",
   "enunciado": "Napoleão celebrou contrato de compra e venda de um automóvel zero-quilômetro da marca Botus, fabricado pela Botus Automóveis do Brasil Ltda., e vendido pela concessionária Carros Bons Ltda. Ficou estabelecido que o comprador pagaria o valor de R$ 120.000,00 à vista, na véspera da data prevista para a entrega do automóvel, o que foi rigorosamente cumprido por Napoleão.\n\nNo mesmo dia em que retirou o veículo da concessionária, Napoleão o conduziu por uma movimentada via da cidade do Rio de Janeiro (RJ), onde mora, de forma diligente e em velocidade compatível com os limites previstos. Todavia, ao pisar no freio visando parar em um sinal de trânsito, o automóvel não reduziu a velocidade. Em razão disso, Napoleão, ao empreender manobra evasiva para não atropelar um pedestre, veio a colidir contra um poste, causando danos de média monta ao veículo.\n\nApós o evento, o automóvel de Napoleão foi levado para a concessionária Carros Bons Ltda. Lá, constatou- se que, em razão de falha no software que comanda a central eletrônica, ocasionada por erro na montagem do veículo na fábrica, os freios não funcionaram, sendo essa a razão pela qual Napoleão não logrou êxito em parar o automóvel.\n\nO conserto do veículo demorou três semanas, custou R$ 20.000,00 e 90% do valor foi pago pela seguradora Seguro Bom, nos termos do seguro contratado por Napoleão para cobrir os eventos referentes a danos materiais em favor do próprio segurado e de terceiros. Em que pese o fato de o reparo ter sido efetuado de forma adequada, a existência de sinistro ocasionou a depreciação de cerca de 20% do valor de mercado do automóvel em relação a um veículo semelhante que não fora sinistrado, avaliado nos mesmos R$ 120.000,00 pagos por Napoleão. Não obstante o aborrecimento, Napoleão não suportou danos em sua esfera moral.\n\nNapoleão, representante comercial autônomo, fazia uso diário do veículo para o exercício de sua atividade profissional, possuindo hipossuficiência técnica quanto ao funcionamento mecânico e eletrônico do automóvel.\n\nNo período em que permaneceu sem o automóvel, Napoleão perdeu cerca de R$ 30.000,00 em negócios que, comprovadamente, deixou de realizar por serem de clientes situados em localidades distantes do Rio de Janeiro, que foram atendidos por representantes comerciais que conseguiram se deslocar até o local.\n\nDiante dos fatos narrados, na qualidade de advogado(a) de Napoleão, elabore a peça processual que melhor atenda aos interesses do seu cliente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/650/137750_OAB%2047%20-%20PADR%c3%83O%20DE%20RESPOSTA%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -9,7 +9,7 @@
     "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
     "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
     "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
-    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
     "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
     "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
     "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
@@ -20,7 +20,8 @@
     "condenado": "d[ao] (?:re|requerida|demandada|fabricante|reu|requerido|montadora|botus(?: automoveis(?: do brasil)?(?: ltda\\.?)?)?)",
     "cdc": "(?:do |da )?(?:cdc|codigo de defesa do consumidor|lei (?:no |n\\. ?)?8\\.?078(?:/(?:19)?90|, de 1990)?)",
     "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
-    "data": "\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]"
+    "data": "(?:\\.{2,}|_+|\\d{1,2}o?) de (?:\\.{2,}|_+|[a-z]+) de (?:\\.{2,}|_+|\\d{4})\\.*|\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca"
   },
   "quesitos": [
     {
@@ -184,6 +185,9 @@
             ],
             [
               "(?:trata-se de|cuida-se de|e caso de|ha) responsabilidade (?:civil )?objetiva\\b[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:respond\\w* objetivamente|responsabilidade (?:civil )?(?:e |sera |seria )?objetiva|objetivamente responsave\\w*))(?=[^;]*\\b(?:fabricante|fornecedor\\w*|re\\b|requerida|demandada|montadora|botus\\w*|independentemente de culpa))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:respond\\w* objetivamente|responsabilidade (?:civil )?(?:e |sera |seria )?objetiva|objetivamente responsave\\w*))[^;]*"
             ]
           ]
         },
@@ -439,6 +443,12 @@
             ],
             [
               "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
               "(?:{{oab}})[.,]?"
             ],
             [

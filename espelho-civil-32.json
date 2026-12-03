@@ -1,8 +1,28 @@
 {
   "id": "32",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.2",
   "enunciado": "Acácia celebrou com o Banco XXG contrato de empréstimo, no valor de R$ 480.000,00 (quatrocentos e oitenta mil reais), a ser quitado em 48 parcelas mensais de R$ 10.000,00 (dez mil reais), para aquisição de um apartamento situado na cidade de Vitória, Espírito Santo, concedendo em garantia, mediante alienação fiduciária, o referido apartamento, avaliado em R$ 420.000,00 (quatrocentos e vinte mil reais).\n\nApós o pagamento das primeiras 12 parcelas mensais, totalizando R$ 120.000,00 (cento e vinte mil reais), Acácia parou de realizar os pagamentos ao Banco XXG, que iniciou o procedimento de execução extrajudicial da garantia fiduciária, conforme previsto na Lei nº 9.514/97. Acácia foi intimada e não purgou a mora, e o imóvel foi a leilão em duas ocasiões, não havendo propostas para sua aquisição, de modo que houve a consolidação da propriedade do imóvel ao Banco XXG, com a quitação do contrato de financiamento.\n\nAcácia ajuizou, em seguida, ação condenatória em face do Banco XXG, distribuída para a 1ª Vara Cível de Vitória e autuada sob o nº 001234, sob a alegação de que, somados os valores do imóvel e das parcelas pagas, o Banco XXG teria recebido R$ 540.000,00 (quinhentos e quarenta mil reais), mais do que o valor concedido a título de empréstimo. Acácia formulou pedido condenatório pretendendo o recebimento da diferença, ou seja, R$ 60.000,00 (sessenta mil reais), assim como postulou a concessão dos benefícios da justiça gratuita, alegando não possuir condições financeiras para arcar com as custas processuais e os honorários sucumbenciais.\n\nO Banco XXG, citado, apresentou sua contestação, afirmando que a pretensão não encontraria respaldo jurídico, à luz do regime previsto na Lei nº 9.514/97, requerendo a improcedência da pretensão. Demonstrou que Acácia possuiria 4 (quatro) imóveis, além de participação societária em 3 (três) empresas, e condição financeira apta ao pagamento das custas e dos honorários, requerendo o indeferimento da justiça gratuita à Acácia.\n\nO juiz concedeu o benefício da justiça gratuita que havia sido postulado na inicial em decisão interlocutória e, após, julgou procedentes os pedidos, condenando o Banco XXG a restituir o valor de R$ 60.000,00 (sessenta mil reais) e a arcar com as custas processuais e os honorários sucumbenciais em 10% do valor da condenação. A sentença foi publicada em 03/05/2021, segunda-feira, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) do Banco XXG, a peça processual cabível para defesa dos interesses de seu cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. O recurso deverá ser datado no último dia do prazo para apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/635/779975_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL%20-%20REVISADA.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente|igualmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?|ilustrissim[oa]|ilmo\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)?(?: titular)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,}|\\[?n\\.?o?\\]?)a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cf": "(?:da )?(?:cf(?:/(?:19)?88)?|crfb(?:/(?:19)?88)?|constituicao(?: federal| da republica)?(?: de 1988)?)",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar|apresentacao de|oferecimento de|oferta de)(?: as| suas)? )?(?:contrarrazoes|contra-razoes)|(?:apresentar|oferecer) resposta|contra-arrazoar|responder (?:ao|o) recurso",
+    "data": "24(?:/|\\.|-)0?5(?:/|\\.|-)(?:20)?21|24 de maio de 2021",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "uf": ",? ?(?:[/-] ?)?es\\b|,? \\(es\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?espirito santo\\b",
+    "local": "vitoria(?:/es| ?- ?es|, es| \\(es\\))?|local(?:\\.{2,})?",
+    "alienacao": "(?:da )?lei (?:no |n\\. ?)?9\\.?514(?:/(?:19)?97|, de 1997)?",
+    "apelado": "(?:a )?(?:apelad[ao]|acacia|recorrid[ao]|parte apelada|parte recorrida|autora)",
+    "condenado": "d[ao] (?:apelad[ao]|acacia|recorrid[ao]|autora|parte autora|parte apelada|parte recorrida)",
+    "tribunal": "(?:(?:ao|a|o) )?(?:(?:egregio|e\\.|colendo|excelentissimo) )?(?:(?:senhor )?desembargador(?: presidente)?(?: d[oa])? )?"
+  },
   "quesitos": [
     {
       "exige": "1. Interposição da apelação por petição dirigida ao juízo da 1ª. Vara Cível de Vitória (0,10).",
@@ -13,9 +33,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)1a vara civel (?:da comarca )?de vitoria(?: ?[/,-] ?[a-z]{2})?",
-          "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "motivo": "Petição de interposição dirigida à 1ª Vara Cível de Vitória.",
+          "zona": "inicio",
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?1a vara civel (?:da comarca |do foro )?de vitoria(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -24,6 +44,23 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Razões dirigidas ao Tribunal de Justiça.",
+          "variantes": [
+            [
+              "(?:{{tribunal}})(?:tribunal de justica(?: (?:do estado )?do espirito santo(?:{{uf}})?)?|tj ?[/-]? ?es)[,.:]?"
+            ],
+            [
+              "(?=[^;]*\\b(?:razoes))(?=[^;]*\\b(?:tribunal de justica|tj ?[/-]? ?es|egregio tribunal))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:razoes))(?![^;]*\\btribunal de justica (?:do estado )?(?:de|do|da) (?!espirito santo|estado)[a-z])(?![^;]*\\btj ?[/-]? ?(?!es\\b)[a-z]{2}\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:remess\\w*|encaminh\\w*|remet\\w*|subida))(?=[^;]*\\b(?:tribunal de justica|tj ?[/-]? ?es|egregio tribunal|instancia superior))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:remess\\w*|encaminh\\w*|remet\\w*|subida))(?![^;]*\\btribunal de justica (?:do estado )?(?:de|do|da) (?!espirito santo|estado)[a-z])(?![^;]*\\btj ?[/-]? ?(?!es\\b)[a-z]{2}\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -33,6 +70,47 @@
         10,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Apelante Banco XXG indicado.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:banco xxg)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:banco xxg)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:banco xxg)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Apelada Acácia indicada.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:acacia)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:acacia)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:acacia)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Número do processo.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:0*1234\\b))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:0*1234\\b))(?![^;]*\\bautuad\\w*)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -41,6 +119,18 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Apelação é o recurso cabível contra a sentença.",
+          "citacao": "{{livre}}1\\.?009(?:,? caput)?(?!,? (?:§|paragrafo))(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:apelacao))(?=[^;]*\\b(?:cabivel|cabimento|cabe|adequad\\w*|contra (?:a )?sentenca|recurso proprio))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:apelacao))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -48,6 +138,25 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Tempestividade: interposição em 24/05/2021.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:{{data}}))(?=[^;]*\\b(?:tempestiv\\w*|prazo|interp\\w*|termin\\w*|ultimo dia|protocol\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:{{data}}))[^;]*"
+            ],
+            [
+              "[^;]*\\btempestiv\\w*[^;]*",
+              "(?=[^;]*\\b(?:{{data}}))(?=[^;]*\\b(?:prazo|termin\\w*|ultimo dia))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:{{data}}))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:prazo|tempestiv\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:prazo|tempestiv\\w*))[^;]*",
+              "(?=[^;]*\\b(?:{{data}}))(?=[^;]*\\b(?:prazo|termin\\w*|ultimo dia|tempestiv\\w*|interp\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:{{data}}))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -60,8 +169,25 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "o banco xxg recolheu o preparo recursal",
-          "motivo": "Preparo recursal recolhido."
+          "motivo": "Recolhimento do preparo.",
+          "variantes": [
+            [
+              "(?:(?:informa|declara)(?:-se)? que )?(?:segue(?:m)?(?: em)? anex[oa]s?|seguem? junt[oa]s?|junta(?:-se)?|juntam-se|anexa(?:-se)?|anexam-se|junto|anexo|apresenta(?:-se)?) (?:a |o |as |os )?(?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das|de) (?:preparo|custas(?: recursais| de preparo)?)(?: recursal)?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) a juntada d[oa]s? (?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das) (?:preparo|custas(?: recursais)?)\\b[^;]*"
+            ],
+            [
+              "(?:o preparo(?: recursal)?|as custas recursais) (?:foi|foram|esta|estao) (?:devidamente )?(?:recolhid[oa]s?|comprovad[oa]s?|efetuad[oa]s?|pag[oa]s?|anexad[oa]s?)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:comprova(?:-se)?|demonstra(?:-se)?|junt(?:a|ou)(?:-se)?|recolheu|efetuou|anexa|anexou) (?:o )?(?:comprovante de )?(?:recolhimento|pagamento) do preparo\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:o (?:agravante|apelante|recorrente)|a (?:agravante|apelante|recorrente)) (?:junta|juntou|recolheu|comprova|comprovou|efetuou)\\b[^;]{0,60}?\\bpreparo\\b[^;]*"
+            ]
+          ],
+          "citacao": "{{livre}}1\\.?007(?:,? caput)?(?:,? {{cpc}})?"
         }
       ]
     },
@@ -71,6 +197,24 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Intimação da apelada para contrarrazões.",
+          "citacao": "{{livre}}1\\.?010,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?intimacao (?:d[ao] |da parte )?(?:{{apelado}})\\b[^;]{0,40}?\\b(?:para|a fim de|para que)\\b[^;]{0,30}?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})(?: tambem| ainda| outrossim| por fim)? (?:que )?(?:seja(?:m)? (?:a |o )?(?:parte )?(?:{{apelado}}) intimad[ao]s?|(?:a |o )?(?:parte )?(?:{{apelado}}) seja intimad[ao]) (?:para|a fim de),? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:a |o )?(?:parte )?(?:{{apelado}}) (?:deve|devera) ser intimad[ao] (?:para|a fim de),? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -78,6 +222,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Exposição dos fatos.",
+          "conjunto": {
+            "alcance": 5,
+            "padroes": [
+              "\\b(?:alienacao fiduciaria|emprestimo|financiamento)\\b",
+              "\\bleil\\w*",
+              "\\b(?:gratuidade|justica gratuita|procedente)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -86,6 +244,21 @@
         0,
         80,
         90
+      ],
+      "regras": [
+        {
+          "pontos": 80,
+          "motivo": "Revogação da gratuidade pela situação financeira da apelada.",
+          "citacao": "{{livre}}(?:98(?:,? caput)?(?:,? {{cpc}})?|5o?,? (?:inciso )?lxxiv\\b(?:,? {{cf}})?)",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:revog\\w*|cassa\\w*|cassad\\w*|nao (?:faz jus|tem direito|se enquadra|preenche|e hipossuficiente)))(?=[^;]*\\b(?:gratuidade|justica gratuita|assistencia judiciaria))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:revog\\w*|cassa\\w*|cassad\\w*|nao (?:faz jus|tem direito|se enquadra|preenche|e hipossuficiente)))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:imoveis|empresas|participac\\w* societaria|patrimonio))(?=[^;]*\\b(?:nao (?:se enquadra|faz jus|tem direito|e hipossuficiente)|tem condic\\w*|possui condic\\w*|capacidade financeira))(?![^;]*\\bnao (?:tem|possui) condic)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -96,6 +269,22 @@
         50,
         60,
         70
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "motivo": "Intimação da apelada para pagar as custas.",
+          "citacao": "{{livre}}102(?:,? caput|,? paragrafo unico)?(?:,? {{cpc}})?",
+          "adicional": {
+            "expressao": "\\b(?:extin\\w* (?:do processo|do feito)|sem (?:resolucao|analise|julgamento) do merito|cancelamento da distribuicao)",
+            "pontos": 20
+          },
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:intima\\w*|intimad\\w*|deve recolher|devera recolher|recolher))(?=[^;]*\\b(?:custas|despesas))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:intima\\w*|intimad\\w*|deve recolher|devera recolher|recolher))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -104,6 +293,18 @@
         0,
         80,
         90
+      ],
+      "regras": [
+        {
+          "pontos": 80,
+          "motivo": "Extinção da dívida e exoneração do credor.",
+          "citacao": "{{livre}}27,? (?:§ ?5o?|paragrafo 5o?|paragrafo quinto)(?!\\d)(?:,? {{alienacao}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:extint\\w*|extincao|exonerad\\w*|exoneracao|desobrigad\\w*|perdao legal))(?=[^;]*\\b(?:divida|obrigacao|credor|banco|apelante|fiduciario))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:extint\\w*|extincao|exonerad\\w*|exoneracao|desobrigad\\w*|perdao legal))(?![^;]*\\b(?:acacia|apelada|autora|recorrida)\\b[^;]{0,20}?\\b(?:sustenta|alega|afirma|pretende|aduz|entende)\\w*)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -111,6 +312,17 @@
       "valores": [
         0,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Pedido de reforma da decisão que concedeu a gratuidade.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reform\\w*|revog\\w*|cassa\\w*))(?=[^;]*\\b(?:gratuidade|justica gratuita|decisao interlocutoria))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:reform\\w*|revog\\w*|cassa\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -120,6 +332,26 @@
         10,
         40,
         50
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Pedido de reforma da sentença.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reform\\w*))(?=[^;]*\\b(?:sentenca))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:reform\\w*))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 40,
+          "motivo": "Pedido de improcedência.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:improceden\\w*|julgad[oa]s? improcedentes?))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:improceden\\w*|julgad[oa]s? improcedentes?))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -128,6 +360,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Condenação da apelada nas custas.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,40}?\\b(?:custas|despesas)\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Condenação da apelada nos honorários.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,80}?\\bhonorarios\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -135,9 +399,40 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data de 24/05/2021 e assinatura.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Apelação cível",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

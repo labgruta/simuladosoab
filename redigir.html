@@ -9,26 +9,40 @@
   <script src="redigir.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="brand" href="./#segunda-fase"><span class="logo" aria-hidden="true">⚖</span><span><strong>Simulados OAB</strong><small>2ª fase · Direito Civil</small></span></a></div></header>
+<header class="top"><div class="wrap top-in larga"><a class="brand" href="./#segunda-fase"><span class="logo" aria-hidden="true">⚖</span><span><strong>Simulados OAB</strong><small>2ª fase · Direito Civil</small></span></a></div></header>
 <main class="wrap redigir">
-  <a href="./#segunda-fase">← Voltar à 2ª fase</a>
-  <h1>Redigir peça (beta)</h1>
-  <label for="casos">Caso de Direito Civil</label>
-  <select id="casos" disabled></select>
+  <div class="barra-caso">
+    <a href="./#segunda-fase">← Voltar à 2ª fase</a>
+    <h1>Redigir peça (beta)</h1>
+    <label for="casos">Caso de Direito Civil</label>
+    <div class="escolha-caso">
+      <select id="casos" disabled></select>
+      <button type="button" id="sortear" class="btn ghost small" aria-describedby="dicaSortear" disabled>Sortear</button>
+    </div>
+    <p id="dicaSortear" class="muted small">“Sortear” prioriza os casos que você ainda não entregou para correção.</p>
+  </div>
   <p id="aviso" role="status">Carregando os casos…</p>
   <button type="button" id="recarregar" class="btn ghost" hidden>Tentar novamente</button>
   <section id="oficina" hidden>
-    <article class="card"><h2>Enunciado</h2><div id="enunciado"></div></article>
+    <div class="mesa-redacao">
+    <article class="card caso-redacao" id="casoRedacao">
+      <h2 id="tituloCaso" tabindex="-1">Enunciado</h2>
+      <div id="enunciado"></div>
+      <button type="button" class="btn primary atalho" id="redigirTexto">Começar a redigir</button>
+    </article>
     <section class="card">
       <h2><label for="texto">Sua peça</label></h2>
-      <textarea id="texto" rows="18" maxlength="50000" spellcheck="true" aria-describedby="contador envio"></textarea>
-      <p id="contador" class="small contador">0 de 50.000 caracteres</p>
+      <button type="button" class="btn ghost small atalho" id="relerCaso" aria-controls="casoRedacao">Reler enunciado</button>
+      <textarea id="texto" rows="18" maxlength="50000" spellcheck="true" aria-describedby="contador prova envio"></textarea>
+      <p id="contador" class="small contador">0 caracteres · máximo permitido: 50.000</p>
       <p id="limite" class="small" role="status"></p>
+      <p id="prova" class="small">Na prova, a peça é manuscrita, em geral com até 150 linhas (5 páginas de 30 linhas). Vale o limite impresso na capa do caderno de textos definitivos: o que passar dele não é avaliado.</p>
       <p id="salvo" class="small" role="status"></p>
-      <p id="envio" class="small">O rascunho fica neste navegador. Ao corrigir, o texto é enviado à Cloudflare para análise por regras, sem cadastro. Use os dados fictícios do caso.</p>
+      <p id="envio" class="small">O rascunho fica neste navegador. Ao corrigir, <a href="privacidade#analise-por-regras">o texto é enviado à Cloudflare para análise por regras</a>, sem cadastro. Use os dados fictícios do caso.</p>
       <div class="acoes"><button type="button" id="corrigir" class="btn primary">Corrigir</button>
         <button type="button" id="baixar" class="btn ghost">Baixar rascunho</button></div>
     </section>
+    </div>
     <section id="entregas" class="card" hidden>
       <h2 id="tituloRelatorio" tabindex="-1">Relatório de correção</h2>
       <label for="historico">Tentativa entregue</label><select id="historico"></select>

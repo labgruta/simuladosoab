@@ -14,4 +14,9 @@ import caso44 from "./espelho-civil-44.json" with { type: "json" };
 import caso45 from "./espelho-civil-45.json" with { type: "json" };
 import caso47 from "./espelho-civil-47.json" with { type: "json" };
 
-export default [caso34, caso35, caso41, caso25, caso28, caso30, caso32, caso36, caso38, caso40, caso42, caso43, caso44, caso45, caso47];
+import atual from "./redacao-atual.json" with { type: "json" };
+
+const espelhos = [caso34, caso35, caso41, caso25, caso28, caso30, caso32, caso36, caso38, caso40, caso42, caso43, caso44, caso45, caso47];
+
+// Cada espelho segue com o que a conferência da lei atual diz sobre ele.
+export default espelhos.map(caso => ({ ...caso, atual: { conferidoEm: atual.conferidoEm, ...atual.casos[caso.id] } }));

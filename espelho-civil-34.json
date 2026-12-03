@@ -1,6 +1,6 @@
 {
   "id": "34",
-  "versao": "2026-12-03.2",
+  "versao": "2026-12-03.3",
   "enunciado": "Para adquirir um carro de luxo da marca Tenz, Alexandre aceitou o contrato de compra e venda imposto pela Concessionária Alfa, no qual havia cláusula estipulando que eventual conflito entre as partes seria solucionado por arbitragem.\n\nDuas semanas após a aquisição, Alexandre sofreu um acidente decorrente de uma falha no sistema de airbag do veículo, que, por sorte, não lhe custou a vida. Fato é que, três meses após o acidente, a Concessionária Alfa realizou o recall de alguns veículos da marca Tenz, dentre os quais estava o veículo adquirido por Alexandre.\n\nAssim que soube desse recall, Alexandre ajuizou uma ação pelo procedimento comum contra a Concessionária Alfa, visando reaver o valor pago na compra do veículo e uma indenização pelos prejuízos decorrentes do acidente de carro.\n\nA Concessionária Alfa apresentou uma contestação genérica, na qual não impugnou os argumentos apresentados por Alexandre, gerando presunção de veracidade sobre esses, e tampouco mencionou a existência de cláusula compromissória no contrato de compra e venda.\n\nApós a apresentação de réplica, o MM. Juízo da 5ª Vara Cível de Maceió intimou as partes, de ofício e com fundamento no Art. 10 do CPC, para se manifestarem sobre a eventual ausência de jurisdição do Poder Judiciário em virtude da existência de cláusula compromissória existente no contrato de compra e venda.\n\nAlexandre não apresentou manifestação, enquanto a Concessionária Alfa defendeu que somente um tribunal arbitral escolhido pelas partes possuiria competência para solucionar a controvérsia sub judice.\n\nEm seguida, o MM. Juízo da 5ª Vara Cível de Maceió acolheu a preliminar de convenção de arbitragem e extinguiu o processo, sem resolução de mérito, na forma do Art. 485, inciso VII, do CPC.\n\nA sentença foi publicada em 01/07/2021, quinta-feira, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) de Alexandre, a peça processual cabível para defesa dos interesses de seu cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. O recurso deverá ser datado no último dia do prazo para apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00).",
   "fonte": "https://oab.fgv.br/arq/637/192578_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -12,7 +12,7 @@
     "imediato": "desde logo|de imediato|imediatamente",
     "interpor": "interpoe|interpor|vem interpor|apresenta|apresentar|oferece|oferecer|ofertar|maneja|manejar",
     "tribunal": "(?:e(?:gregio)?\\.? )?tribunal",
-    "aceitacao": "aceitou (?:tacitamente )?a jurisdicao estatal e renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral)|renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral) e aceitou (?:tacitamente )?a jurisdicao estatal",
+    "aceitacao": "aceitou (?:tacitamente )?a jurisdicao (?:estatal|do (?:poder )?judiciario) e renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral)|renunciou (?:tacitamente )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral) e aceitou (?:tacitamente )?a jurisdicao (?:estatal|do (?:poder )?judiciario)",
     "data": "22/07/(?:20)?21|22\\.07\\.(?:20)?21|22 de julho de 2021",
     "maceio": "maceio(?:/al| ?- ?al| \\(al\\))?",
     "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar)(?: as| suas)? (?:contrarrazoes|contra-razoes|resposta)|contra-arrazoar|responder (?:ao|o) recurso)",
@@ -30,7 +30,7 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao|a|o) )?(?:(?:excelentissimo|exmo\\.?|meritissimo|mm\\.?) )?(?:(?:senhor|sr\\.?) )?(?:(?:doutor|dr\\.?) )?(?:(?:juizo|juiz|juiza)(?: de direito)? da |desembargador )?(?:egr[e]?gio )?5a vara civel (?:da comarca )?de maceio(?: ?[/,-] ?[a-z]{2}| \\(al\\))?",
+          "aceita": "(?:(?:ao|a|o) )?(?:(?:excelentissimo|exmo\\.?|meritissimo|mm\\.?) )?(?:(?:senhor|sr\\.?) )?(?:(?:doutor|dr\\.?) )?(?:(?:juizo|juiz|juiza)(?: de direito)? da |desembargador )?(?:egr[e]?gio )?5a vara civel (?:da comarca )?de maceio(?: ?[/,-] ?(?:[a-z]{2}|(?:estado de )?alagoas)| \\(al\\)| (?:do|no) estado de alagoas)?",
           "motivo": "Destinatário indicado no endereçamento.",
           "zona": "inicio"
         }
@@ -69,6 +69,10 @@
             ],
             [
               "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,240}?\\b(?:{{interpor}})\\b[^;]{0,60}?\\bapelacao\\b[^;]*"
+            ],
+            [
+              "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,300}?\\b(?:{{interpor}})\\b[^;]{0,60}",
+              "(?:o (?:presente )?)?(?:recurso de )?apelacao(?: civel)?"
             ]
           ]
         },
@@ -83,6 +87,10 @@
             ],
             [
               "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,160}?\\bconcessionaria alfa,? (?:(?:ja|tambem|igualmente|devidamente) )+qualificad[ao]\\b[^;]{0,240}?\\b(?:{{interpor}})\\b[^;]{0,60}?\\bapelacao\\b[^;]*"
+            ],
+            [
+              "alexandre,? (?:ja |devidamente )?qualificado(?: nos autos)?\\b[^;]{0,200}?\\bconcessionaria alfa,? (?:(?:ja|tambem|igualmente|devidamente) )+qualificad[ao]\\b[^;]{0,300}?\\b(?:{{interpor}})\\b[^;]{0,60}",
+              "(?:o (?:presente )?)?(?:recurso de )?apelacao(?: civel)?"
             ]
           ]
         }
@@ -180,6 +188,9 @@
             ],
             [
               "(?:a |pela )?intimacao da (?:{{apelado}}) para,? (?:querendo,? )?{{contrarrazoes}}\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})(?: tambem| ainda| outrossim| por fim)? (?:que )?(?:seja (?:a )?(?:{{apelado}}) intimad[ao]|a (?:{{apelado}}) seja intimad[ao]) para,? (?:querendo,? )?{{contrarrazoes}}\\b[^;]*"
             ]
           ]
         }
@@ -249,6 +260,9 @@
             ],
             [
               "(?:ao|por) (?:deixar de|nao) (?:suscitar|alegar|invocar|arguir) {{convencao}} {{contestacao}}, {{re}}\\b[^;]*"
+            ],
+            [
+              "{{re}} (?:nao (?:suscitou|alegou|invocou|arguiu|mencionou)|deixou de (?:suscitar|alegar|invocar|arguir|mencionar)) {{convencao}} {{contestacao}},[^;]*"
             ]
           ]
         },
@@ -266,6 +280,13 @@
             ],
             [
               "(?:ao|por) (?:deixar de|nao) (?:suscitar|alegar|invocar|arguir) {{convencao}}(?: {{contestacao}})?, {{re}} (?:{{aceitacao}})\\b[^;]*"
+            ],
+            [
+              "(?:se|quando|caso) (?:a parte(?: re)?|o reu|{{re}}) (?:nao (?:alega|alegar|alegou|alegue|suscita|suscitar|suscitou)|deixa de alegar|deixar de alegar|deixou de alegar)(?: a existencia d[ae])? {{convencao}}[^;]{0,80}?, (?:isso |tal (?:omissao|conduta) |essa (?:omissao|conduta) |a omissao )?(?:implica|importa|acarreta|configura|caracteriza|significa|representa|gera|resulta em|equivale a)(?: a| em)? aceitacao (?:tacita )?da jurisdicao (?:estatal|do (?:poder )?judiciario) e (?:a |em )?renuncia (?:tacita )?(?:ao juizo arbitral|a arbitragem|a convencao de arbitragem|a via arbitral|ao procedimento arbitral)\\b[^;]*"
+            ],
+            [
+              "{{re}} (?:nao (?:suscitou|alegou|invocou|arguiu|mencionou)|deixou de (?:suscitar|alegar|invocar|arguir|mencionar)) {{convencao}} {{contestacao}}(?:,[^;]*)?",
+              "(?:{{re}} )?(?:{{aceitacao}})\\b[^;]*"
             ]
           ]
         }
@@ -292,6 +313,17 @@
             ],
             [
               "(?:(?:em|nos?) contratos? de adesao,? |(?:por se tratar|tratando-se) de contrato de adesao,? )?(?:a (?:eficacia|validade) da clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:depende|dependia|dependeria|esta condicionada|estava condicionada|fica condicionada|ficaria condicionada|pressupoe|pressupunha|exige|exigia) (?:de (?:que )?|a |da |do )?|a clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:so|somente|apenas) (?:tera|tem|teria|e|seria|sera) (?:eficacia|eficaz|valida)(?: se| caso| quando|,? desde que) )(?:(?:o )?(?:aderente|consumidor|apelante|autor)|alexandre) (?:tomar a iniciativa de instituir|tomasse a iniciativa de instituir|tome a iniciativa de instituir|iniciar|iniciasse|inicie|instituir|instituisse|institua)(?: a arbitragem| o procedimento arbitral| o juizo arbitral)?,? ou (?:se )?(?:concordar|concordasse|concorde|anuir|anuisse|consentir|consentisse)(?:,? expressamente,?| expressamente)? com (?:a )?(?:sua )?instituicao(?: da arbitragem)?"
+            ],
+            [
+              "(?:(?:diz|dispoe|preve|estabelece|determina) que,? )?(?:(?:em|nos?) contratos? de adesao,? )?a clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:so|somente|apenas) (?:tera|tem|teria|e|seria|sera) (?:eficacia|eficaz|valida)(?: (?:em|nas?) (?:duas|as seguintes|duas seguintes) (?:situacoes|hipoteses|condicoes|casos)| (?:se|caso|quando|desde que))?:?",
+              "(?:ou )?(?:se|caso|quando) (?:o )?(?:aderente|consumidor|apelante|autor|alexandre) (?:tomar|tomasse|tome) a iniciativa de instituir (?:a arbitragem|o procedimento arbitral|o juizo arbitral)\\b[^;]*",
+              "(?:ou )?(?:se|caso|quando) (?:(?:o )?(?:aderente|consumidor|apelante|autor|alexandre) )?(?:concordar|concordasse|concorde|anuir|anuisse|consentir|consentisse)(?:,? expressamente,?| expressamente)? com (?:a )?(?:sua )?instituicao\\b[^;]*"
+            ],
+            [
+              "(?:(?:diz|dispoe|preve|estabelece|determina) que,? )?(?:(?:em|nos?) contratos? de adesao,? )?a clausula (?:compromissoria|arbitral)(?: (?:inserida|prevista|contida|estipulada) (?:em|no) contrato de adesao)? (?:so|somente|apenas) (?:tera|tem|teria|e|seria|sera) (?:eficacia|eficaz|valida)(?: (?:em|nas?) (?:duas|as seguintes|duas seguintes) (?:situacoes|hipoteses|condicoes|casos)| (?:se|caso|quando|desde que))?:?",
+              "(?:ou )?(?:se|caso|quando) (?:o )?(?:aderente|consumidor|apelante|autor|alexandre) (?:tomar|tomasse|tome) a iniciativa de instituir (?:a arbitragem|o procedimento arbitral|o juizo arbitral)\\b[^;]*",
+              "ou",
+              "(?:ou )?(?:se|caso|quando) (?:(?:o )?(?:aderente|consumidor|apelante|autor|alexandre) )?(?:concordar|concordasse|concorde|anuir|anuisse|consentir|consentisse)(?:,? expressamente,?| expressamente)? com (?:a )?(?:sua )?instituicao\\b[^;]*"
             ]
           ]
         }
@@ -330,13 +362,16 @@
               "(?:(?:assim|portanto|ademais|diante disso|no (?:presente caso|caso concreto)),? )?(?:estando a causa madura, )?(?:mostra-se cabivel|e cabivel|requer-se) o julgamento imediato do merito pelo tribunal"
             ],
             [
-              "(?:(?:como|uma vez que|ja que|visto que|considerando que|tendo em vista que|porquanto|dado que|estando|sendo|se) [^;]{0,120}?,? )?(?:(?:cabe|compete|incumbe) ao {{tribunal}}|o {{tribunal}} (?:deve|devera|pode|podera|tem o dever de)|(?:deve|devera|pode|podera) o {{tribunal}}|impoe-se ao {{tribunal}}) (?:(?:julgar|decidir|apreciar|examinar) (?:{{imediato}}),? (?:o )?merito|(?:julgar|decidir|apreciar|examinar) o merito,? (?:{{imediato}})|proceder (?:(?:{{imediato}}) )?ao (?:julgamento|exame) (?:imediato )?do merito)\\b[^;]*"
+              "(?:(?:(?:como|uma vez que|ja que|visto que|considerando que|tendo em vista que|porquanto|dado que|estando|sendo|se) [^;]{0,120}?|(?:uma vez )?(?:reformada|afastada|anulada|cassada|desconstituida) a (?:r\\. |respeitavel )?sentenca(?: terminativa| recorrida| apelada)?),? )?(?:(?:cabe|compete|incumbe) ao {{tribunal}}|o {{tribunal}} (?:deve|devera|pode|podera|tem o dever de)|(?:deve|devera|pode|podera) o {{tribunal}}|impoe-se ao {{tribunal}}) (?:(?:julgar|decidir|apreciar|examinar) (?:{{imediato}}),? (?:o )?merito|(?:julgar|decidir|apreciar|examinar) o merito,? (?:{{imediato}})|proceder (?:(?:{{imediato}}) )?ao (?:julgamento|exame) (?:imediato )?do merito)\\b[^;]*"
             ],
             [
               "(?:(?:e|mostra-se|revela-se|afigura-se) (?:cabivel|possivel|imperioso|necessario|de rigor)|impoe-se|requer-se) (?:o )?(?:julgamento (?:imediato|desde logo) do merito|imediato julgamento do merito)\\b[^;]*"
             ],
             [
               "(?:aplica-se|incide|e aplicavel)(?: ao caso| na especie)? a teoria da causa madura\\b[^;]*"
+            ],
+            [
+              "(?:[^;]*,? )?o que (?:autoriza|permite|justifica|impoe|viabiliza|possibilita) o (?:julgamento imediato|imediato julgamento|julgamento desde logo)(?: do merito)?(?: pelo {{tribunal}})?\\b[^;]*"
             ]
           ]
         }
@@ -392,6 +427,12 @@
             ],
             [
               "(?:aplica-se|incide)(?: ao caso| na especie)? a responsabilidade (?:civil )?objetiva (?:{{dare}})\\b[^;]*"
+            ],
+            [
+              "(?:trata-se de|cuida-se de|ha|configura-se|caracteriza-se|esta configurado) (?:um |o )?fato do produto,? (?:que|o que) (?:gera|enseja|atrai|acarreta|implica|impoe|da ensejo a) (?:a )?responsabilidade (?:civil )?objetiva\\b[^;]*"
+            ],
+            [
+              "a responsabilidade(?: civil)?(?: d[ao] fornecedor[a]?| pelo fato do produto| pelos danos| pelo defeito(?: do produto)?) (?:e|sera|seria) objetiva\\b[^;]*"
             ]
           ]
         }
@@ -415,6 +456,9 @@
             ],
             [
               "(?:{{pedir}})\\b(?=[^;]*\\b(?:a reforma d[ao]|reformar a|reformando-se a|reforme a|seja reformada a) (?:r\\. |douta |respeitavel )?sentenca\\b)(?=[^;]*\\b(?:(?:julgamento|julgar|julgando-se|julgue|seja julgad[oa]|sejam julgad[oa]s|apreciar|apreciacao|exame|examinar|decidir)\\b[^;]{0,30}?\\b(?:{{imediato}})\\b|(?:{{imediato}})\\b[^;]{0,30}?\\b(?:julgamento|julgad[oa]s?|julgar|procedentes?|merito)\\b|imediato julgamento|causa madura))[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:o )?(?:julgamento imediato|imediato julgamento|julgamento desde logo) do merito (?:por este|pelo|por esse|pela|por esta) (?:{{tribunal}}|corte|camara)\\b[^;]*"
             ]
           ]
         }
@@ -448,6 +492,16 @@
             ],
             [
               "(?:a |o )?(?:procedencia|julgamento de procedencia|integral procedencia) d[oa]s? (?:pedidos?|demanda|acao)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\bprocedencia\\b)[^;]*\\bcondenar (?:a |o )?(?:{{apelado}}|re|reu)\\b[^;]*",
+              "(?:a )?(?:restituir|devolver|reembolsar) (?:o valor|a quantia|o preco|os valores|a importancia)(?: integral(?:mente)?)? pag[oa]s?\\b[^;]*",
+              "(?<adicional>(?:a )?(?:indenizar|reparar|ressarcir)\\b[^;]*\\b(?:danos|prejuizos)\\b[^;]*)"
+            ],
+            [
+              "(?:{{pedir}})\\b(?=[^;]*\\bprocedencia\\b)[^;]*\\bcondenar (?:a |o )?(?:{{apelado}}|re|reu)\\b[^;]*",
+              "(?:a )?(?:indenizar|reparar|ressarcir)\\b[^;]*\\b(?:danos|prejuizos)\\b[^;]*",
+              "(?<adicional>(?:a )?(?:restituir|devolver|reembolsar) (?:o valor|a quantia|o preco|os valores|a importancia)(?: integral(?:mente)?)? pag[oa]s?\\b[^;]*)"
             ]
           ]
         }
@@ -515,11 +569,11 @@
             [
               "{{maceio}},? (?:em )?(?:{{data}})",
               "advogad(?:o\\(a\\)|[oa])",
-              "oab(?:/[a-z]{2})?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
+              "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+))?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
             ],
             [
               "{{maceio}},? (?:em )?(?:{{data}})",
-              "advogad(?:o\\(a\\)|[oa])[^;]{0,40}?\\boab(?:/[a-z]{2})?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
+              "advogad(?:o\\(a\\)|[oa])[^;]{0,40}?\\boab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+))?,? (?:no?\\.? |n\\. ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+)"
             ]
           ]
         }

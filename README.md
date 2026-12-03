@@ -81,12 +81,12 @@ A licença MIT não cobre:
 
 ## Redigir peça
 
-Execute `npx wrangler dev` e abra `/redigir`. O Worker expõe o enunciado antes da entrega e aplica as regras do espelho versionado em `espelho-civil-*.json` ao receber a peça. Os valores são centésimos de ponto. Formulações sem reconhecimento ficam para conferência. Alterações nos critérios exigem nova versão. As tentativas guardam o texto e o relatório recebido. Os espelhos reproduzem os critérios históricos da OAB/FGV.
+Execute `npx wrangler dev` e abra `/redigir`. O Worker expõe o enunciado antes da entrega e aplica as regras do espelho versionado em `espelho-civil-*.json` ao receber a peça. Os valores são centésimos de ponto. Formulações sem reconhecimento ficam para conferência. Alterações nos critérios exigem nova versão. As tentativas guardam o texto e o relatório recebido. Os espelhos reproduzem os critérios históricos da OAB/FGV. Cada correção traz duas notas: pela lei atual e na data da prova. O arquivo `redacao-atual.json` registra, para cada exame, o que foi conferido, a explicação, as fontes, os quesitos que mudaram e as exigências criadas depois da prova, com a data da conferência.
 
 ### Fluxo da correção escrita
 
 1. A página de redação carrega o catálogo em `GET /api/redacao/casos`. Cada entrada contém o ID, a versão e o enunciado.
-2. Ao corrigir, `redigir.js` envia caso, versão e texto a `POST /api/redacao/corrigir`. O Worker limita o corpo a 256.000 bytes durante a leitura, valida a versão e aceita peças com até 50.000 unidades UTF-16, conforme o comprimento da string em JavaScript, e até 2.000 frases (cada linha conta como uma). O editor tem o mesmo limite de caracteres e mostra a contagem logo abaixo.
+2. Ao corrigir, `redigir.js` envia caso, versão e texto a `POST /api/redacao/corrigir`. O Worker limita o corpo a 256.000 bytes durante a leitura, valida a versão e aceita peças com até 50.000 unidades UTF-16, conforme o comprimento da string em JavaScript, e até 1.500 frases (cada linha conta como uma; uma peça real de 50.000 caracteres tem menos de 1.000). O editor tem o mesmo limite de caracteres e mostra a contagem logo abaixo.
 3. `redacao-texto.mjs` separa e normaliza as frases, preservando o original para exibição. `redacao-regras.mjs` compara as frases e sequências previstas no espelho. `redacao-corretor.mjs` verifica o título e consolida parcelas, evidências e pendências por quesito.
 4. O navegador conserva o rascunho e as tentativas em `oab.redacao.*`. Cada tentativa guarda a cópia entregue, o relatório da versão usada e a autoavaliação separada.
 

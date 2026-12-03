@@ -405,6 +405,8 @@ a.btn { display: inline-block; text-decoration: none; }
 .redigir textarea { width:100%; resize:vertical; padding:1em; line-height:1.6; }
 .redigir textarea, .redigir select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; }
 .redigir select { padding:.4em; max-width:100%; }
+.redigir .escolha-caso { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:.25rem; }
+.redigir .escolha-caso select { flex:1 1 12rem; width:auto; min-width:0; }
 .redigir .contador { margin-top:.2em; color:var(--muted); font-variant-numeric:tabular-nums; }
 .redigir .contador[data-faixa="perto"] { color:var(--warn); }
 .redigir .contador[data-faixa="cheio"], .redigir .contador[data-faixa="acima"] { color:var(--bad); font-weight:600; }
@@ -416,5 +418,64 @@ a.btn { display: inline-block; text-decoration: none; }
 .redigir details p { white-space:pre-wrap; }
 .redigir blockquote { margin-inline:0; padding-inline-start:1em; border-left:3px solid var(--line); }
 
-#fases { grid-template-columns:repeat(auto-fit,minmax(min(100%, 12rem),1fr)); }
-#fases a { text-decoration:none; }
+main.wrap { padding-block: 1.25rem 3rem; }
+html { scroll-padding-top: 4.5rem; }
+.treinos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.treinos a { padding-block: .35rem; }
+.treinos [aria-current] { font-weight: 700; }
+.atalho { margin-bottom: .75rem; }
+#f2IrResposta { margin-inline: 1rem; }
+#enunciado, .f2-txt { max-width: 70ch; margin-inline: auto; overflow-wrap: anywhere; }
+#enunciado p { line-height: 1.55; margin-block: .75em; }
+#f2Desempenho summary { cursor: pointer; }
+#f2Desempenho[open] summary { margin-bottom: .75rem; }
+.redigir #envio { margin-block: 1rem .5rem; }
+.redigir .acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+#oficina.escrevendo .caso-redacao { display: none; }
+@media (min-width: 64rem) {
+  main.wrap, .top-in { max-width: 76rem; }
+  .fases { display: flex; align-items: center; gap: .75rem; }
+  .treinos { padding-inline-start: 1rem; border-inline-start: 1px solid var(--line); }
+  .montagem, .treino-cabivel {
+    display: grid; align-items: start; column-gap: 1rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .f2-caderno { position: sticky; top: 4.5rem; max-height: calc(100vh - 6rem); overflow-y: auto; }
+  /* Redigir peça: duas caixas do mesmo tamanho, ao menos da altura da tela. O enunciado nunca
+     rola por dentro; se for mais alto, o editor cresce junto. O relatório fica fora da grade. */
+  main.redigir, .top-in.larga { max-width: 104rem; }
+  main.redigir { padding-top: .5rem; }
+  .barra-caso { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+  .barra-caso h1 { font-size: 1.2rem; margin: 0; }
+  .redigir .barra-caso .escolha-caso { margin: 0; }
+  .redigir .barra-caso .escolha-caso select { flex: 0 0 15rem; }
+  .barra-caso p { margin: 0; }
+  .redigir #aviso:empty { margin: 0; }
+  .mesa-redacao {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem;
+    min-height: calc(100vh - 8.25rem); margin-block: .5rem 1rem;
+  }
+  .redigir .mesa-redacao > .card { margin: 0; padding-block: 12px; }
+  .mesa-redacao h2 { margin-bottom: .25em; }
+  .mesa-redacao > section { display: flex; flex-direction: column; }
+  .mesa-redacao > section > * { flex-shrink: 0; }
+  .mesa-redacao > section > .acoes { align-self: flex-start; }
+  .redigir .mesa-redacao textarea { flex: 1 0 auto; height: 15rem; }
+  .redigir #enunciado { max-width: 88ch; }
+  .redigir #enunciado p { line-height: 1.5; margin-block: .45em; }
+  .redigir #enunciado p:last-child { margin-bottom: 0; }
+  #oficina.escrevendo .caso-redacao { display: block; }
+  .atalho { display: none; }
+  #view-result, #view-quiz { max-width: 52rem; margin-inline: auto; }
+  #view-quiz:has(#grid:not([hidden])) {
+    max-width: none; display: grid; align-items: start; column-gap: 1.25rem;
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+  }
+  #view-quiz > * { grid-column: 1; }
+  #view-quiz #grid { grid-column: 2; grid-row: 2 / 5; }
+  #qcard { grid-row: 2; }
+  .qtext { max-width: 70ch; }
+}
+@media (forced-colors: active) {
+  [aria-pressed="true"], [aria-current="page"] { outline: 2px solid Highlight; }
+}

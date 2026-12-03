@@ -1,8 +1,24 @@
 {
   "id": "44",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Em 1º/3/2024, Caroline recebeu e-mail da agência de viagens vinculada à companhia aérea Bons Voos S.A., ofertando-lhe uma promoção especial (voucher) com 40% de desconto em qualquer voo (ida e volta) com destino nacional, com validade de 30 dias. Empolgada, decidiu realizar a viagem dos seus sonhos, partindo de sua cidade (Rio de Janeiro, RJ), com destino a Natal, RN, na data de 24/4/2024 (quarta-feira), com retorno em 29/4/2024 (segunda-feira).\n\nContudo, na data de 03/03/2024 (domingo), ao tentar contratar o serviço de transporte aéreo nacional ofertado no site da agência, que se qualifica como representante autônomo da companhia aérea, não logrou êxito em adicionar o voucher com o cupom de desconto, aparecendo a mensagem de “erro desconhecido”.\n\nInconformada, tentou resolver o problema pelos canais de comunicação da agência, com os quais manteve contato por mais de cinco vezes nos quinze dias seguintes, sem sucesso. Os(as) atendentes sempre pediam 48 horas para resolver a questão, prometendo retornar a ligação, o que nunca ocorreu.\n\nCom receio de perder o prazo de validade do voucher, Caroline decide propor ação em face da Bons Voos S.A. (empresa aérea), na data de 20/3/2024 (quarta-feira), com pedido de tutela de urgência antecipada, a fim de compeli-la a emitir os bilhetes aéreos pelo preço ofertado na promoção, requerendo, ao final, a confirmação da tutela antecipada e a condenação da ré ao pagamento de indenização de danos morais pela perda do tempo útil.\n\nEm 21/03/2024 (quinta-feira), o juízo da 22ª Vara Cível da Comarca do Rio de Janeiro/RJ indeferiu o pedido de tutela de urgência antecipada com o argumento de que não vislumbrava, em cognição sumária, a legitimidade da parte ré para figurar no polo passivo da ação, e que o princípio da liberdade de contratar garante à parte ré o direito de opor-se à contratação nos termos pretendidos pela parte autora, considerando que a promoção direcionada à Caroline não obriga a companhia aérea. A decisão não conteve qualquer erro material, omissão, obscuridade ou contradição e foi publicada em 22/03/2024 (sexta-feira). Considere que o processo é eletrônico.\n\nNa qualidade de advogado(a) de Caroline, elabore a peça processual cabível para a defesa imediata dos interesses de sua cliente, indicando seus requisitos e fundamentos nos termos da legislação vigente.\n\nDesconsidere a existência de feriados ou qualquer outro evento que possa suspender ou interromper os prazos processuais, realizando o protocolo da peça processual no último dia do prazo. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/647/137203_OAB44%20-%20B002%20(DIREITO%20CIVIL).pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente|igualmente),?)?",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cdc": "(?:do |da )?(?:cdc|codigo de defesa do consumidor|lei (?:no |n\\. ?)?8\\.?078(?:/(?:19)?90|, de 1990)?)",
+    "contrarrazoes": "(?:(?:apresentar|oferecer|ofertar|apresentacao de|oferecimento de|oferta de)(?: as| suas)? )?(?:contrarrazoes|contra-razoes)|(?:apresentar|oferecer) resposta|contra-arrazoar|responder (?:ao|o) recurso",
+    "data": "12(?:/|\\.|-)0?4(?:/|\\.|-)(?:20)?24|12 de abril de 2024",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "uf": ",? ?(?:[/-] ?)?rj\\b|,? \\(rj\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?rio de janeiro\\b",
+    "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
+    "apelado": "(?:a )?(?:agravad[ao]|bons voos(?: s\\.?/?a\\.?)?|parte agravada|companhia aerea|empresa aerea|re)",
+    "tribunal": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|eminente) )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:desembargador(?:\\(a\\)|a)?(?: presidente)?(?: (?:do|da))? )?(?:(?:egregio|e\\.|colendo) )?"
+  },
   "quesitos": [
     {
       "exige": "1. Tribunal de Justiça do Rio de Janeiro (0,10).",
@@ -13,9 +29,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)tribunal de justica do (?:estado do )?rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
-          "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "motivo": "Tribunal de Justiça do Rio de Janeiro.",
+          "zona": "inicio",
+          "aceita": "(?:{{tribunal}})(?:tribunal de justica (?:do estado )?do rio de janeiro(?:{{uf}})?|tj ?[/-]? ?rj)[,.:]?"
         }
       ]
     },
@@ -26,6 +42,47 @@
         10,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Agravante Caroline indicada.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:caroline)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:caroline)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:caroline)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Agravada Bons Voos S.A. indicada.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:bons voos(?: s\\.?/?a\\.?)?)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:bons voos(?: s\\.?/?a\\.?)?)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:bons voos(?: s\\.?/?a\\.?)?)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Nome e endereço dos advogados.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:advogad\\w*|patron\\w*|procurador\\w*))(?=[^;]*\\b(?:endereco\\w*|escritorio|domicilio profissional|com sede|rua|avenida))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:advogad\\w*|patron\\w*|procurador\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -34,6 +91,24 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Recurso no prazo de 15 dias úteis.",
+          "citacao": "{{livre}}1\\.?003,? (?:§ ?5o?|paragrafo 5o?|paragrafo quinto)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?![^;]*\\b(?:{{nega}}|intempestiv)\\w*\\b[^;]{0,20}\\btempestiv)(?=[^;]*\\btempestiv\\w*)[^;]*"
+            ],
+            [
+              "[^;]*?\\bprazo (?:legal |recursal |de (?:defesa|contestacao|resposta|recurso|agravo|apelacao) |para (?:a )?(?:contestacao|resposta|defesa|interposicao[^;]{0,20}?|apresentacao[^;]{0,20}?) )?(?:e |, )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:dentro do|no) prazo (?:legal )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -41,6 +116,32 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Preparo ou gratuidade de justiça.",
+          "variantes": [
+            [
+              "(?:(?:informa|declara)(?:-se)? que )?(?:segue(?:m)?(?: em)? anex[oa]s?|seguem? junt[oa]s?|junta(?:-se)?|juntam-se|anexa(?:-se)?|anexam-se|junto|anexo|apresenta(?:-se)?) (?:a |o |as |os )?(?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das|de) (?:preparo|custas(?: recursais| de preparo)?)(?: recursal)?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) a juntada d[oa]s? (?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das) (?:preparo|custas(?: recursais)?)\\b[^;]*"
+            ],
+            [
+              "(?:o preparo(?: recursal)?|as custas recursais) (?:foi|foram|esta|estao) (?:devidamente )?(?:recolhid[oa]s?|comprovad[oa]s?|efetuad[oa]s?|pag[oa]s?|anexad[oa]s?)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:comprova(?:-se)?|demonstra(?:-se)?|junt(?:a|ou)(?:-se)?|recolheu|efetuou|anexa|anexou) (?:o )?(?:comprovante de )?(?:recolhimento|pagamento) do preparo\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:o (?:agravante|apelante|recorrente)|a (?:agravante|apelante|recorrente)) (?:junta|juntou|recolheu|comprova|comprovou|efetuou)\\b[^;]{0,60}?\\bpreparo\\b[^;]*"
+            ],
+            [
+              "(?![^;]*\\bnao\\b[^;]{0,20}\\b(?:faz jus|tem direito|requer)\\b)(?=[^;]*\\b(?:gratuidade(?: d[ae] justica)?|justica gratuita|assistencia judiciaria gratuita)\\b)(?=[^;]*\\b(?:{{pedir}}|concessao|deferimento|faz jus|tem direito|beneficios?)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -48,6 +149,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Exposição dos fatos.",
+          "conjunto": {
+            "alcance": 6,
+            "padroes": [
+              "\\b(?:voucher|promocao|oferta|desconto)\\b",
+              "\\b(?:agencia|site)\\b",
+              "\\b(?:indefer\\w*|decisao)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -56,6 +171,18 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Legitimidade: o fornecedor responde solidariamente pelos representantes autônomos.",
+          "citacao": "{{livre}}34(?:,? {{cdc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:solidari\\w*|representantes? autonom\\w*|prepost\\w*))(?=[^;]*\\b(?:legitim\\w*|respond\\w*|responsab\\w*|fornecedor|polo passivo))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:solidari\\w*|representantes? autonom\\w*|prepost\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -68,8 +195,13 @@
       "regras": [
         {
           "pontos": 50,
-          "aceita": "a oferta veiculada a caroline vincula a fornecedora que dela se utiliza",
-          "motivo": "Vinculação da fornecedora à oferta."
+          "motivo": "A oferta obriga o fornecedor.",
+          "citacao": "{{livre}}30(?:,? {{cdc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:obriga\\w*|vincula(?:m|r|ndo|nte|cao)?\\b|integra o contrato))(?=[^;]*\\b(?:oferta|promocao|publicidade|proposta|voucher))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:obriga\\w*|vincula(?:m|r|ndo|nte|cao)?\\b|integra o contrato))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -79,6 +211,18 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "O consumidor pode exigir o cumprimento forçado da oferta.",
+          "citacao": "{{livre}}35,? (?:inciso )?i\\b(?:,? {{cdc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:cumprimento forcado|exigir o cumprimento|execucao especifica|cumprimento (?:da|de) (?:oferta|obrigacao)))(?=[^;]*\\b(?:exigir|faculdade|direito|pode|podera|compelir|consumidor|agravante|oferta))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:cumprimento forcado|exigir o cumprimento|execucao especifica|cumprimento (?:da|de) (?:oferta|obrigacao)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -91,6 +235,36 @@
         45,
         55,
         65
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Requisitos da tutela de urgência presentes.",
+          "citacao": "{{livre}}300(?:,? caput)?(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:requisitos|pressupostos))(?=[^;]*\\b(?:tutela (?:de urgencia|provisoria|antecipada)|urgencia))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:requisitos|pressupostos))(?![^;]*\\brecursal\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Probabilidade do direito.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:probabilidade do direito|fumus boni iuris|plausibilidade do direito|verossimilhanca))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:probabilidade do direito|fumus boni iuris|plausibilidade do direito|verossimilhanca))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Perigo de dano.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:perigo de dano|risco de dano|periculum in mora|perigo da demora|risco ao resultado|perigo de (?:perda|perecimento)))(?=[^;]*\\b(?:voucher|validade|viagem|perd\\w*|prazo|data|urgencia|dano))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:perigo de dano|risco de dano|periculum in mora|perigo da demora|risco ao resultado|perigo de (?:perda|perecimento)))(?![^;]*\\b(?:provimento|recursal)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -103,6 +277,36 @@
         45,
         55,
         65
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Pressupostos da antecipação da tutela recursal.",
+          "citacao": "{{livre}}(?:1\\.?019,? (?:inciso )?i\\b|995,? (?:paragrafo unico|p\\. ?u\\.?))(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:requisitos|pressupostos|presentes|cabivel|cabimento))(?=[^;]*\\b(?:tutela recursal|efeito suspensivo|efeito ativo))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:requisitos|pressupostos|presentes|cabivel|cabimento))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Probabilidade de provimento do recurso.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:probabilidade (?:de|do) provimento|provimento do recurso|relevancia da fundamentacao|probabilidade de exito))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:probabilidade (?:de|do) provimento|provimento do recurso|relevancia da fundamentacao|probabilidade de exito))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Risco de dano pela proximidade da viagem.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:risco|perigo|dano|urgencia))(?=[^;]*\\b(?:proximidade|viagem|data do voo|validade do voucher|24/0?4))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:risco|perigo|dano|urgencia))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -110,6 +314,17 @@
       "valores": [
         0,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Pedido de antecipação da tutela recursal.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:tutela (?:antecipada )?recursal|antecipacao (?:dos efeitos )?da tutela recursal|efeito suspensivo ativo|efeito ativo))(?=[^;]*\\b(?:conce\\w*|defer\\w*|atribui\\w*|antecipa\\w*))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:tutela (?:antecipada )?recursal|antecipacao (?:dos efeitos )?da tutela recursal|efeito suspensivo ativo|efeito ativo))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -119,6 +334,26 @@
         15,
         25,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Pedido de conhecimento e provimento.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:provimento|provido|prover))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:negad\\w*|nega\\w*|nao (?:dar|de|seja dado)) provimento|[^;]*\\b(?:desprovi\\w*|improvi\\w*))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 25,
+          "motivo": "Reforma da decisão para deferir a tutela.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reform\\w*|cass\\w*|revog\\w*|modific\\w*|deferi\\w*|conce\\w*))(?=[^;]*\\b(?:tutela de urgencia|tutela antecipada|tutela provisoria|decisao agravada|decisao recorrida))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:reform\\w*|cass\\w*|revog\\w*|modific\\w*|deferi\\w*|conce\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -127,6 +362,24 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Intimação da agravada para contrarrazões.",
+          "citacao": "{{livre}}1\\.?019,? (?:inciso )?ii\\b(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?intimacao (?:d[ao] |da parte )?(?:{{apelado}})\\b[^;]{0,40}?\\b(?:para|a fim de|para que)\\b[^;]{0,30}?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})(?: tambem| ainda| outrossim| por fim)? (?:que )?(?:seja(?:m)? (?:a |o )?(?:parte )?(?:{{apelado}}) intimad[ao]s?|(?:a |o )?(?:parte )?(?:{{apelado}}) seja intimad[ao]) (?:para|a fim de),? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ],
+            [
+              "(?:a |o )?(?:parte )?(?:{{apelado}}) (?:deve|devera) ser intimad[ao] (?:para|a fim de),? (?:querendo,? )?(?:{{contrarrazoes}})\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -134,9 +387,40 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data de 12/04/2024, assinatura e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Agravo de instrumento",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

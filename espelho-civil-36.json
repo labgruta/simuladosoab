@@ -1,6 +1,6 @@
 {
   "id": "36",
-  "versao": "2026-12-03.1",
+  "versao": "2026-12-03.2",
   "enunciado": "João ajuizou ação monitória em face de Daniel, instruída com instrumento particular de confissão de dívida, assinada por Daniel e sem assinatura de testemunhas, em que Daniel confessa ser devedor da quantia de R$ 200.000,00 em favor de João, resultante de contrato de mútuo anteriormente firmado entre as partes, e assumindo o compromisso de efetuar a quitação integral do débito em 30 dias, a contar da assinatura do instrumento particular de confissão de dívida. João recolheu devidamente as custas judiciais.\n\nDaniel, regularmente citado, opõe embargos monitórios, sustentando como tese defensiva e não instruindo sua defesa com qualquer documento, que o valor pleiteado por João é excessivo, sem indicar o montante que entende correto. Em acréscimo, aponta que João somente lhe disponibilizou R$ 100.000,00, razão pela qual o pagamento do montante de R$ 200.000,00, em seu entender, é indevido.\n\nEm resposta aos embargos, João, preliminarmente, pugnou pelo não conhecimento dos embargos monitórios, ante a falta de indicação do valor que entende correto. Quanto ao mérito, aponta que o valor de R$ 200.000,00, alegadamente excessivo, é resultante da soma da quantia emprestada a Daniel, equivalente a R$ 180.000,00, e R$ 20.000,00 dizem respeito à cláusula penal e aos juros compensatórios que foram pactuados entre as partes na hipótese de descumprimento da avença.\n\nAlém disso, João apontou que houve o empréstimo do valor de R$ 180.000,00, instruindo sua resposta com extratos bancários que comprovam a efetiva transferência desta soma para Daniel.\n\nO juízo da 2a Vara Cível da Comarca do Rio de Janeiro, que não se manifestou na sentença acerca da preliminar levantada e da defesa apresentada por João, julgou procedentes os embargos monitórios, entendendo pela improcedência da pretensão de João, deixando de constituir o título executivo e o condenando ao pagamento das custas e honorários advocatícios. Após a prolação da sentença, foram rejeitados embargos de declaração por decisão publicada em 03/06/2021, quinta-feira.\n\nNa qualidade de advogado de João, elabore a peça processual cabível em defesa de seus interesses. O recurso deverá ser datado no último dia do prazo para sua apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/639/258315_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -9,7 +9,7 @@
     "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
     "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
     "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
-    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
     "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
     "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
     "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
@@ -20,7 +20,8 @@
     "condenado": "do (?:apelado|recorrido|embargante|reu|requerido)|de daniel|da parte (?:apelada|recorrida|contraria|adversa)",
     "cf": "(?:d[ao] )?(?:cf(?:/(?:19)?88)?|crfb(?:/(?:19)?88)?|constituicao(?: federal| da republica)?)",
     "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
-    "data": "24/0?6/(?:20)?21|24\\.0?6\\.(?:20)?21|24-0?6-(?:20)?21|24 de junho de 2021"
+    "data": "24/0?6/(?:20)?21|24\\.0?6\\.(?:20)?21|24-0?6-(?:20)?21|24 de junho de 2021",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca"
   },
   "quesitos": [
     {
@@ -164,7 +165,7 @@
           "pontos": 10,
           "motivo": "Relato da monitória, dos embargos e da sentença.",
           "conjunto": {
-            "alcance": 5,
+            "alcance": 7,
             "padroes": [
               "\\bmonitori[ao]\\b",
               "\\bembargos\\b",
@@ -199,6 +200,13 @@
             ],
             [
               "(?:(?:preliminarmente|de inicio|inicialmente),? )?(?:a |esta )?(?:r\\. )?sentenca\\b[^;]{0,40}?(?<!nao )(?:carece|e (?:carente|desprovida|destituida)) de (?:fundamentacao|motivacao)\\b(?=[^;]*\\bnul\\w*\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:sentenca|decisao|juiz\\w*|magistrad\\w*))(?=[^;]*\\b(?:nao (?:esta|foi|e|se encontra) (?:devidamente |adequadamente |suficientemente )?(?:fundamentad|motivad)\\w*|ausencia de (?:fundamentacao|motivacao)|falta de (?:fundamentacao|motivacao)|sem (?:fundamentacao|motivacao)))(?=[^;]*\\b(?:anul\\w*|nul\\w*|489|11\\b|93\\b|viol\\w*|descumpr\\w*))(?![^;]*\\bnao (?:e|ha|houve) nul)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:sentenca|decisao|juiz\\w*|magistrad\\w*))(?=[^;]*\\b(?:deixou de (?:enfrentar|examinar|apreciar|analisar|se manifestar)|nao (?:enfrentou|examinou|apreciou|analisou|se manifestou|se pronunciou)|omiti\\w*|silenci\\w*))(?=[^;]*\\b(?:argument\\w*|preliminar|defesa|tese\\w*|alegac\\w*|resposta|questo\\w*))[^;]*",
+              "(?=[^;]*\\b(?:nao (?:esta|foi|e|se encontra) (?:devidamente |adequadamente |suficientemente )?(?:fundamentad|motivad)\\w*|anul\\w*|\\bnula\\b|nulidade|carece de fundamentacao|sem fundamentacao))(?![^;]*\\bnao (?:e|ha|houve) nul)[^;]*"
             ]
           ]
         }
@@ -225,6 +233,10 @@
             ],
             [
               "(?:nao houve|inexiste|inexistiu|faltou|ausente|houve omissao (?:quanto a|na)) (?:a )?(?:indicacao|declaracao|apresentacao)\\b[^;]{0,40}?\\b(?:(?:do )?(?:valor|montante) (?:correto|devido)|demonstrativo)\\b[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:deve|devera|cabe|incumbe|precisa|e obrigad\\w*|tem o (?:dever|onus)))(?=[^;]*\\b(?:declar\\w*|indic\\w*|apont\\w*|apresent\\w*))(?=[^;]*\\b(?:valor (?:que entende )?correto|montante (?:que entende )?correto|demonstrativo))[^;]*",
+              "(?=[^;]*\\b(?:{{embargante}}|nao o fez|nao fez))(?=[^;]*\\b(?:nao (?:o )?(?:fez|cumpriu|observou|atendeu|declarou|indicou|apresentou)|deixou de|nenhuma (?:das )?(?:duas )?(?:coisa|providencia)))[^;]*"
             ]
           ]
         }
@@ -254,6 +266,12 @@
             ],
             [
               "(?:o juiz|o juizo|o magistrado|o tribunal|o julgador)\\b[^;]{0,40}?\\b(?:deveria ter deixado|deve deixar|devia deixar|devera deixar|deixara|nao poderia ter examinado|nao deveria ter examinado|nao podia examinar) (?:de examinar )?a alegacao de excesso\\b[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:(?:alegacao|tese|arguicao|materia) de excesso|excesso de (?:cobranca|execucao)))(?=[^;]*\\b(?:nao (?:pode|deve|podera|deveria|poderia) ser (?:conhecid|examinad|apreciad|analisad)\\w*|(?<!nao )(?:deve|devem|deveria|deveriam) ser (?:liminarmente )?rejeitad\\w*|liminarmente rejeitad\\w*|nao conhecimento|rejeicao liminar))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:embargos))(?=[^;]*\\b(?:(?<!nao )(?:deve|devem|deveriam|deveria) ser (?:liminarmente )?rejeitad\\w*|liminarmente rejeitad\\w*|nao (?:devem|deveriam|podem) ser conhecid\\w*))(?=[^;]*\\b(?:excesso|nesse ponto|neste ponto|702))[^;]*"
             ]
           ]
         }
@@ -298,7 +316,12 @@
         {
           "pontos": 10,
           "motivo": "Juros compensatórios pactuados.",
-          "aceita": "(?=[^;]*\\bjuros compensatorios\\b)(?=[^;]*\\b(?:acrescid\\w*|acrescimo|devid[oa]s?|incid\\w*|exigive(?:l|is)|cobranca|cobrar|pagar|pagamento|somad\\w*|deve(?:m|ra|rao)?|tem direito|aplica\\w*)\\b)(?![^;]*\\bnao (?:sao|e|seria|seriam|deve|devem|incidem|incide) (?:devid|exigive|cobrad|acrescid)?\\w*\\b[^;]{0,30}\\bjuros\\b)[^;]*"
+          "aceita": "(?=[^;]*\\bjuros compensatorios\\b)(?=[^;]*\\b(?:acrescid\\w*|acrescimo|devid[oa]s?|incid\\w*|exigive(?:l|is)|cobranca|cobrar|pagar|pagamento|somad\\w*|deve(?:m|ra|rao)?|tem direito|aplica\\w*)\\b)(?![^;]*\\bnao (?:sao|e|seria|seriam|deve|devem|incidem|incide) (?:devid|exigive|cobrad|acrescid)?\\w*\\b[^;]{0,30}\\bjuros\\b)[^;]*",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:juros compensatorios))(?=[^;]*\\b(?:somam(?:-se)?|soma-se|alem d\\w*|mais os|com os juros|incluid\\w*|inclusao|integra\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:juros compensatorios))(?![^;]*\\b(?:nao (?:sao|e|seria|seriam|deve|devem|incidem|incide)\\b[^;]{0,30}\\bjuros|resultante da soma|dizem respeito))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -478,6 +501,12 @@
             ],
             [
               "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
               "(?:{{oab}})[.,]?"
             ],
             [

@@ -36,8 +36,11 @@
 <main class="wrap">
   <nav class="fases" id="fases" aria-label="Fase do exame">
     <button type="button" class="fase-btn" data-fase="1" aria-pressed="true"><strong>1ª fase</strong><small>Prova objetiva</small></button>
-    <button type="button" class="fase-btn" data-fase="2" aria-pressed="false"><strong>2ª fase</strong><small>Peça cabível · Direito Civil</small></button>
-    <a class="fase-btn" href="redigir"><strong>Redigir peça (beta)</strong><small>2ª fase · Direito Civil</small></a>
+    <button type="button" class="fase-btn" data-fase="2" aria-pressed="false"><strong>2ª fase</strong><small>Direito Civil</small></button>
+    <div class="treinos" id="treinos" role="group" aria-label="Treinos de Direito Civil" hidden>
+      <a href="#segunda-fase" aria-current="page">Peça cabível</a>
+      <a href="redigir">Redigir peça (beta)</a>
+    </div>
   </nav>
 
   <!-- CONFIGURAÇÃO -->
@@ -48,7 +51,7 @@
         <span id="resumeInfo" class="muted"></span>
       </div>
       <div class="row gap">
-        <button id="resumeBtn" class="btn primary" type="button">Continuar</button>
+        <button id="resumeBtn" class="btn primary" type="button">Continuar simulado</button>
         <button id="discardBtn" class="btn ghost" type="button">Descartar</button>
       </div>
     </div>
@@ -90,6 +93,7 @@
       </div>
     </details>
 
+    <div class="montagem">
     <div class="card">
       <div class="card-head">
         <h2>1. Matérias</h2>
@@ -158,6 +162,8 @@
       <label class="check"><input type="checkbox" id="fresh" checked> Priorizar questões que ainda não respondi</label>
     </div>
 
+    </div>
+
     <div class="start-bar">
       <div>
         <p id="planInfo" class="muted small">Selecione ao menos uma matéria.</p>
@@ -197,7 +203,7 @@
         <div class="progress"><div id="progBar"></div></div>
         <p class="muted small" id="progText"></p>
       </div>
-      <button id="gridBtn" class="btn ghost small" type="button" aria-expanded="false">Ver todas</button>
+      <button aria-controls="grid" id="gridBtn" class="btn ghost small" type="button" aria-expanded="false">Ver todas</button>
     </div>
     <nav id="grid" class="qgrid" hidden aria-label="Navegação entre questões"></nav>
 
@@ -296,11 +302,13 @@
       </form>
     </div>
 
-    <article class="card f2-caderno" id="f2Caderno" aria-label="Enunciado do caso">
+    <div class="treino-cabivel">
+    <article tabindex="-1" class="card f2-caderno" id="f2Caderno" aria-label="Enunciado do caso">
       <div class="f2-cab"><span>Prova prático-profissional – Direito Civil</span><span id="f2CabOrigem">Banco de casos</span></div>
       <h2 class="f2-titulo">PEÇA PRÁTICO-PROFISSIONAL</h2>
       <div class="f2-txt" id="f2Texto"><p class="muted">Carregando caso…</p></div>
       <p class="f2-obs">Obs.: a peça deve abranger todos os fundamentos de Direito que possam ser utilizados para dar respaldo à pretensão. A simples menção ou transcrição do dispositivo legal não confere pontuação.</p>
+      <button type="button" id="f2IrResposta" class="btn ghost small atalho">Ir para resposta</button>
     </article>
 
     <div class="card f2-resposta">
@@ -311,6 +319,7 @@
           <button type="button" class="chip" data-f2modo="extenso" aria-pressed="false">Por extenso</button>
         </div>
       </div>
+      <button type="button" id="f2Reler" class="btn ghost small atalho">Reler enunciado</button>
       <fieldset id="f2Escolha" class="f2-opcoes"><legend class="muted small">Marque a peça cabível</legend></fieldset>
       <div id="f2Extenso" hidden>
         <label class="field"><span>Nome da peça (pode incluir os artigos)</span><input type="text" id="f2ExtensoTxt" class="f2-caneta" autocomplete="off" spellcheck="false" placeholder="ex.: recurso de apelação"></label>
@@ -324,11 +333,13 @@
       </div>
     </div>
 
+    </div>
+
     <section class="card f2-correcao" id="f2Correcao" hidden tabindex="-1" aria-live="polite"></section>
 
-    <div class="card">
-      <div class="card-head">
-        <h2>Seu desempenho na 2ª fase</h2>
+    <details class="card" id="f2Desempenho">
+      <summary><strong>Seu desempenho na 2ª fase</strong></summary>
+      <div>
         <button type="button" class="btn ghost small" id="f2Limpar" hidden>Limpar</button>
       </div>
       <p class="muted small">Acertos por peça do gabarito. Parcial é a mesma peça com ou sem o pedido a mais (tutela de urgência ou reconvenção).</p>
@@ -336,7 +347,7 @@
       <h3 class="f2-sub">Confusões mais comuns</h3>
       <p class="muted small">Peça do gabarito × peça que você indicou.</p>
       <ul class="f2-confusoes" id="f2Confusoes"></ul>
-    </div>
+    </details>
 
     <details class="card f2-atualiz">
       <summary><strong>Atualizações legais usadas na correção</strong> <span class="muted small" id="f2Conferido"></span></summary>

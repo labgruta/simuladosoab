@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de privacidade · Simulados OAB</title>
-<meta name="description" content="Como o Simulados OAB trata seus dados: tudo fica guardado só no seu navegador, sem cookies e sem rastreadores.">
+<meta name="description" content="Como o Simulados OAB trata seus dados: saiba o que fica no navegador e como funciona o envio da peça para correção.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M16 6v20M9 11h14M9 11l-3 7h6zM23 11l-3 7h6z' stroke='%23f2c14e' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script src="tema.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -22,12 +22,12 @@
 <main class="wrap">
   <article class="card doc">
     <h1>Política de privacidade</h1>
-    <p class="muted small">Atualizada em <time datetime="2026-12-01">1º de dezembro de 2026</time>.</p>
+    <p class="muted small">Atualizada em <time datetime="2026-12-03">3 de dezembro de 2026</time>.</p>
 
     <div class="destaque">
       <h2 id="resumo">Em resumo</h2>
       <ul>
-        <li><strong>Todos os seus dados ficam guardados só no seu navegador</strong>, neste aparelho.</li>
+        <li><strong>Seus rascunhos e seu histórico ficam guardados no navegador</strong>, neste aparelho.</li>
         <li><strong>Ao clicar em Corrigir no modo Redigir peça, você envia a peça ao Worker da Cloudflare.</strong> A aplicação calcula os pontos durante a requisição, sem gravar o texto ou o relatório no servidor.</li>
         <li><strong>Não usamos cookies</strong>, ferramentas de estatística de visitas, anúncios nem rastreadores.</li>
         <li>Você pode <a href="#apagar">apagar tudo a qualquer momento</a>.</li>
@@ -38,7 +38,7 @@
     <h2 id="local">O que fica guardado no seu navegador</h2>
     <p>
       O Simulados OAB usa o armazenamento local do navegador (<span lang="en">localStorage</span>).
-      Ele é diferente de um cookie: fica só no seu aparelho e não é enviado ao servidor em nenhuma visita.
+      Ele é diferente de um cookie: seus dados ficam no aparelho, e o navegador não os envia automaticamente ao abrir uma página.
       Guardamos ali:
     </p>
     <ul>
@@ -55,11 +55,19 @@
       Os registros locais não são sincronizados entre aparelhos ou navegadores.
     </p>
 
+    <h2 id="analise-por-regras">Como a peça é corrigida na Cloudflare</h2>
+    <p><strong>O que é enviado e quando?</strong> Enquanto você escreve, o rascunho fica no navegador. Ao clicar em <strong>Corrigir</strong>, o navegador envia ao Simulados OAB, por HTTPS, o texto completo da peça, o código do caso escolhido e a versão do espelho. Se você incluir um nome, CPF ou outro dado pessoal no texto, ele também será enviado. Use os dados fictícios do enunciado.</p>
+    <p><strong>Quem corrige a peça?</strong> O Simulados OAB define as regras com base no espelho da FGV. A Cloudflare fornece os servidores onde o programa de correção é executado. Esse programa, chamado de <em>Worker</em>, recebe a peça, calcula os pontos e devolve o relatório ao seu navegador. A correção é automática, sem uso de inteligência artificial e sem encaminhamento da peça à FGV.</p>
+    <p><strong>Como o programa atribui pontos?</strong> Para cada quesito com correção automática, ele procura trechos que correspondam às formulações previstas. Por exemplo, se o espelho pontua uma tese e a indicação do artigo que a fundamenta, a regra pode exigir que a referência ao artigo apareça associada à tese. O relatório indica os pontos confirmados e o que ficou em aberto para sua conferência. Uma resposta juridicamente correta pode ficar em aberto se a regra não reconhecer a forma como você a escreveu.</p>
+    <p><strong>O que fica registrado?</strong> O corretor processa a peça em memória durante o pedido de correção. O código do Simulados OAB não grava a peça nem o relatório em banco de dados ou nos registros de execução do servidor. A resposta também instrui os caches a não armazená-la. A cópia que você pode consultar depois fica no próprio navegador.</p>
+    <p>A Cloudflare recebe dados técnicos da conexão, como o endereço IP. Conforme a configuração do serviço, seus registros operacionais podem indicar que houve um pedido de correção, qual página ou endereço do serviço foi acessado e se ocorreu um erro. Apagar o histórico no simulador remove as cópias deste navegador. Esse comando não apaga registros operacionais da infraestrutura.</p>
+    <p>Saiba mais na documentação da Cloudflare sobre <a href="https://developers.cloudflare.com/workers/reference/how-workers-works/">como um Worker executa o código do site</a> e <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/">quais registros de execução a plataforma oferece</a>.</p>
+
     <h2 id="nao-fazemos">O que não fazemos</h2>
     <ul>
       <li>Não usamos cookies, nem próprios nem de terceiros.</li>
       <li>Não usamos Google Analytics nem outras ferramentas de estatística de visitas, pixels de redes sociais, anúncios ou rastreadores.</li>
-      <li>Não vendemos nem compartilhamos dados. Não guardamos dados de usuários, então não há o que compartilhar.</li>
+      <li>Não vendemos dados de usuários.</li>
     </ul>
 
     <h2 id="hospedagem">Hospedagem e conexões</h2>
@@ -79,7 +87,7 @@
     </ul>
 
     <h2 id="apagar">Como apagar seus dados</h2>
-    <p>Como tudo fica no seu navegador, é você quem controla esses dados:</p>
+    <p>Você pode apagar os dados guardados neste navegador das seguintes formas:</p>
     <ul>
       <li>O botão abaixo apaga tudo o que o Simulados OAB guardou neste navegador.</li>
       <li>Na tela inicial, “Limpar”, em “Últimos simulados”, apaga o histórico (com as correções) e a lista de questões respondidas; “Descartar” apaga o simulado em andamento.</li>
@@ -104,9 +112,7 @@
     <h2 id="direitos">Seus direitos (LGPD)</h2>
     <p>
       A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante a você direitos sobre os seus dados pessoais,
-      como saber se eles são tratados, acessá-los, corrigi-los e pedir que sejam eliminados. Como o Simulados OAB não
-      coleta nem guarda dados pessoais em servidores, não há dados seus conosco: o que o site usa fica no seu
-      navegador, sob o seu controle. Se tiver qualquer dúvida, escreva para nós.
+      como saber se eles são tratados, acessá-los, corrigi-los e pedir que sejam eliminados. Você pode consultar e apagar os rascunhos e relatórios guardados no navegador. Se tiver qualquer dúvida, escreva para nós.
     </p>
 
     <h2 id="mudancas">Mudanças nesta política</h2>

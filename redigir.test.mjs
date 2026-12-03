@@ -20,7 +20,10 @@ for (const caso of casos) {
     assert.equal(r.quesitos.reduce((s,q)=>s+q.pendente,0),500);
     for (const q of caso.quesitos) {
       assert.equal(q.valores[0],0);
-      for (const regra of q.regras || []) assert.ok(q.valores.includes(regra.pontos));
+      // Cada regra vale sozinha ou como parcela de uma soma que existe na tabela (25 + 15 = 40, por exemplo).
+      const regras = q.regras || [];
+      const somas = regras.reduce((lista, regra, i) => lista.concat(lista.map(([soma, usadas]) => [soma + regra.pontos, [...usadas, i]])), [[0, []]]);
+      regras.forEach((regra, i) => assert.ok(somas.some(([soma, usadas]) => usadas.includes(i) && q.valores.includes(soma)), 'Exame ' + caso.id + ': ' + regra.motivo));
     }
   });
 }
@@ -174,6 +177,61 @@ test('XXXIV · paráfrases pontuam; negação e parte trocada, não', () => {
   for (const [n, esperado, texto] of casos) assert.equal(pontos(n, texto), esperado, 'Q' + n + ': ' + texto);
 });
 
+test('XXXIV · quarta apelação, tradicional e com pedidos em lista, confirma 4,80 e deixa o quesito 11 em aberto', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const texto = await readFile(new URL('./testes/apelacao-34-tradicional.md', import.meta.url), 'utf8');
+  const resposta = await post({caso:piloto.id, versao:piloto.versao, texto});
+  assert.equal(resposta.status, 200);
+  const r = await resposta.json();
+  assert.equal(r.confirmados, 480);
+  r.quesitos.forEach((q, i) => {
+    assert.equal(q.pendente, i === 10 ? 20 : 0, 'Q' + (i + 1));
+    for (const e of q.evidencias) assert.ok(texto.includes(e.trecho), e.trecho);
+  });
+});
+
+test('XXXIV · listas de pedidos, reticências, citações unidas por "e" e variantes de 03/12', () => {
+  const pontos = (n, texto) => avaliar(texto).quesitos[n - 1].pontos;
+  // Reticências de dado omitido não dividem a frase.
+  assert.deepEqual(separarFrases('OAB/... nº ...\nProcesso nº ...', true).map(f => f.normal), ['oab/... no ...', 'processo no ...']);
+  // "(art. 337, X, e art. 336 do CPC)" e "(art. 51 do CDC e art. 4º da Lei nº 9.307/96)" saem inteiras do fim da frase.
+  const [a, b] = separarFrases('A ré não alegou a convenção (art. 337, X, e art. 336 do CPC).\nA cláusula é nula (art. 51, VII, do CDC e art. 4º, § 2º, da Lei nº 9.307/96).', true);
+  assert.ok(a.formas.includes('a re nao alegou a convencao'));
+  assert.ok(b.formas.includes('a clausula e nula'));
+  // Itens de "requer:" também são lidos com o verbo à frente, até o fecho da peça.
+  const lista = separarFrases('O apelante requer:\na) a procedência dos pedidos;\nNestes termos,\na procedência dos pedidos', true);
+  assert.ok(lista[1].formas.includes('requer a procedencia dos pedidos'));
+  assert.ok(!lista[3].formas.some(f => f.startsWith('requer')));
+  const casos = [
+    [1, 10, 'EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 5ª VARA CÍVEL DA COMARCA DE MACEIÓ – ESTADO DE ALAGOAS'],
+    [1, 0, 'EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 5ª VARA CÍVEL DA COMARCA DE RECIFE – ESTADO DE PERNAMBUCO'],
+    [3, 20, 'ALEXANDRE, já qualificado nos autos da ação que move em face de CONCESSIONÁRIA ALFA, também qualificada, vem, por seu advogado, interpor, no prazo legal,\nRECURSO DE APELAÇÃO'],
+    [3, 0, 'ALEXANDRE, já qualificado nos autos, vem, por seu advogado, interpor, no prazo legal,\nAGRAVO DE INSTRUMENTO'],
+    [6, 30, 'Requer também que a apelada seja intimada para apresentar contrarrazões no prazo de 15 dias (art. 1.010, § 1º, do CPC).'],
+    [6, 0, 'Requer também que o apelante seja intimado para apresentar contrarrazões.'],
+    [8, 20, 'A apelada não alegou a cláusula compromissória na contestação, que é o momento próprio (art. 337, X, e art. 336 do CPC).'],
+    [8, 70, 'Segundo o art. 337, § 6º, do CPC, se a parte não alega a convenção de arbitragem na forma prevista, isso implica aceitação da jurisdição estatal e renúncia ao juízo arbitral. A apelada não alegou a cláusula compromissória na contestação.'],
+    [8, 60, 'A apelada não alegou a cláusula compromissória na contestação, que é o momento próprio.\nPor isso, renunciou à arbitragem e aceitou a jurisdição do Poder Judiciário.'],
+    [8, 20, 'A apelada não alegou a cláusula compromissória na contestação.\nPor isso, não renunciou à arbitragem.'],
+    [8, 0, 'Se a parte alega a convenção de arbitragem, isso implica aceitação da jurisdição estatal e renúncia ao juízo arbitral.'],
+    [9, 60, 'O art. 4º, § 2º, da Lei nº 9.307/96 diz que, nos contratos de adesão, a cláusula compromissória só tem eficácia em duas situações:\nse o aderente tomar a iniciativa de instituir a arbitragem; ou\nse concordar expressamente com a instituição.'],
+    [9, 0, 'Nos contratos de adesão, a cláusula compromissória só tem eficácia em duas situações:\nse o fornecedor tomar a iniciativa de instituir a arbitragem; ou\nse concordar expressamente com a instituição.'],
+    [10, 40, 'Reformada a sentença terminativa, o Tribunal deve decidir desde logo o mérito (art. 1.013, § 3º, I, do CPC).'],
+    [10, 50, 'A contestação genérica não impugnou os fatos. Não há outras provas a produzir, o que autoriza o julgamento imediato.'],
+    [10, 0, 'Reformada a sentença, o Tribunal não deve decidir desde logo o mérito. Isso não autoriza o julgamento imediato.'],
+    [12, 60, 'Trata-se de fato do produto, que gera responsabilidade objetiva, independentemente de culpa (art. 12 do CDC).'],
+    [12, 0, 'Trata-se de fato do produto, que não gera responsabilidade objetiva.'],
+    [13, 20, 'O apelante requer:\nc) o julgamento imediato do mérito por este Tribunal, nos termos do art. 1.013, § 3º, I, do CPC;'],
+    [13, 0, 'O apelante requer:\nd) o julgamento do mérito pelo juízo de origem.'],
+    [13, 0, 'Nestes termos,\no julgamento imediato do mérito por este Tribunal.'],
+    [14, 40, 'O apelante requer:\nc) a procedência dos pedidos iniciais para condenar a apelada:\na restituir o valor pago pelo veículo;\na indenizar os danos decorrentes do acidente;'],
+    [14, 20, 'O apelante requer:\nc) a procedência dos pedidos iniciais para condenar a apelada:\na restituir o valor pago pelo veículo;'],
+    [14, 0, 'O apelante requer:\nc) a improcedência dos pedidos.'],
+    [16, 10, 'Maceió, 22 de julho de 2021.\nAdvogado\nOAB/... nº ...'],
+  ];
+  for (const [n, esperado, texto] of casos) assert.equal(pontos(n, texto), esperado, 'Q' + n + ': ' + texto);
+});
+
 test('Espelho · termo desconhecido interrompe a correção', () => {
   const quebrado = {...piloto, quesitos: [{exige: 'Teste.', valores: [0, 10], regras: [{pontos: 10, aceita: '{{inexistente}}', motivo: 'Teste.'}]}]};
   assert.throws(() => corrigir(quebrado, 'Qualquer texto.'), /Termo desconhecido no espelho: inexistente/);
@@ -205,12 +263,12 @@ test('API · limites em bytes e caracteres, inclusive UTF-8 dividido entre bloco
   assert.equal((await entregar(noLimite + ' ')).status, 413);
 });
 
-test('API · até 2.000 frases, e cada linha conta como uma', async () => {
+test('API · até 1.500 frases, e cada linha conta como uma', async () => {
   const linhas = n => ({ caso: piloto.id, versao: piloto.versao, texto: 'Requer.\n'.repeat(n) });
-  assert.equal((await post(linhas(2000))).status, 200);
-  const recusa = await post(linhas(2001));
+  assert.equal((await post(linhas(1500))).status, 200);
+  const recusa = await post(linhas(1501));
   assert.equal(recusa.status, 400);
-  assert.match((await recusa.json()).erro, /até 2\.000 frases/);
+  assert.match((await recusa.json()).erro, /até 1\.500 frases/);
 });
 
 test('Formato livre · frase sem pontuação é dividida e o custo cresce com o texto', () => {
@@ -406,4 +464,95 @@ test('Exames 36, 42 e 47 · paráfrases pontuam; negação, parte trocada e dano
       assert.equal(corrigir(caso, texto).quesitos[n - 1].pontos, esperado, 'Exame ' + id + ', Q' + n + ': ' + texto);
     }
   }
+});
+
+const porId = id => casos.find(c => c.id === id);
+test('Lei atual · todo exame tem explicação, fontes oficiais e data de conferência', () => {
+  for (const caso of casos) {
+    const { atual } = corrigir(caso, 'Trecho sem correspondência.');
+    assert.match(atual.conferidoEm, /^\d{2}\/\d{2}\/\d{4}$/);
+    assert.ok(atual.explicacao.join(' ').length > 100, caso.id);
+    assert.ok(atual.fontes.length);
+    for (const fonte of atual.fontes) assert.match(fonte.url, /^https:\/\/[^/]*\.(?:gov|jus)\.br\//);
+    assert.equal(atual.confirmados + atual.pendentes, 500);
+    for (const [numero, troca] of Object.entries(caso.atual.quesitos ?? {})) {
+      assert.ok(troca.exige.startsWith(numero + '. '));
+      for (const regra of troca.regras) assert.ok(troca.valores.includes(regra.pontos));
+    }
+  }
+  assert.deepEqual(casos.filter(c => c.atual.quesitos || c.atual.exigencia).map(c => c.id).sort(), ['25', '32', '38']);
+});
+test('Lei atual · Exame 32 aceita o art. 26-A, § 4º, só na nota atual', () => {
+  const nota = texto => { const r = corrigir(porId('32'), texto); return [r.quesitos[10].pontos, r.atual.alteracoes[0].pontos]; };
+  assert.deepEqual(nota('A dívida foi extinta, conforme o art. 27, § 5º, da Lei nº 9.514/97.'), [90, 90]);
+  assert.deepEqual(nota('Assim, houve a extinção da obrigação, nos termos do art. 26-A, § 4º, da Lei 9.514/97.'), [80, 90]);
+  for (const texto of ['A dívida não foi extinta, conforme o art. 27, § 5º, da Lei nº 9.514/97.', 'Acácia sustenta que a dívida foi extinta.', 'Não houve extinção da obrigação.']) {
+    assert.deepEqual(nota(texto), [0, 0], texto);
+  }
+});
+test('Lei atual · Exame 38 aceita solidária ou subsidiária; na data da prova, só subsidiária', () => {
+  const nota = texto => { const r = corrigir(porId('38'), texto); return [r.quesitos[6].pontos, r.atual.alteracoes[0].pontos]; };
+  assert.deepEqual(nota('A ré responde subsidiariamente pelos danos.'), [30, 30]);
+  assert.deepEqual(nota('A Web Brasil responde de forma solidária, nos termos do Tema 987 do STF.'), [0, 30]);
+  assert.deepEqual(nota('A responsabilidade do provedor é solidária.'), [0, 30]);
+  for (const texto of ['A ré não responde subsidiariamente.', 'A ré não possui responsabilidade solidária.', 'O autor possui responsabilidade subsidiária.']) {
+    assert.deepEqual(nota(texto), [0, 0], texto);
+  }
+});
+test('Lei atual · Exame 25 alerta quando falta o tópico de relevância, sem mudar a soma', () => {
+  const exigencia = texto => corrigir(porId('25'), texto).atual.exigencia;
+  assert.equal(exigencia('DA RELEVÂNCIA DA QUESTÃO DE DIREITO FEDERAL').reconhecida, true);
+  assert.equal(exigencia('A relevância é presumida, na forma do art. 105, § 3º, da Constituição.').reconhecida, true);
+  for (const texto of ['Não é necessário demonstrar a relevância da questão federal.', 'A relevância da questão federal é dispensada.', 'Trata-se de matéria relevante.', porId('25').enunciado]) {
+    assert.equal(exigencia(texto).reconhecida, false, texto);
+  }
+  assert.equal(corrigir(porId('25'), 'APELAÇÃO').atual.exigencia, null);
+  assert.equal(corrigir(porId('34'), 'Texto.').atual.exigencia, null);
+});
+
+// Revisão de 03/12/2026: uma peça correta em estilo tradicional por exame (nome da peça em linha
+// própria, pedidos em lista depois de "requer:", fecho com "OAB/... nº ...").
+const tradicionais = [
+  ['25', 'recurso-especial-25-tradicional.md'], ['28', 'contestacao-28-tradicional.md'], ['30', 'inicial-30-tradicional.md'],
+  ['32', 'apelacao-32-tradicional.md'], ['35', 'contestacao-35-tradicional.md'], ['36', 'apelacao-36-tradicional.md'],
+  ['38', 'inicial-38-tradicional.md'], ['40', 'inicial-40-tradicional.md'], ['41', 'inicial-41-tradicional.md'],
+  ['42', 'apelacao-42-tradicional.md'], ['43', 'contestacao-43-tradicional.md'], ['44', 'agravo-44-tradicional.md'],
+  ['45', 'inicial-45-tradicional.md'], ['47', 'inicial-47-tradicional.md'],
+];
+test('Peças tradicionais · uma por exame, todas confirmam 5,00 pela API nas duas notas', async () => {
+  const {readFile} = await import('node:fs/promises');
+  assert.deepEqual(tradicionais.map(([id]) => id).concat('34').sort(), casos.map(c => c.id).sort());
+  for (const [id, arquivo] of tradicionais) {
+    const texto = await readFile(new URL('./testes/' + arquivo, import.meta.url), 'utf8');
+    const caso = porId(id);
+    const resposta = await post({caso: id, versao: caso.versao, texto});
+    assert.equal(resposta.status, 200, arquivo);
+    const r = await resposta.json();
+    assert.equal(r.confirmados, 500, arquivo);
+    assert.equal(r.atual.confirmados, 500, arquivo);
+    for (const q of r.quesitos) for (const e of q.evidencias) assert.ok(texto.includes(e.trecho), arquivo + ': ' + e.trecho);
+  }
+});
+test('Enunciado colado · só pontua o que ele mesmo narra', () => {
+  // O 40 narra o acordo do divórcio (guarda, convivência, alimentos, partilha e nome), e esses termos valem pontos.
+  const esperado = {25: 0, 28: 20, 30: 0, 32: 10, 34: 20, 35: 0, 36: 0, 38: 20, 40: 150, 41: 30, 42: 10, 43: 10, 44: 30, 45: 10, 47: 0};
+  for (const caso of casos) assert.equal(corrigir(caso, caso.enunciado).confirmados, esperado[caso.id], 'Exame ' + caso.id);
+});
+test('Formato livre · todos os 15 espelhos, com regra em todos os quesitos', () => {
+  for (const caso of casos) {
+    assert.equal(caso.formatoLivre, true, 'Exame ' + caso.id);
+    caso.quesitos.forEach((q, i) => assert.ok(q.regras?.length > 0, 'Exame ' + caso.id + ', Q' + (i + 1)));
+  }
+});
+test('Sondas de 03/12 · paráfrases pontuam; negação, parte trocada e o enunciado, não', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const tabela = JSON.parse(await readFile(new URL('./testes/sondas.json', import.meta.url), 'utf8'));
+  let total = 0;
+  for (const [id, linhas] of Object.entries(tabela)) {
+    for (const [n, esperado, texto] of linhas) {
+      assert.equal(corrigir(porId(id), texto).quesitos[n - 1].pontos, esperado, 'Exame ' + id + ', Q' + n + ': ' + texto);
+      total++;
+    }
+  }
+  assert.ok(total >= 375);
 });

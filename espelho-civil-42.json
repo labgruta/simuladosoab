@@ -1,6 +1,6 @@
 {
   "id": "42",
-  "versao": "2026-12-03.1",
+  "versao": "2026-12-03.2",
   "enunciado": "Elvira Freitas, aposentada, com 82 anos de idade, residente e domiciliada em Belo Horizonte, MG, celebrou contrato de empréstimo consignado com o Banco XYZ S.A., em uma agência localizada no bairro de Lourdes, na capital mineira, sendo informada de que os valores das prestações seriam descontados diretamente em seu benefício previdenciário. Posteriormente, tentou celebrar contrato de mútuo com outra instituição financeira, mas o crédito foi negado devido a um débito relativo ao contrato de cartão de crédito consignado, utilizado na função saque, com o Banco XYZ S.A.\n\nNesse momento, teve ciência de que, além do contrato de empréstimo consignado, houve a celebração do contrato de cartão de crédito com juros acima do primeiro contrato. Realmente, havia sacado quantia pecuniária, contudo acreditava ser fruto do empréstimo consignado. Inconformada, Elvira ingressou em Juízo contra o Banco XYZ S.A., sustentando que o requerido agiu de forma arbitrária e abusiva ao realizar a contratação de cartão de crédito consignado sem antes lhe esclarecer todos os pontos do contrato. Ela alegou a necessidade da revisão do contrato de crédito, com conversão do negócio jurídico para a modalidade de empréstimo consignado comum com juros menores. Além disso, sustentou sua condição de idosa e se tratar de um contrato de adesão, sendo a interpretação em seu favor.\n\nNo despacho da exordial, foram negados os benefícios da justiça gratuita à autora, não tendo sido oposto agravo de instrumento. Em contestação, o Banco alegou a validade do contrato e sua boa-fé subjetiva, visto que não teve a intenção de causar dano ao consumidor e sim, aumentar a linha de crédito. A sentença proferida pelo juízo de uma Vara Cível da Comarca de Belo Horizonte julgou improcedente o pedido da autora com o argumento da celebração válida do contrato e da falta de comprovação de dolo ou culpa da ré, condenando a autora à litigância de má-fé pelo Art. 80, inciso III, do CPC, visto que a intenção da autora era não pagar o valor total devido.\n\nNo que tange à alegação do contrato de adesão, o douto Juízo compreendeu a validade dos termos e da adesão da consumidora. Por conseguinte, a autora foi condenada ao pagamento dos ônus de sucumbência, sendo os honorários sucumbenciais fixados em 10% do valor da causa e multa de 5% do valor da causa devido à litigância de má-fé.\n\nA sentença foi publicada na segunda-feira, dia 14 de outubro de 2024, sendo certo que não possui omissão, obscuridade ou contradição.\n\nConsiderando apenas as informações expostas, elabore, na qualidade de advogado(a) de Elvira, a peça processual cabível para a defesa dos interesses de sua cliente, que leve o tema à instância superior, indicando seus requisitos e fundamentos, nos termos da legislação vigente. A peça processual deverá ser datada no último dia do prazo para a apresentação. Desconsidere a existência de feriados nacionais ou locais. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/645/1345564_OAB%2042%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -9,7 +9,7 @@
     "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)? d[aeo] )?",
     "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,})a? ",
     "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado",
-    "oab": "oab(?:/[a-z]{2}| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
     "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
     "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
     "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
@@ -313,6 +313,9 @@
             ],
             [
               "(?:a contratacao|o contrato|a avenca|o negocio) (?:se deu|ocorreu|foi (?:celebrad[ao]|firmad[ao]|formalizad[ao]|realizad[ao])) (?:por meio de|mediante|em|sob a forma de|na forma de|via) (?:um )?contrato de adesao\\b[^;]*"
+            ],
+            [
+              "(?:(?:como|considerando que|tendo em vista que|uma vez que|ja que|visto que|dado que|porque) )?(?:o |a |este |esse |tal )?(?:cartao|contrato|contratacao|negocio|pacto|instrumento|ajuste)\\b(?![^;]{0,60}?\\bnao (?:foi|e|era|se deu)\\b)[^;]{0,60}? (?:foi|e|era|se deu) (?:(?:contratad|celebrad|firmad|formalizad|realizad|pactuad)[oa] )?(?:por|mediante|na forma de|sob a forma de|via) (?:simples )?adesao\\b[^;]*"
             ]
           ]
         },
@@ -354,6 +357,9 @@
             ],
             [
               "(?:o )?(?:pedido|ajuizamento|exercicio)\\b[^;]{0,80}?\\bnao (?:configura|caracteriza|constitui) (?:litigancia de )?ma[- ]fe\\b[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:litigancia de ma[- ]fe|80,? (?:inciso )?iii))(?=[^;]*\\b(?:nao (?:pode|deve|poderia|deveria|podia) ser condenad\\w*|nao se aplica|nao incide|inaplicav\\w*|nao (?:se )?configur\\w*|descabid\\w*|indevid\\w*))(?![^;]*\\b(?:condenando|condenou|foi condenada)\\b)[^;]*"
             ]
           ]
         }
@@ -487,6 +493,12 @@
             ],
             [
               "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
               "(?:{{oab}})[.,]?"
             ],
             [

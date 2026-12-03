@@ -31,6 +31,7 @@
   function ativa() { return store.get(K_FASE, "1") === "2"; }
   function marcarFase(f) {
     store.set(K_FASE, f);
+    $("#treinos").hidden = f !== "2";
     for (const b of $$("[data-fase]")) b.setAttribute("aria-pressed", String(b.dataset.fase === f));
     $("#tagline").textContent = f === "2" ? "2ª fase · peça cabível" : "1ª fase · questões oficiais";
     const hash = f === "2" ? "#segunda-fase" : "";
@@ -84,7 +85,9 @@
     }
     limparResposta();
   }
+  let ultimoCampo;
   function limparResposta() {
+    ultimoCampo = null;
     for (const b of $$("[data-f2modo]")) b.disabled = false;
     for (const r of $$('input[name="f2peca"]')) { r.checked = false; r.disabled = false; }
     for (const id of ["#f2ExtensoTxt", "#f2Fund"]) { $(id).value = ""; $(id).disabled = false; }
@@ -157,6 +160,7 @@
   // ---------- resposta ----------
   function modo() { return store.get(K_MODO, "escolha") === "extenso" ? "extenso" : "escolha"; }
   function aplicarModo(m) {
+    ultimoCampo = null;
     store.set(K_MODO, m);
     for (const b of $$("[data-f2modo]")) b.setAttribute("aria-pressed", String(b.dataset.f2modo === m));
     $("#f2Escolha").hidden = m !== "escolha";
@@ -214,6 +218,7 @@
     const artigos = artigosDaResposta();
     const res = corrigir(caso.gabarito, resp, artigos);
     st.respondido = true;
+    $("#f2Desempenho").open = false;
     travar(true);
     const t = {
       id: "t-" + novoId(), criadoEm: Date.now(), casoId: caso.id, fonte: caso.fonte, nivel: res.nivel,
@@ -295,6 +300,17 @@
     $("#f2Escolha").append(...PECAS.map((p) => el("label", { class: "toggle" }, el("input", { type: "radio", name: "f2peca", value: p.id }), el("span", {}, el("strong", { text: p.nome })))));
     $("#f2ColarPeca").replaceChildren(el("option", { value: "", text: "Escolha a peça…" }), ...PECAS.map((p) => el("option", { value: p.id, text: p.nome })));
     aplicarModo(modo());
+    $(".f2-resposta").addEventListener("focusin", e => {
+      if (e.target.matches("input")) ultimoCampo = e.target;
+    });
+    $("#f2Reler").onclick = () => {
+      $("#f2Caderno").focus();
+      $("#f2Caderno").scrollIntoView({block: "start"});
+    };
+    $("#f2IrResposta").onclick = () => {
+      const campo = ultimoCampo || (modo() === "extenso" ? $("#f2ExtensoTxt") : $('input[name="f2peca"]:checked') || $('input[name="f2peca"]'));
+      (st.respondido ? $("#f2Correcao") : campo).focus();
+    };
     for (const b of $$("[data-f2modo]")) b.addEventListener("click", () => aplicarModo(b.dataset.f2modo));
     for (const b of $$("[data-f2fonte]")) b.addEventListener("click", () => escolherFonte(b.dataset.f2fonte));
     $("#f2ExtensoTxt").addEventListener("input", () => { renderReconhecido(); renderFundLido(); });

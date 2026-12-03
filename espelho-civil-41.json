@@ -1,8 +1,26 @@
 {
   "id": "41",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Paulo adquiriu os direitos possessórios sobre uma casa situada na Rua XYZ, nº 99, em Goiânia, GO, por meio de adjudicação em um processo de inventário, com sentença datada de 21/01/2012, transitada em julgado. O imóvel não tem matrícula regular ou registro de propriedade, situando-se em área onde historicamente há problemas de regularização fundiária.\n\nNa casa, Cíntia, como cuidadora, morava com José, pai de Paulo, assistindo-o durante toda a sua enfermidade.\n\nDepois da morte do pai, Paulo decidiu realizar o desejo dele, que fora manifestado oralmente antes do falecimento, ou seja, permitir que Cíntia, exclusivamente, residisse no imóvel pelo tempo que julgasse necessário, enquanto viva fosse. Assim, em 30/01/2012, poucos dias após a sentença de adjudicação, Paulo e Cíntia se encontraram para a celebração de contrato de comodato, no qual ficou ajustado que ela poderia residir no imóvel pelo tempo que quisesse.\n\nDoze anos depois, em 10/01/2024, Paulo foi informado pelo síndico do condomínio de que Cíntia falecera de infarto fulminante no dia anterior, deixando no imóvel o seu filho João. Em 11/01/2024, Paulo notificou João para que, no prazo de 30 (trinta) dias, restituísse o bem, com a entrega das chaves na portaria.\n\nOcorre que João descumpriu a ordem, enviando contranotificação, em 20/01/2024, informando que não reconhecia a posse de Paulo, porque sabe que o imóvel não tem matrícula regular ou registro de propriedade, sendo ele o verdadeiro dono do bem, por força de usucapião. O imóvel está avaliado em R$ 200.000,00 (duzentos mil reais).\n\nNa qualidade de advogado(a) de Paulo, elabore a peça processual cabível para a defesa imediata dos interesses de seu cliente, indicando seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/644/474803_OAB%2041%20-%20B002%20-%20GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente|igualmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?|ilustrissim[oa]|ilmo\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)?(?: titular)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,}|\\[?n\\.?o?\\]?)a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "data": "(?:\\.{2,}|_+|\\d{1,2}o?) de (?:\\.{2,}|_+|[a-z]+) de (?:\\.{2,}|_+|\\d{4})\\.*|\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "partes": "autor|autora|reu|re|requerente|requerid[oa]|contestante|apelante|agravante|recorrente|reconvinte",
+    "uf": ",? ?(?:[/-] ?)?go\\b|,? \\(go\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?goias\\b",
+    "local": "goiania(?:/go| ?- ?go|, go| \\(go\\))?|local(?:\\.{2,})?",
+    "reu": "(?:o )?(?:reu|requerido|demandado|esbulhador|joao)",
+    "condenado": "d[ao] (?:reu|requerido|demandado|esbulhador|joao)"
+  },
   "quesitos": [
     {
       "exige": "1. A ação deve ser ajuizada perante uma das Varas Cíveis da Comarca de Goiânia/GO (0,10).",
@@ -13,9 +31,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)vara civel (?:da comarca )?de goiania(?: ?[/,-] ?[a-z]{2})?",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "zona": "inicio",
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?(?:uma das )?varas? civ(?:el|eis) (?:da comarca |do foro )?de goiania(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -25,6 +43,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Autor Paulo indicado.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:paulo)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:paulo)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:paulo)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Réu João indicado.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:joao)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:joao)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:joao)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -32,6 +82,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas iniciais ou gratuidade de justiça.",
+          "variantes": [
+            [
+              "(?![^;]*\\b(?:conden\\w*|sucumbencia\\w*|onus)\\b)(?![^;]*\\b(?:nao|sem|deixa(?:r)? de|deixou de|deixando de)\\b (?:(?:foi|foram|e|esta|houve|ha|o|a|os|as|ser|sido|se|efetuado|realizado) ){0,3}(?:recolh\\w*|pag\\w*)\\b)(?=[^;]*\\bcustas\\b)(?=[^;]*\\b(?:recolh\\w*|pag[oa]s?|pagamento|comprov\\w*|guias?|anex\\w*|junt\\w*|efetuad\\w*)\\b)[^;]*"
+            ],
+            [
+              "(?![^;]*\\bnao\\b[^;]{0,20}\\b(?:faz jus|tem direito|requer)\\b)(?=[^;]*\\b(?:gratuidade(?: d[ae] justica)?|justica gratuita|assistencia judiciaria gratuita)\\b)(?=[^;]*\\b(?:{{pedir}}|concessao|deferimento|faz jus|tem direito|beneficios?)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -41,6 +105,22 @@
         15,
         25,
         35
+      ],
+      "regras": [
+        {
+          "pontos": 15,
+          "motivo": "Ação proposta dentro de ano e dia do esbulho.",
+          "citacao": "{{livre}}558(?:,? caput)?(?:,? {{cpc}})?",
+          "adicional": {
+            "expressao": "\\b(?:arts?\\.?|artigos?) [^;]{0,40}?(?<![\\d.])560\\b|\\b(?:rito|procedimento) especial\\b",
+            "pontos": 10
+          },
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:ano e (?:um )?dia|menos de (?:um|1) ano|forca nova|posse nova))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:ano e (?:um )?dia|menos de (?:um|1) ano|forca nova|posse nova))(?![^;]*\\b(?:mais de|apos|alem de|superior a|ultrapass\\w*|passado|decorrido) (?:o prazo de )?(?:um |1 )?ano e (?:um )?dia|[^;]*\\bforca velha)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -48,6 +128,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Exposição dos fatos.",
+          "conjunto": {
+            "alcance": 5,
+            "padroes": [
+              "\\b(?:comodato|emprest\\w*)\\b",
+              "\\b(?:cintia|comodataria)\\b",
+              "\\b(?:notific\\w*|contranotifica\\w*|recus\\w*)\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -56,6 +150,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Cessão da posse a Cíntia por comodato.",
+          "citacao": "{{livre}}579(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:comodato))(?=[^;]*\\b(?:cintia|comodataria|cedeu|cedida|cessao|emprest\\w*|transferiu|transmitiu|entregou|celebr\\w*|firm\\w*|ajust\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:comodato))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -68,9 +174,13 @@
       "regras": [
         {
           "pontos": 20,
-          "aceita": "paulo (?:manteve|conservou) a posse indireta (?:do|sobre o) imovel",
-          "motivo": "Posse indireta conservada pelo autor.",
-          "citacao": "1\\.?197,? do (?:cc|codigo civil)"
+          "motivo": "Manutenção da posse indireta.",
+          "citacao": "{{livre}}1\\.?197(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:posse indireta|possuidor indireto))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:posse indireta|possuidor indireto))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -80,6 +190,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Extinção do comodato pela morte da comodatária.",
+          "citacao": "{{livre}}581(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:extin\\w*|terminou|termin\\w*|encerr\\w*|fim|resolv\\w*|resolu\\w*|cess\\w*))(?=[^;]*\\b(?:morte|falecimento|obito|faleceu|morreu))(?=[^;]*\\b(?:comodato|contrato|emprestimo))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:extin\\w*|terminou|termin\\w*|encerr\\w*|fim|resolv\\w*|resolu\\w*|cess\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -88,6 +210,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Posse injusta e precária de João.",
+          "citacao": "{{livre}}1\\.?200(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:precari\\w*))(?=[^;]*\\b(?:posse|possuidor|ocupacao|permanencia|joao|reu))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:precari\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -97,6 +231,22 @@
         20,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "A negativa de restituir configura esbulho.",
+          "citacao": "{{livre}}1\\.?223(?:,? {{cc}})?",
+          "adicional": {
+            "expressao": "\\bperd(?:a|eu|ido|ida)\\b[^;]{0,40}?\\b(?:poder|posse|controle|disponibilidade)\\b",
+            "pontos": 10
+          },
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:esbulho|esbulhad\\w*|esbulhou))(?=[^;]*\\b(?:recus\\w*|negativa|negou|nega|nao (?:restituiu|devolveu|desocupou|entregou)|deixou de (?:restituir|devolver|desocupar)|descumpr\\w*|permanec\\w*|retencao|ret\\w*))(?![^;]*\\bnao (?:ha|houve|configura|caracteriza)\\b[^;]{0,20}?\\besbulho)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -105,6 +255,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Direito à reintegração em caso de esbulho.",
+          "citacao": "{{livre}}1\\.?210(?:,? caput)?(?!,? (?:§|paragrafo))(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reintegra\\w*|restitui\\w* (?:da|na) posse))(?=[^;]*\\b(?:direito|tem direito|faz jus|deve ser|possuidor))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:reintegra\\w*|restitui\\w* (?:da|na) posse))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -113,6 +275,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "A alegação de propriedade ou usucapião não obsta a reintegração.",
+          "citacao": "{{livre}}1\\.?210,? (?:§ ?2o?|paragrafo 2o?|paragrafo segundo)(?!\\d)(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:(?:alegacao|alega\\w*|invoca\\w*|discussao|arguicao|excecao)[^;]{0,40}?\\b(?:propriedade|dominio|usucapiao)|(?:propriedade|dominio|usucapiao)[^;]{0,60}?\\b(?:nao obsta|nao impede|irrelevante|nao (?:se discute|cabe|pode ser discutid))))(?=[^;]*\\b(?:nao obsta|nao impede|irrelevante|nao (?:afasta|prejudica|interfere|se discute|cabe|pode ser|e oponivel|tem relevancia)|nao (?:e|sera) (?:obstaculo|impedimento)|independe))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -121,6 +295,21 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Prova documental dos requisitos do art. 561.",
+          "citacao": "{{livre}}561(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:prova\\w*|comprova\\w*|demonstra\\w*|document\\w*))(?=[^;]*\\b(?:posse (?:anterior|previa)|sua posse|exercia a posse))(?=[^;]*\\b(?:esbulho))(?![^;]*\\bnao (?:prova|comprova|demonstra))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:requisitos))(?=[^;]*\\b(?:561))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:requisitos))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -129,6 +318,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Deferimento da liminar sem ouvir o réu.",
+          "citacao": "{{livre}}562(?:,? caput)?(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:liminar|liminarmente))(?=[^;]*\\b(?:sem (?:a )?(?:ouvir|oitiva|previa oitiva|audiencia|citacao)|inaudita altera parte|independentemente da oitiva|sem ouvir|devidamente instruida))(?=[^;]*\\b(?:defer\\w*|conced\\w*|expe\\w*|deve))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:liminar|liminarmente))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -137,6 +338,26 @@
         0,
         25,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 25,
+          "motivo": "Pedido de concessão da liminar.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:liminar|liminarmente|tutela (?:de urgencia|possessoria|antecipada)))(?=[^;]*\\b(?:conce\\w*|defer\\w*|reintegr\\w*|expedi\\w*))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:liminar|liminarmente|tutela (?:de urgencia|possessoria|antecipada)))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 15,
+          "motivo": "Expedição do mandado de reintegração.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:mandado))(?=[^;]*\\b(?:reintegra\\w*|imissao|desocupacao|posse))(?=[^;]*\\b(?:expedi\\w*|expeca|expedido|cumprimento))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:mandado))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -144,6 +365,17 @@
       "valores": [
         0,
         25
+      ],
+      "regras": [
+        {
+          "pontos": 25,
+          "motivo": "Pedido de reintegração na posse.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reintegr\\w*|restitui\\w* (?:da|na) posse|reintegrado))(?=[^;]*\\b(?:procede\\w*|posse|definitiv\\w*|imovel|bem|autor))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:reintegr\\w*|restitui\\w* (?:da|na) posse|reintegrado))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -152,6 +384,21 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Citação do réu para contestar.",
+          "citacao": "{{livre}}564(?:,? caput)?(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?citacao (?:d[ao] |da parte )?(?:{{reu}})\\b[^;]{0,80}?\\b(?:contest\\w*|contestacao|resposta|defesa|responder)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})(?: tambem| ainda)? (?:que )?(?:seja (?:o |a )?(?:{{reu}}) citad[oa]|(?:o |a )?(?:{{reu}}) seja citad[oa])\\b[^;]{0,80}?\\b(?:contest\\w*|contestacao|resposta|defesa|responder)\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -160,6 +407,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas processuais ou ônus da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,40}?\\b(?:custas|despesas)\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Honorários ou ônus da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,80}?\\bhonorarios\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -171,8 +450,24 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
-          "motivo": "Requerimento expresso de provas."
+          "motivo": "Protesto pela produção de provas.",
+          "variantes": [
+            [
+              "(?:(?:o |a )?(?:{{partes}}) )?(?:protesta|protesto|requer|requeiro|pugna|postula|pretende)(?:-se)? (?:provar o alegado )?(?:pela |a |por )?(?:producao|realizacao) de (?:todas as |todos os )?(?:provas?|meios de prova)\\b[^;]*"
+            ],
+            [
+              "(?:o |pelo )?protesto (?:pela|por) (?:producao de )?(?:todas as )?provas?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:producao|realizacao) de (?:prova|provas|pericia)\\b[^;]*"
+            ],
+            [
+              "(?:(?:o |a )?(?:{{partes}}) )?(?:pretende|protesta|requer) provar (?:o alegado|o que alegado|suas alegacoes)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:a )?producao de (?:todos os )?meios de prova\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -181,6 +476,13 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Valor da causa.",
+          "aceita": "[^;]*?\\b(?:valor da causa|da-se a (?:presente )?(?:causa|acao|reconvencao)|atribui-se a (?:presente )?(?:causa|acao|reconvencao)|atribui a causa|confere-se a causa|valor (?:atribuido )?a (?:causa|reconvencao)|a causa (?:tem|vale)|valor da reconvencao)\\b[^;]{0,60}?\\b(?:r\\$ ?)?200\\.000(?:,00)?\\b[^;]*"
+        }
       ]
     },
     {
@@ -188,9 +490,40 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Petição inicial com tutela de urgência",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

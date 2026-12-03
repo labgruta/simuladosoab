@@ -1,8 +1,26 @@
 {
   "id": "43",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.1",
   "enunciado": "Gabriela foi aprovada em um processo de seleção para trabalhar na cidade de São Paulo e passou a procurar um imóvel para morar. Após algumas semanas de busca, encontrou o imóvel situado na Rua Margarida, no bairro de Vila Madalena, de propriedade de Ricardo.\n\nGabriela entrou em contato com o proprietário e, após agendar uma visita ao imóvel, apresentou uma proposta.\n\nO contrato de locação por 30 (trinta) meses foi firmado em julho de 2022, no valor de R$ 4.000,00 (quatro mil reais), tendo sido prorrogado de forma automática ao fim do prazo determinado. O valor do aluguel não foi alterado desde o início do contrato.\n\nQuando da contratação, Gabriela contou com seu cunhado como fiador, apresentando a garantia exigida por Ricardo. Como, um ano depois, o relacionamento de sua irmã terminou, seu ex-cunhado pediu a exoneração da fiança, o que foi aceito por Ricardo. No mesmo momento, Gabriela apresentou a possibilidade de realizar um seguro fiança em substituição ao fiador, mas Ricardo, o proprietário, afirmou não ser necessário.\n\nDurante todo o período, Gabriela seguiu pagando o aluguel na data de vencimento, guardando todos os comprovantes.\n\nEm julho de 2025, Gabriela foi surpreendida com sua citação em uma ação de despejo promovida por Ricardo, tramitando na 3ª Vara Cível da Comarca de São Paulo, sob o fundamento de que necessitava do imóvel para uso residencial de seu filho mais velho, Ronaldo. Gabriela estranhou o fato já que Ricardo sempre falava dos filhos com muito orgulho e alardeava que todos já tinham adquirido mais de um imóvel residencial.\n\nAlegou também que Gabriela não havia apresentado nova garantia quando da saída do fiador e que não havia quitado os aluguéis dos últimos três meses. Ricardo ainda apresentou requerimento para a concessão de liminar de retomada do imóvel diante da inadimplência dos aluguéis. Por fim, informou o valor da causa no total de R$ 100.000,00 (cem mil reais).\n\nA petição inicial da ação de despejo foi apresentada desprovida de qualquer documento, não tendo sido apreciado o pedido de liminar.\n\nIndignada, Gabriela recorreu a você, como advogado(a), para auxiliá-la.\n\nConsiderando as informações expostas, elabore, na qualidade de advogado(a) de Gabriela, a peça processual cabível para a defesa dos interesses de sua cliente, indicando seus requisitos e fundamentos, com base na legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/646/1502576_OAB%2043%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL_2.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "enfim": "(?:,? (?:por fim|ainda|outrossim|ademais|tambem|finalmente|igualmente),?)?",
+    "enderecamento": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?|meritissim[oa]|mm\\.?|ilustrissim[oa]|ilmo\\.?)(?:\\(a\\))? )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:(?:juizo|juiz|juiza)(?:\\(a\\))?(?: de direito)?(?: titular)? d[aeo] )?",
+    "vara": "(?:\\d{1,2}|x{1,3}|_+|\\.{2,}|\\[?n\\.?o?\\]?)a? ",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "cc": "(?:do |da )?(?:cc(?:/(?:20)?02)?|codigo civil|lei (?:no |n\\. ?)?10\\.?406(?:/(?:20)?02|, de 2002)?)",
+    "data": "(?:\\.{2,}|_+|\\d{1,2}o?) de (?:\\.{2,}|_+|[a-z]+) de (?:\\.{2,}|_+|\\d{4})\\.*|\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "partes": "autor|autora|reu|re|requerente|requerid[oa]|contestante|apelante|agravante|recorrente|reconvinte",
+    "uf": ",? ?(?:[/-] ?)?sp\\b|,? \\(sp\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?sao paulo\\b",
+    "local": "sao paulo(?:/sp| ?- ?sp|, sp| \\(sp\\))?|local(?:\\.{2,})?",
+    "inquilinato": "(?:da )?(?:lei (?:no |n\\. ?)?8\\.?245(?:/(?:19)?91|, de 1991)?|lei do inquilinato|lei de locacoes)",
+    "condenado": "d[ao] (?:autor|requerente|demandante|ricardo|locador|parte autora)"
+  },
   "quesitos": [
     {
       "exige": "1. A contestação deve ser encaminhada para a 3ª Vara Cível da Comarca de São Paulo/SP (0,10).",
@@ -13,9 +31,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)3a vara civel (?:da comarca )?de sao paulo(?: ?[/,-] ?[a-z]{2})?",
           "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "zona": "inicio",
+          "aceita": "(?:{{enderecamento}})(?:{{vara}})?3a vara civel (?:da comarca |do foro (?:central )?)?(?:de sao paulo|da capital(?: do estado)?(?: de sao paulo)?)(?:{{uf}})?[,.:]?"
         }
       ]
     },
@@ -25,6 +43,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Ré Gabriela indicada.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:gabriela)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:gabriela)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:gabriela)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Autor Ricardo indicado.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:ricardo)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:ricardo)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:ricardo)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -33,6 +83,24 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Contestação no prazo de 15 dias.",
+          "citacao": "{{livre}}335(?:,? caput)?(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?![^;]*\\b(?:{{nega}}|intempestiv)\\w*\\b[^;]{0,20}\\btempestiv)(?=[^;]*\\btempestiv\\w*)[^;]*"
+            ],
+            [
+              "[^;]*?\\bprazo (?:legal |recursal |de (?:defesa|contestacao|resposta|recurso|agravo|apelacao) |para (?:a )?(?:contestacao|resposta|defesa|interposicao[^;]{0,20}?|apresentacao[^;]{0,20}?) )?(?:e |, )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:dentro do|no) prazo (?:legal )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -40,6 +108,20 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Exposição dos fatos.",
+          "conjunto": {
+            "alcance": 6,
+            "padroes": [
+              "\\b(?:locac\\w*|alug\\w*|locatari\\w*)\\b",
+              "\\b(?:fianca|fiador|garantia)\\b",
+              "\\bdespejo\\b"
+            ]
+          }
+        }
       ]
     },
     {
@@ -48,6 +130,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Incorreção do valor da causa.",
+          "citacao": "{{livre}}(?:293|337,? (?:inciso )?iii\\b)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:incorret\\w*|incorrecao|equivoc\\w*|errad\\w*|impugn\\w*|inadequad\\w*|excessiv\\w*|nao corresponde|deve ser corrigid\\w*|corrigi\\w*|retifica\\w*))(?=[^;]*\\b(?:valor (?:da|dado a|atribuido a) causa|(?:atribuiu|deu|conferiu|atribuido) a causa))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:incorret\\w*|incorrecao|equivoc\\w*|errad\\w*|impugn\\w*|inadequad\\w*|excessiv\\w*|nao corresponde|deve ser corrigid\\w*|corrigi\\w*|retifica\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -56,6 +150,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Valor da causa de 12 aluguéis (R$ 48.000,00).",
+          "citacao": "{{livre}}58,? (?:inciso )?iii\\b(?:,? {{inquilinato}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:48\\.000|(?:doze|12) (?:vezes|meses|alugueis|alugueres)|aluguel anual|valor anual))(?=[^;]*\\b(?:aluguel|alugueis|alugueres|valor da causa|locacao|causa))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:48\\.000|(?:doze|12) (?:vezes|meses|alugueis|alugueres)|aluguel anual|valor anual))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -64,6 +170,22 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Impugnação da liminar: não houve inadimplência.",
+          "citacao": "{{livre}}59,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro),? (?:inciso )?ix\\b(?:,? {{inquilinato}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:liminar|desocupacao (?:liminar|imediata)))(?=[^;]*\\b(?:comprovant\\w*|nao (?:houve|ha|ocorreu|existe|existiu|esta configurada|restou configurada)[^;]{0,20}?inadimpl\\w*|inexist\\w* (?:de )?inadimpl\\w*|adimpl\\w*|pagamentos? (?:em dia|regular\\w*)|pagou|pagos|quitad\\w*|em dia))(?![^;]*\\b(?:a re|a locataria|gabriela) (?:nao pagou|esta inadimplente|deixou de pagar))(?![^;]*\\bliminar (?:deve ser|deve|sera) (?:concedida|deferida))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:comprovant\\w*|nao (?:houve|ha|ocorreu|existe|existiu|esta configurada|restou configurada)[^;]{0,20}?inadimpl\\w*|inexist\\w* (?:de )?inadimpl\\w*|adimpl\\w*|em dia))(?![^;]*\\b(?:a re|a locataria|gabriela) (?:nao pagou|esta inadimplente|deixou de pagar))[^;]*",
+              "(?=[^;]*\\b(?:liminar|desocupacao (?:liminar|imediata)))(?=[^;]*\\b(?:indefer\\w*|rejeit\\w*|nao (?:cabe|e cabivel|pode ser concedida|deve ser concedida|esta configurada)|incabivel|afastad\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -72,6 +194,21 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Inépcia da inicial ou ausência de documentos essenciais.",
+          "citacao": "{{livre}}(?:330,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro)(?!\\d)|337,? (?:inciso )?iv\\b|320\\b)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:inepta|inepcia))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:inepta|inepcia))(?![^;]*\\bnao (?:e|esta|ha) (?:inepta|inepcia))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:documentos? (?:essencia\\w*|indispensave\\w*|necessari\\w*|obrigatori\\w*)))(?=[^;]*\\b(?:inicial|propositura|acao|peticao|autor))(?![^;]*\\b(?:juntou|apresentou|instruiu|acompanhad\\w*) (?:com )?(?:todos )?(?:os )?documentos)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -80,6 +217,21 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Falta de prova do fato constitutivo: uso do descendente.",
+          "citacao": "{{livre}}47,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro),? (?:alinea )?\"?b\"?(?![a-z])(?:,? {{inquilinato}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:fato constitutivo))(?![^;]*\\b(?:provou|comprovou|demonstrou) (?:o )?fato constitutivo)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:filho|descendente|ronaldo|uso proprio|necessidade|retomada))(?=[^;]*\\b(?:(?:sem|nao (?:apresentou|juntou|trouxe|ha|houve)|ausencia de|falta de|desacompanhad\\w*)[^;]{0,50}?\\b(?:prova\\w*|documento\\w*|comprov\\w*|demonstr\\w*)|nao (?:comprovou|provou|demonstrou)))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -88,6 +240,18 @@
         0,
         60,
         70
+      ],
+      "regras": [
+        {
+          "pontos": 60,
+          "motivo": "Comprovantes de todos os pagamentos: não houve inadimplência.",
+          "citacao": "{{livre}}9o?,? (?:inciso )?iii\\b(?:,? {{inquilinato}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:comprovantes?|pagou|pagamentos?|pagos|quitad\\w*|adimpl\\w*|em dia))(?=[^;]*\\b(?:nao (?:houve|ha|ocorreu|existe|existiu|esta configurada|restou configurada|se configur\\w*)[^;]{0,20}?inadimpl\\w*|inexist\\w* (?:de )?inadimpl\\w*|adimplente|em dia|todos os (?:alugueis|alugueres)|regularmente|dentro do prazo|pontualmente))(?![^;]*\\bnao (?:pagou|pagava|efetuou|quitou|tem (?:os )?comprovantes|possui (?:os )?comprovantes))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -96,6 +260,18 @@
         0,
         30,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "A falta de fiança foi consentida e não justifica o despejo.",
+          "citacao": "{{livre}}422(?:,? {{cc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:consentid\\w*|consenti\\w*|dispens\\w*|aceit\\w*|anuiu|anuencia|concord\\w*|abriu mao|renunci\\w*))(?=[^;]*\\b(?:fianca|fiador|garantia))(?=[^;]*\\b(?:despejo|motivo|justifica\\w*|fundamento|boa-?fe|contradit\\w*|venire|ausencia (?:da|de) (?:fianca|garantia)|falta (?:da|de) (?:fianca|garantia)))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:consentid\\w*|consenti\\w*|dispens\\w*|aceit\\w*|anuiu|anuencia|concord\\w*|abriu mao|renunci\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -104,6 +280,18 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Litigância de má-fé.",
+          "citacao": "{{livre}}80,? (?:inciso )?(?:ii|v)\\b(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:litigan\\w* de ma-?fe|ma-?fe|litigante de ma))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:litigan\\w* de ma-?fe|ma-?fe|litigante de ma))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -111,6 +299,17 @@
       "valores": [
         0,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 30,
+          "motivo": "Pedido de indeferimento da liminar.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:liminar|desocupacao (?:liminar|imediata)))(?=[^;]*\\b(?:indefer\\w*|rejei\\w*|nao concess\\w*|negativa|afastamento|revoga\\w*))(?=[^;]*\\b(?:{{pedir}})\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -118,6 +317,17 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de correção do valor da causa.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:valor da causa))(?=[^;]*\\b(?:correc\\w*|corrig\\w*|retific\\w*|alter\\w*|adequa\\w*|acolh\\w*|48\\.000))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:valor da causa))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -129,8 +339,12 @@
       "regras": [
         {
           "pontos": 30,
-          "aceita": "requer a improcedencia (?:dos pedidos de despejo e cobranca|dos pedidos formulados pelo autor)",
-          "motivo": "Improcedência dos pedidos do autor."
+          "motivo": "Pedido de improcedência.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:improceden\\w*|julgad[oa]s? improcedentes?))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:improceden\\w*|julgad[oa]s? improcedentes?))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -139,6 +353,17 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Pedido de condenação por litigância de má-fé.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:ma-?fe))(?=[^;]*\\b(?:condena\\w*|multa|aplica\\w*|sancao))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:ma-?fe))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -150,8 +375,24 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:protesta|protesto|requer|requeiro)(?:-se)? pela producao de (?:todas as )?provas(?: em direito admitidas)?",
-          "motivo": "Requerimento expresso de provas."
+          "motivo": "Protesto pela produção de provas.",
+          "variantes": [
+            [
+              "(?:(?:o |a )?(?:{{partes}}) )?(?:protesta|protesto|requer|requeiro|pugna|postula|pretende)(?:-se)? (?:provar o alegado )?(?:pela |a |por )?(?:producao|realizacao) de (?:todas as |todos os )?(?:provas?|meios de prova)\\b[^;]*"
+            ],
+            [
+              "(?:o |pelo )?protesto (?:pela|por) (?:producao de )?(?:todas as )?provas?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:producao|realizacao) de (?:prova|provas|pericia)\\b[^;]*"
+            ],
+            [
+              "(?:(?:o |a )?(?:{{partes}}) )?(?:pretende|protesta|requer) provar (?:o alegado|o que alegado|suas alegacoes)\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}})\\b[^;]{0,40}?\\b(?:a )?producao de (?:todos os )?meios de prova\\b[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -161,6 +402,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Custas processuais ou ônus da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,40}?\\b(?:custas|despesas)\\b[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Honorários ou ônus da sucumbência.",
+          "variantes": [
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?inversao d[oa]s? onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}}) (?:a|ao pagamento d)?(?:os|nos|aos) onus (?:da |de )?sucumbencia(?:is)?\\b[^;]*"
+            ],
+            [
+              "(?:(?:{{pedir}}){{enfim}} )?(?:a |pela )?condenacao (?:{{condenado}})\\b[^;]{0,80}?\\bhonorarios\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -168,9 +441,40 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Contestação",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

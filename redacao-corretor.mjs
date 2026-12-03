@@ -29,6 +29,29 @@ function zerarQuesito({ exige, valores }) {
     observacoes: ['Peça incompatível com a indicada no espelho.'] };
 }
 
+const somar = (quesitos, campo) => quesitos.reduce((total, quesito) => total + quesito[campo], 0);
+
+// Exigência criada depois da prova e sem pontos no padrão da FGV: só é reconhecida ou alertada.
+function avaliarExigencia({ titulo, busca, negacao, reconhecida, ausente }, frases) {
+  const procura = new RegExp(busca), nega = new RegExp(negacao);
+  const achada = frases.find(frase => procura.test(frase.normal) && !nega.test(frase.normal));
+  return { titulo, reconhecida: Boolean(achada), mensagem: achada ? reconhecida : ausente,
+    trecho: achada?.original ?? null };
+}
+
+// Nota pela lei atual: parte da nota da data da prova e troca os quesitos que mudaram.
+function corrigirAtual({ conferidoEm, explicacao, fontes, quesitos: trocas = {}, exigencia }, epoca, frases, opcoes, pecaInadequada) {
+  const alteracoes = Object.entries(trocas).map(([numero, troca]) => {
+    const indice = Number(numero) - 1;
+    return { indice, motivo: troca.motivo, ...(pecaInadequada ? zerarQuesito(troca) : avaliarQuesito(troca, frases, opcoes)) };
+  });
+  const quesitos = [...epoca];
+  for (const alteracao of alteracoes) quesitos[alteracao.indice] = alteracao;
+  return { conferidoEm, explicacao, fontes, alteracoes,
+    exigencia: exigencia && !pecaInadequada ? avaliarExigencia(exigencia, frases) : null,
+    confirmados: somar(quesitos, 'pontos'), pendentes: pecaInadequada ? 0 : 500 - somar(quesitos, 'pontos') };
+}
+
 export function corrigir(caso, texto) {
   const frases = separarFrases(texto, caso.formatoLivre);
   const opcoes = { formatoLivre: Boolean(caso.formatoLivre), termos: caso.termos };
@@ -36,14 +59,15 @@ export function corrigir(caso, texto) {
   const quesitos = pecaInadequada
     ? caso.quesitos.map(zerarQuesito)
     : caso.quesitos.map(quesito => avaliarQuesito(quesito, frases, opcoes));
-  const confirmados = quesitos.reduce((total, quesito) => total + quesito.pontos, 0);
+  const confirmados = somar(quesitos, 'pontos');
   return { caso: caso.id, versao: caso.versao, fonte: caso.fonte, peca: caso.peca, nota: caso.nota,
-    pecaInadequada, confirmados, pendentes: pecaInadequada ? 0 : 500 - confirmados, quesitos };
+    pecaInadequada, confirmados, pendentes: pecaInadequada ? 0 : 500 - confirmados, quesitos,
+    atual: corrigirAtual(caso.atual, quesitos, frases, opcoes, pecaInadequada) };
 }
 
 // Deixa o caso pronto para corrigir: padrões compilados e funções já executadas.
 export function prepararCaso(caso) {
   const opcoes = { formatoLivre: Boolean(caso.formatoLivre), termos: caso.termos };
-  for (const quesito of caso.quesitos) for (const regra of quesito.regras ?? []) prepararRegra(regra, opcoes);
+  for (const quesito of [...caso.quesitos, ...Object.values(caso.atual.quesitos ?? {})]) for (const regra of quesito.regras ?? []) prepararRegra(regra, opcoes);
   for (const texto of [AMOSTRA, AMOSTRA, caso.enunciado]) corrigir(caso, texto);
 }

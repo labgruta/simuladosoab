@@ -1,8 +1,20 @@
 {
   "id": "25",
-  "versao": "2026-12-01.1",
+  "versao": "2026-12-03.2",
   "enunciado": "Em uma determinada ação indenizatória que tramita na capital do Rio de Janeiro, o promitente comprador de um imóvel, Serafim, pleiteia da promitente vendedora, Incorporadora X, sua condenação ao pagamento de quantias indenizatórias a título de (i) lucros cessantes em razão da demora exacerbada na entrega da unidade imobiliária e (ii) danos morais. Todas as provas pertinentes e relevantes dos fatos constitutivos do direito do autor foram carreadas nos autos.\n\nNa contestação, a ré suscitou preliminar de ilegitimidade passiva, apontando como devedora de eventual indenização a sociedade Construtora Y contratada para a execução da obra. Alegou, no mérito, o descabimento de danos morais por mero inadimplemento contratual e, ainda, aduziu que a situação casuística não demonstrou a ocorrência dos lucros cessantes alegados pelo autor.\n\nO juízo de primeira instância, transcorridos regularmente os atos processuais sob o rito comum, acolheu a preliminar de ilegitimidade passiva.\n\nDa sentença proferida já à luz da vigência do CPC/15, o autor interpôs recurso de apelação, mas o acórdão no Tribunal de Justiça correspondente manteve integralmente a decisão pelos seus próprios fundamentos, sem motivar específica e casuisticamente a decisão.\n\nO autor, diante disso, opôs embargos de declaração por entender que havia omissão no Acórdão, para pré- questionar a violação de norma federal aplicável ao caso em tela. No julgamento dos embargos declaratórios, embora tenha enfrentado os dispositivos legais aplicáveis à espécie, o Tribunal negou provimento ao recurso e também aplicou a multa prevista na lei para a hipótese de embargos meramente protelatórios.\n\nNa qualidade de advogado(a) de Serafim, indique o meio processual adequado para a tutela integral do seu direito em face do acórdão do Tribunal, elaborando a peça processual cabível no caso, excluindo-se a hipótese de novos embargos de declaração, indicando os seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/628/437662_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
+  "termos": {
+    "pedir": "requer(?:-se)?|requeiro|requerem|pede(?:-se)?|pedem|pugna(?:m)?|postula(?:m)?|pleiteia(?:m)?",
+    "advogado": "advogad(?:o\\(a\\)|[oa])|assinatura(?: do advogado)?|nome do advogado|\\[?nome\\]?",
+    "oab": "oab(?:/(?:[a-z]{2}|[.]{2,}|_+|x+)| ?- ?[a-z]{2}| [a-z]{2}\\b)?(?:,? (?:sob o )?(?:(?:no?\\.?|n\\.) ?)?(?:[.]{2,}|\\d[\\d.]*|x+|_+))?(?:,? (?:sob o )?(?:no?\\.?|n\\.))?",
+    "livre": "(?<![\\d.§])(?<!§ )(?<!§§ )(?<!paragrafo )",
+    "cpc": "(?:do |da )?(?:cpc(?:/(?:20)?15)?|codigo de processo civil|lei (?:no |n\\. ?)?13\\.?105(?:/(?:20)?15|, de 2015)?)",
+    "data": "(?:\\.{2,}|_+|\\d{1,2}o?) de (?:\\.{2,}|_+|[a-z]+) de (?:\\.{2,}|_+|\\d{4})\\.*|\\d{1,2}(?:/|\\.|-)\\d{1,2}(?:/|\\.|-)\\d{2,4}|\\d{1,2}o? de [a-z]+ de \\d{4}|data(?:\\.{2,})?|_+|\\.{2,}|\\[data\\]",
+    "nega": "nao|nem|jamais|sequer|tampouco|inexiste|inexistiu|nunca",
+    "uf": ",? ?(?:[/-] ?)?rj\\b|,? \\(rj\\)|(?:,| ?-)? (?:(?:no|do|da) )?(?:estado (?:do|de|da) )?rio de janeiro\\b",
+    "local": "rio de janeiro(?:/rj| ?- ?rj|, rj| \\(rj\\))?|local(?:\\.{2,})?",
+    "presidencia": "(?:(?:ao|a|o) )?(?:(?:excelentissim[oa]|exm[oa]\\.?) )?(?:(?:senhor|sr\\.?)(?:\\(a\\)|a)? )?(?:(?:doutor|dr\\.?)(?:\\(a\\)|a)? )?(?:desembargador(?:\\(a\\)|a)? )?(?:(?:primeir[oa]|segund[oa]|terceir[oa]|[123]o|[123]a) )?(?:presidente|vice-presidente)(?: (?:do|da))? (?:(?:egregio|e\\.|colendo) )?"
+  },
   "quesitos": [
     {
       "exige": "O recurso deverá ser interposto perante o presidente ou o vice-presidente do tribunal recorrido (Rio de Janeiro) (0,10).",
@@ -13,9 +25,9 @@
       "regras": [
         {
           "pontos": 10,
-          "aceita": "(?:(?:ao |a |egr[e]?gio |excelentissimo (?:senhor )?)?(?:juizo (?:de direito )?da |juiz de direito da |desembargador )?)(?:presidente|vice-presidente) do tribunal de justica do (?:estado do )?rio de janeiro(?: ?[/,-] ?[a-z]{2})?",
-          "motivo": "Destinatário indicado no endereçamento.",
-          "zona": "inicio"
+          "motivo": "Interposição perante a presidência ou vice-presidência do TJRJ.",
+          "zona": "inicio",
+          "aceita": "(?:{{presidencia}})(?:tribunal de justica (?:do estado )?do rio de janeiro(?:{{uf}})?|tj ?[/-]? ?rj)[,.:]?"
         }
       ]
     },
@@ -25,6 +37,38 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Recorrente Serafim indicado.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:serafim)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:serafim)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:serafim)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 10,
+          "motivo": "Recorrida Incorporadora X indicada.",
+          "variantes": [
+            [
+              "(?:(?:autor|autora|reu|re|requerente|requerid[oa]|apelante|apelad[oa]|agravante|agravad[oa]|recorrente|recorrid[oa]|reconvinte|reconvind[oa]|demandante|demandad[oa]|interessad[oa]s?|curatelando|interditando|parte (?:autora|re))\\s*:\\s*(?:sr\\.? |sra\\.? )?(?:incorporadora x)\\b[^;]*)"
+            ],
+            [
+              "(?=[^;]*\\b(?:incorporadora x)\\b)(?=[^;]*\\b(?:qualificad[oa]s?|brasileir[oa]|nacionalidade|estado civil|profissao|cpf|rg|carteira de identidade|portador[a]?|inscrit[oa]|residente|domiciliad[oa]|endereco|sede|pessoa juridica|cnpj|ja qualificad|devidamente qualificad|qualificacao)\\w*)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*|em face|contra)\\b)[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:em face d[aeo]s?|contra|movida por|proposta por|ajuizada por|que lhe (?:move|moveu)|em que (?:e|figura como) (?:autor|reu|re|apelad[oa]|agravad[oa]|recorrid[oa])))(?=[^;]*\\b(?:incorporadora x)\\b)(?=[^;]*\\b(?:vem|venho|veem|propor|propoe|ajuizar|ajuiza|promover|promove|ingressar|apresentar|apresenta|oferecer|oferece|interpor|interpoe|manejar|requerer|nos autos|ja qualificad\\w*|devidamente qualificad\\w*)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -33,6 +77,24 @@
         0,
         10,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Interposição no prazo de 15 dias.",
+          "citacao": "{{livre}}1\\.?003,? (?:§ ?5o?|paragrafo 5o?|paragrafo quinto)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?![^;]*\\b(?:{{nega}}|intempestiv)\\w*\\b[^;]{0,20}\\btempestiv)(?=[^;]*\\btempestiv\\w*)[^;]*"
+            ],
+            [
+              "[^;]*?\\bprazo (?:legal |recursal |de (?:defesa|contestacao|resposta|recurso|agravo|apelacao) |para (?:a )?(?:contestacao|resposta|defesa|interposicao[^;]{0,20}?|apresentacao[^;]{0,20}?) )?(?:e |, )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:dentro do|no) prazo (?:legal )?(?:de )?(?:15|quinze) dias(?: uteis)?\\b[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -40,6 +102,32 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Preparo ou gratuidade de justiça.",
+          "variantes": [
+            [
+              "(?:(?:informa|declara)(?:-se)? que )?(?:segue(?:m)?(?: em)? anex[oa]s?|seguem? junt[oa]s?|junta(?:-se)?|juntam-se|anexa(?:-se)?|anexam-se|junto|anexo|apresenta(?:-se)?) (?:a |o |as |os )?(?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das|de) (?:preparo|custas(?: recursais| de preparo)?)(?: recursal)?\\b[^;]*"
+            ],
+            [
+              "(?:{{pedir}}) a juntada d[oa]s? (?:guias?|comprovantes?)(?: de (?:recolhimento|pagamento))? (?:do|das) (?:preparo|custas(?: recursais)?)\\b[^;]*"
+            ],
+            [
+              "(?:o preparo(?: recursal)?|as custas recursais) (?:foi|foram|esta|estao) (?:devidamente )?(?:recolhid[oa]s?|comprovad[oa]s?|efetuad[oa]s?|pag[oa]s?|anexad[oa]s?)\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:comprova(?:-se)?|demonstra(?:-se)?|junt(?:a|ou)(?:-se)?|recolheu|efetuou|anexa|anexou) (?:o )?(?:comprovante de )?(?:recolhimento|pagamento) do preparo\\b[^;]*"
+            ],
+            [
+              "[^;]*?\\b(?:o (?:agravante|apelante|recorrente)|a (?:agravante|apelante|recorrente)) (?:junta|juntou|recolheu|comprova|comprovou|efetuou)\\b[^;]{0,60}?\\bpreparo\\b[^;]*"
+            ],
+            [
+              "(?![^;]*\\bnao\\b[^;]{0,20}\\b(?:faz jus|tem direito|requer)\\b)(?=[^;]*\\b(?:gratuidade(?: d[ae] justica)?|justica gratuita|assistencia judiciaria gratuita)\\b)(?=[^;]*\\b(?:{{pedir}}|concessao|deferimento|faz jus|tem direito|beneficios?)\\b)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -48,6 +136,26 @@
         0,
         20,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Decisão de tribunal.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:tribunal(?: de justica)?|tj ?rj))(?=[^;]*\\b(?:acordao|decisao|causa decidida|julgad\\w*))(?=[^;]*\\b(?:(?:proferid|prolatad)\\w* (?:pel[oa]|por)|advind\\w*|oriund\\w*|cabivel|cabimento|requisito|contra|recorrid\\w*|impugnad\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:tribunal(?: de justica)?|tj ?rj))(?![^;]*\\b(?:indique|elaborando|peca processual cabivel)\\b)[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Decisão em última instância.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:ultima instancia|unica (?:ou ultima )?instancia|esgot\\w*[^;]{0,30}?\\b(?:vias|instancias|recursos)|nao cab\\w* (?:mais )?(?:outros? )?recursos? ordinarios?))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:ultima instancia|unica (?:ou ultima )?instancia|esgot\\w*[^;]{0,30}?\\b(?:vias|instancias|recursos)|nao cab\\w* (?:mais )?(?:outros? )?recursos? ordinarios?))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -55,6 +163,17 @@
       "valores": [
         0,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 40,
+          "motivo": "Violação de lei federal como requisito específico.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:viol\\w*|contrari\\w*|negou vigencia|negar vigencia|ofen\\w*))(?=[^;]*\\b(?:lei federal|legislacao federal|norma federal|lei infraconstitucional|tratado ou lei federal|direito federal))(?=[^;]*\\b(?:requisito|cabimento|cabivel|alinea|especific\\w*|hipotese|105|recurso especial))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:viol\\w*|contrari\\w*|negou vigencia|negar vigencia|ofen\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -62,6 +181,17 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fundamento legal do cabimento.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:105,? (?:inciso )?iii,? (?:alinea )?[^a-z0-9]{0,2}a\\b|1\\.?029))(?=[^;]*\\b(?:cabi\\w*|interp\\w*|fundament\\w*|recurso especial|viol\\w*|contrari\\w*|lei federal))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -70,6 +200,18 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Prequestionamento pelos embargos de declaração.",
+          "citacao": "{{livre}}1\\.?025(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:prequestion\\w*|pre-? ?question\\w*))(?=[^;]*\\b(?:embargos))(?=[^;]*\\b(?:realizad\\w*|feito|atendid\\w*|presente|cumprid\\w*|ficto|consider\\w*|preenchid\\w*|houve|ocorreu|configurad\\w*|supri\\w*|incluid\\w*|1\\.?025|por meio|pela via))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:prequestion\\w*|pre-? ?question\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -78,6 +220,18 @@
         0,
         20,
         30
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Ausência de fundamentação específica do acórdão.",
+          "citacao": "{{livre}}489,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:fundamenta(?:cao|do|da)\\b|motiva(?:cao|do|da)\\b))(?=[^;]*\\b(?:ausencia|falta|sem|nao (?:tem|possui|foi|e|esta|houve|ha)|carece|caren\\w*|deficien\\w*|generic\\w*|inexist\\w*|omiss\\w*|desprovid\\w*|nul\\w*|proprios fundamentos))(?![^;]*\\b(?:devidamente|suficientemente|adequadamente) fundamentad)[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -89,8 +243,15 @@
       "regras": [
         {
           "pontos": 60,
-          "aceita": "a incorporadora x (?:e parte legitima para figurar no polo passivo|tem legitimidade passiva) porque responde solidariamente (?:pelo atraso na entrega do imovel|com a construtora)",
-          "motivo": "Legitimidade da incorporadora em razão da solidariedade."
+          "motivo": "Legitimidade passiva da incorporadora pela responsabilidade solidária.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:solidari\\w*))(?=[^;]*\\b(?:incorporadora|recorrid[ao]|promitente vendedora|legitim\\w*|polo passivo))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:solidari\\w*))[^;]*"
+            ],
+            [
+              "(?=[^;]*\\b(?:legitim\\w*))(?=[^;]*\\b(?:incorporadora|recorrid[ao]|promitente vendedora|polo passivo))(?=[^;]*\\b(?:respond\\w*|responsab\\w*|solidari\\w*|fornecedor\\w*|cadeia))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:legitim\\w*))[^;]*"
+            ]
+          ]
         }
       ]
     },
@@ -99,6 +260,17 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Dispositivo violado sobre a solidariedade.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:7o?,? (?:paragrafo unico|p\\.? ?u\\.?)|25,? (?:§ ?1o?|paragrafo 1o?|paragrafo primeiro)(?!\\d)|942\\b|30\\b[^;]{0,30}?4\\.?591))(?=[^;]*\\b(?:viol\\w*|contrari\\w*|solidari\\w*|negou vigencia|ofen\\w*|respond\\w*|legitim\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -106,6 +278,17 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Prática de ilícito contratual.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:ilicito contratual|inadimplemento contratual|inadimpl\\w*|descumprimento (?:do contrato|contratual)|atras\\w*|mora\\b))(?=[^;]*\\b(?:incorporadora|recorrid[ao]|promitente vendedora|pratic\\w*|configur\\w*|houve|ocorreu|caracteriz\\w*|cometeu))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:ilicito contratual|inadimplemento contratual|inadimpl\\w*|descumprimento (?:do contrato|contratual)|atras\\w*|mora\\b))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -114,6 +297,26 @@
         0,
         20,
         40
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Lucros cessantes.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:lucros? cessantes?))(?=[^;]*\\b(?:sofr\\w*|devid\\w*|configurad\\w*|cabiv\\w*|cabe(?:m)?\\b|faz jus|tem direito|comprovad\\w*|ocorre\\w*|houve|caracteriz\\w*|presentes?|demonstrad\\w*|decorre\\w*|privad\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:lucros? cessantes?))(?![^;]*\\b(?:descabiment\\w*|nao (?:demonstr|comprov)\\w*|nao (?:houve|ocorreu|ha|sao devid\\w*)\\b))[^;]*"
+            ]
+          ]
+        },
+        {
+          "pontos": 20,
+          "motivo": "Dano moral.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:danos? mora\\w*))(?=[^;]*\\b(?:sofr\\w*|devid\\w*|configurad\\w*|cabiv\\w*|cabe(?:m)?\\b|faz jus|tem direito|comprovad\\w*|ocorre\\w*|houve|caracteriz\\w*|presentes?|demonstrad\\w*|ultrapass\\w*))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:danos? mora\\w*))(?![^;]*\\b(?:descabiment\\w*|nao (?:demonstr|comprov)\\w*|nao (?:houve|ocorreu|ha|sao devid\\w*)\\b))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -122,6 +325,18 @@
         0,
         50,
         60
+      ],
+      "regras": [
+        {
+          "pontos": 50,
+          "motivo": "Multa indevida: embargos com finalidade de prequestionamento.",
+          "citacao": "{{livre}}1\\.?026,? (?:§ ?2o?|paragrafo 2o?|paragrafo segundo)(?!\\d)(?:,? {{cpc}})?",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:multa))(?=[^;]*\\b(?:indevid\\w*|afast\\w*|inaplica\\w*|incabivel|descabid\\w*|ilegal|nao (?:cabe|se aplica|pode|poderia|eram|era|sao|tinham)|exclu\\w*))(?=[^;]*\\b(?:prequestion\\w*|pre-? ?question\\w*|protelatori\\w*|sumula 98))(?![^;]*\\bmulta (?:e|foi) (?:devida|correta|cabivel))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -129,6 +344,17 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Pedido de admissão do recurso.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:admi\\w*|conhec\\w*|recebid\\w*|recebimento))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:admi\\w*|conhec\\w*|recebid\\w*|recebimento))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -136,6 +362,17 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido de provimento para anular o acórdão.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:anul\\w*|nulidade|cass\\w*|invalid\\w*))(?=[^;]*\\b(?:acordao|julgado|decisao))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:anul\\w*|nulidade|cass\\w*|invalid\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -143,6 +380,17 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Pedido eventual de reforma integral.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:reform\\w*))(?=[^;]*\\b(?:acordao|decisao|julgado|integral))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:reform\\w*))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -150,6 +398,17 @@
       "valores": [
         0,
         20
+      ],
+      "regras": [
+        {
+          "pontos": 20,
+          "motivo": "Pedido eventual de provimento parcial para afastar a multa.",
+          "variantes": [
+            [
+              "(?=[^;]*\\b(?:multa))(?=[^;]*\\b(?:afast\\w*|exclu\\w*|cancel\\w*|revog\\w*|decot\\w*|inaplic\\w*|provimento parcial))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:multa))[^;]*"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -157,9 +416,40 @@
       "valores": [
         0,
         10
+      ],
+      "regras": [
+        {
+          "pontos": 10,
+          "motivo": "Fechamento com local, data, identificação profissional e OAB.",
+          "variantes": [
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[^;]{0,40}?\\b(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{advogado}})[.,]?",
+              "(?:{{oab}})[.,]?"
+            ],
+            [
+              "(?:{{local}}),? (?:em )?(?:{{data}})[^;]{0,60}?\\b(?:{{oab}})[.,]?"
+            ]
+          ]
+        }
       ]
     }
   ],
   "peca": "Recurso especial",
-  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova."
+  "nota": "A pontuação segue o padrão definitivo deste exame, na data da prova.",
+  "formatoLivre": true
 }

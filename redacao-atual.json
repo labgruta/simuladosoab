@@ -1,0 +1,301 @@
+{
+ "conferidoEm": "03/12/2026",
+ "casos": {
+  "25": {
+   "explicacao": [
+    "Mudou uma exigência de admissibilidade. A Lei 15.484/2026 criou o art. 1.035-A do CPC: o recorrente deve demonstrar a relevância da questão de direito federal infraconstitucional em tópico específico e fundamentado (§ 2º), e o recurso que não atender a essa forma será inadmitido (§ 3º). A lei vale para recursos contra acórdãos publicados depois que entrou em vigor, em setembro de 2026. A exigência vem do art. 105, § 2º, da Constituição (EC 125/2022).",
+    "O padrão da FGV é de 2018 e não atribui pontos a esse tópico. O site não cria um peso próprio: a nota pela lei atual usa os pontos da FGV e vem com um alerta quando o corretor não reconhece o tópico.",
+    "O art. 105, § 3º, da Constituição presume a relevância em algumas hipóteses, entre elas o valor da causa acima de 500 salários mínimos (art. 1.035-A, § 4º, do CPC). O enunciado não informa o valor da causa. Abra o tópico e fundamente a relevância.",
+    "A Lei 14.939/2024 mudou o art. 1.003, § 6º, do CPC (comprovação de feriado local). O prazo do § 5º, citado no espelho, continua o mesmo. Os demais dispositivos citados no espelho não têm alteração posterior à prova que mude os quesitos."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado, arts. 1.003 e 1.035-A",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Constituição, art. 105",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+    }
+   ],
+   "exigencia": {
+    "titulo": "Relevância da questão federal (art. 1.035-A do CPC)",
+    "busca": "(?=.*relevancia)(?=.*(?:1\\.035-a|\\b105\\b|questao (?:de direito )?(?:federal|infraconstitucional)|direito federal|interesses subjetivos))",
+    "negacao": "\\b(?:nao|desnecessari[ao]|dispensad[ao]|dispensa-se|inexigivel|prescinde)\\b[^;]{0,60}relevancia|relevancia[^;]{0,60}\\b(?:nao (?:e|sera|precisa|se aplica)|desnecessaria|dispensad[ao]|dispensa-se|inexigivel)",
+    "reconhecida": "O corretor encontrou menção à relevância da questão federal. Confira se ela está em tópico específico e fundamentado: a regra reconhece a menção, sem avaliar a fundamentação.",
+    "ausente": "O corretor não reconheceu o tópico de relevância. Pela lei atual, sem ele o recurso especial seria inadmitido (art. 1.035-A, §§ 2º e 3º, do CPC), qualquer que fosse a soma dos quesitos. Se a sua peça traz o tópico com outra redação, confira você mesmo."
+   }
+  },
+  "28": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 292, V, e 337, III, do CPC; arts. 186, 927, 944 e 945 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "30": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 539 e 546 do CPC; arts. 334 e 335 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "32": {
+   "explicacao": [
+    "A Lei 14.711/2023 mudou a Lei 9.514/1997 depois da prova. O art. 27, § 5º, que no espelho fundamenta a extinção da obrigação, hoje diz que o credor fica com a livre disponibilidade do imóvel e exonerado de entregar o que sobejar (§ 4º). O § 5º-A passou a manter a cobrança do saldo remanescente, ressalvada a extinção prevista no art. 26-A, § 4º.",
+    "Para financiamento de aquisição ou construção de imóvel residencial do devedor, exceto consórcio, o art. 26-A, § 4º, considera a dívida extinta, com recíproca quitação, se o segundo leilão não alcançar o lance mínimo. O enunciado fala em empréstimo para aquisição de um apartamento.",
+    "Por isso a tese de improcedência se mantém, e no quesito 11 a nota pela lei atual aceita a citação do art. 27, § 5º, ou do art. 26-A, § 4º. Na data da prova, só o art. 27, § 5º, contava. Para um contrato antigo, a aplicação da lei nova no tempo exige exame próprio; esta nota supõe os fatos ocorridos hoje."
+   ],
+   "fontes": [
+    {
+     "titulo": "Lei 9.514/1997, arts. 26-A e 27",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm"
+    }
+   ],
+   "quesitos": {
+    "11": {
+     "motivo": "A Lei 14.711/2023 deu nova redação ao art. 27, § 5º, e pôs a extinção da dívida do financiamento residencial no art. 26-A, § 4º.",
+     "exige": "11. Fundamentação da improcedência do pedido formulado por Acácia, considerando a ocorrência da extinção da obrigação (0,80), conforme o art. 26-A, § 4º, ou o art. 27, § 5º, da Lei nº 9.514/97 (0,10).",
+     "regras": [
+      {
+       "pontos": 80,
+       "motivo": "Extinção da dívida e exoneração do credor.",
+       "citacao": "{{livre}}(?:27,? (?:§ ?5o?|paragrafo 5o?|paragrafo quinto)(?!\\d)|26-a,? (?:§ ?4o?|paragrafo 4o?|paragrafo quarto)(?!\\d))(?:,? {{alienacao}})?",
+       "variantes": [
+        [
+         "(?=[^;]*\\b(?:extint\\w*|extincao|exonerad\\w*|exoneracao|desobrigad\\w*|perdao legal))(?=[^;]*\\b(?:divida|obrigacao|credor|banco|apelante|fiduciario))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:extint\\w*|extincao|exonerad\\w*|exoneracao|desobrigad\\w*|perdao legal))(?![^;]*\\b(?:acacia|apelada|autora|recorrida)\\b[^;]{0,20}?\\b(?:sustenta|alega|afirma|pretende|aduz|entende)\\w*)[^;]*"
+        ]
+       ]
+      }
+     ],
+     "valores": [
+      0,
+      80,
+      90
+     ]
+    }
+   }
+  },
+  "34": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 337, § 6º, 1.003, § 5º, 1.010, § 1º, e 1.013, § 3º, I, do CPC; art. 4º, § 2º, da Lei 9.307/1996; art. 12 do CDC), não há alteração posterior à prova que mude uma exigência ou a pontuação.",
+    "A Lei 14.939/2024 mudou o art. 1.003, § 6º, do CPC (comprovação de feriado local). O prazo do § 5º, citado no espelho, continua o mesmo."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Lei de Arbitragem",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9307.htm"
+    },
+    {
+     "titulo": "CDC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+    }
+   ]
+  },
+  "35": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 335 e 487, I, do CPC; arts. 653, 661, 662, 667, 675 e 676 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "36": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 11, 489, § 1º, 702, §§ 2º e 3º, 1.003, § 5º, 1.007 e 1.010, § 1º, do CPC; arts. 408 e 586 do CC; art. 93, IX, da Constituição), não há alteração posterior à prova que mude uma exigência ou a pontuação.",
+    "A Lei 14.939/2024 mudou o art. 1.003, § 6º, do CPC (comprovação de feriado local). O prazo do § 5º, citado no espelho, continua o mesmo.",
+    "A Lei 14.905/2024 mudou o art. 591 do CC (juros no mútuo). O espelho não cita esse artigo, e o quesito dos juros compensatórios continua o mesmo."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "38": {
+   "explicacao": [
+    "O texto dos arts. 19 e 21 da Lei 12.965/2014 não mudou. O que mudou foi a interpretação: no Tema 987 (RE 1.037.396), o STF declarou o art. 19 parcialmente inconstitucional. Na tese ajustada nos embargos julgados em 17/6/2026, o provedor de aplicações responde de forma solidária, nos termos do art. 21, pelos danos de conteúdo de terceiros em casos de crime ou ato ilícito, salvo se demonstrar dúvida razoável sobre a ilicitude após diligência qualificada.",
+    "O padrão da FGV, de antes do julgamento, pontua a responsabilidade subsidiária, que é o texto literal do art. 21. A decisão de mérito modulou os efeitos: vale daqui para a frente, ressalvadas as decisões transitadas em julgado.",
+    "Por isso, no quesito 7, a nota pela lei atual aceita a responsabilidade solidária (tese do STF) e a subsidiária (texto do art. 21, ainda sustentável para fatos anteriores). Na data da prova, só a subsidiária contava. Ao redigir sobre fatos de hoje, enfrente o Tema 987."
+   ],
+   "fontes": [
+    {
+     "titulo": "STF, Tema 987",
+     "url": "https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5160549&numeroProcesso=1037396&classeProcesso=RE&numeroTema=987"
+    },
+    {
+     "titulo": "Marco Civil da Internet",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+    }
+   ],
+   "quesitos": {
+    "7": {
+     "motivo": "No Tema 987, o STF fixou a responsabilidade solidária do provedor em casos de crime ou ato ilícito.",
+     "exige": "7. Identificar a responsabilidade do réu: solidária (Tema 987 do STF) ou subsidiária (texto do art. 21 da Lei nº 12.965/14) (0,30).",
+     "regras": [
+      {
+       "pontos": 30,
+       "motivo": "Responsabilidade do provedor identificada (solidária ou subsidiária).",
+       "variantes": [
+        [
+         "(?=[^;]*\\b(?:subsidiari\\w*|solidari\\w*))(?=[^;]*\\b(?:respond\\w*|responsabilidade|responsavel|responsabiliz\\w*))(?=[^;]*\\b(?:re|reu|web brasil|provedor\\w*|demandad[ao]|empresa|requerid[ao]|plataforma|buscador))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:subsidiari\\w*|solidari\\w*))(?![^;]*\\b(?:autor|autora|aurora|terceiros?)\\b (?:possui|tem|responde|e responsavel)\\b)[^;]*"
+        ]
+       ]
+      }
+     ],
+     "valores": [
+      0,
+      30
+     ]
+    }
+   }
+  },
+  "40": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (art. 731 do CPC; arts. 1.571, 1.583, 1.584, 1.640, 1.658, 1.659 e 1.660 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação.",
+    "A redação atual do art. 1.584 do CC é da Lei 14.713/2023, anterior à prova. A Resolução CNJ 571/2024 admite escritura de divórcio com filho menor quando guarda, convivência e alimentos já foram resolvidos na Justiça. Neste caso eles ainda dependem de decisão."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "41": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 558, 560, 561, 562 e 564 do CPC; arts. 579, 581, 1.197, 1.200, 1.210 e 1.223 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "42": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 80, 1.003, § 5º, 1.010, § 1º, e 1.048, I, do CPC; arts. 4º, 6º, 47, 51 e 54-D do CDC; arts. 113, 422 e 423 do CC; arts. 2º e 3º da Lei 10.741/2003), não há alteração posterior à prova que mude uma exigência ou a pontuação.",
+    "Atenção: o STJ afetou o Tema 1.414, sobre a validade do cartão de crédito consignado e a conversão em empréstimo consignado, e suspendeu os processos pendentes sobre a questão. Ele ainda não foi julgado e não altera a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "CDC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+    },
+    {
+     "titulo": "STJ, Tema 1.414",
+     "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1414&cod_tema_final=1414"
+    }
+   ]
+  },
+  "43": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 9º, III, 47, § 1º, 58, III, e 59, § 1º, IX, da Lei 8.245/1991; arts. 80, 293, 320, 330, § 1º, 335 e 337 do CPC; art. 422 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "Lei do Inquilinato",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm"
+    },
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    }
+   ]
+  },
+  "44": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 300, 995, 1.003, § 5º, e 1.019 do CPC; arts. 30, 34 e 35 do CDC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "CDC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+    }
+   ]
+  },
+  "45": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 46, 178, 300, 747, 749, 750, 751, 752 e 755 do CPC; arts. 4º, 1.767 e 1.775 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  },
+  "47": {
+   "explicacao": [
+    "As duas notas usam os mesmos quesitos. Nos textos compilados dos dispositivos citados no espelho (arts. 319, VII, e 373, § 1º, do CPC; arts. 2º, 6º e 12 do CDC; arts. 402, 927, 931 e 944 do CC), não há alteração posterior à prova que mude uma exigência ou a pontuação."
+   ],
+   "fontes": [
+    {
+     "titulo": "CPC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105compilada.htm"
+    },
+    {
+     "titulo": "CDC compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+    },
+    {
+     "titulo": "Código Civil compilado",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
+    }
+   ]
+  }
+ }
+}

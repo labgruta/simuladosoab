@@ -449,6 +449,7 @@ function saveSession() { if (session) store.set("oab.session", session); }
 function startQuiz() {
   show("quiz");
   $("#grid").hidden = true;
+  $("#gridBtn").textContent = "Ver todas";
   $("#gridBtn").setAttribute("aria-expanded", "false");
   renderGrid();
   renderQuestion();
