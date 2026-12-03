@@ -1,6 +1,6 @@
 {
   "id": "47",
-  "versao": "2026-12-03.2",
+  "versao": "2026-12-03.4",
   "enunciado": "Napoleão celebrou contrato de compra e venda de um automóvel zero-quilômetro da marca Botus, fabricado pela Botus Automóveis do Brasil Ltda., e vendido pela concessionária Carros Bons Ltda. Ficou estabelecido que o comprador pagaria o valor de R$ 120.000,00 à vista, na véspera da data prevista para a entrega do automóvel, o que foi rigorosamente cumprido por Napoleão.\n\nNo mesmo dia em que retirou o veículo da concessionária, Napoleão o conduziu por uma movimentada via da cidade do Rio de Janeiro (RJ), onde mora, de forma diligente e em velocidade compatível com os limites previstos. Todavia, ao pisar no freio visando parar em um sinal de trânsito, o automóvel não reduziu a velocidade. Em razão disso, Napoleão, ao empreender manobra evasiva para não atropelar um pedestre, veio a colidir contra um poste, causando danos de média monta ao veículo.\n\nApós o evento, o automóvel de Napoleão foi levado para a concessionária Carros Bons Ltda. Lá, constatou- se que, em razão de falha no software que comanda a central eletrônica, ocasionada por erro na montagem do veículo na fábrica, os freios não funcionaram, sendo essa a razão pela qual Napoleão não logrou êxito em parar o automóvel.\n\nO conserto do veículo demorou três semanas, custou R$ 20.000,00 e 90% do valor foi pago pela seguradora Seguro Bom, nos termos do seguro contratado por Napoleão para cobrir os eventos referentes a danos materiais em favor do próprio segurado e de terceiros. Em que pese o fato de o reparo ter sido efetuado de forma adequada, a existência de sinistro ocasionou a depreciação de cerca de 20% do valor de mercado do automóvel em relação a um veículo semelhante que não fora sinistrado, avaliado nos mesmos R$ 120.000,00 pagos por Napoleão. Não obstante o aborrecimento, Napoleão não suportou danos em sua esfera moral.\n\nNapoleão, representante comercial autônomo, fazia uso diário do veículo para o exercício de sua atividade profissional, possuindo hipossuficiência técnica quanto ao funcionamento mecânico e eletrônico do automóvel.\n\nNo período em que permaneceu sem o automóvel, Napoleão perdeu cerca de R$ 30.000,00 em negócios que, comprovadamente, deixou de realizar por serem de clientes situados em localidades distantes do Rio de Janeiro, que foram atendidos por representantes comerciais que conseguiram se deslocar até o local.\n\nDiante dos fatos narrados, na qualidade de advogado(a) de Napoleão, elabore a peça processual que melhor atenda aos interesses do seu cliente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/650/137750_OAB%2047%20-%20PADR%c3%83O%20DE%20RESPOSTA%20-%20B002%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -95,7 +95,7 @@
           "motivo": "Napoleão é consumidor.",
           "citacao": "{{livre}}2o?(?:,? caput)?,? (?:{{cdc}})",
           "adicional": {
-            "expressao": "(?<!\\bnao (?:e|seja|sendo|ser|era|fosse|figura como|e o) )\\bdestinatario final\\b",
+            "expressao": "\\b(?:(?:o autor|napoleao|o consumidor) (?:e (?:o )?|figura como )destinatario final|(?:pois |porque |por )?(?:adquiriu|usa|utiliza|adquirir) (?:o (?:veiculo|automovel|carro|produto)|o bem) como destinatario final)\\b",
             "pontos": 40
           },
           "variantes": [
@@ -132,24 +132,24 @@
           "motivo": "Cabimento da inversão do ônus da prova.",
           "citacao": "{{livre}}(?:6o?,? (?:inciso )?viii\\b(?:,? (?:{{cdc}}))?|373,? (?:§ ?1o?|paragrafo 1o?)(?!\\d)(?:,? {{cpc}})?)",
           "adicional": {
-            "expressao": "(?<!\\bnao (?:ha|houve|existe|se verifica) )\\b(?:hipossuficien\\w*|verossimilhanca|verossime(?:l|is))\\b",
+            "expressao": "\\b(?:(?:o autor|o consumidor|napoleao) (?:tem|apresenta|possui) (?:manifesta )?hipossuficiencia|(?:o autor|o consumidor|napoleao) (?:e|mostra-se) (?:tecnicamente )?hipossuficiente|por ser (?:tecnicamente )?hipossuficiente|(?:em (?:razao|virtude) d[ae]|ante a|diante d[ae]|por (?:conta d[ae]|forca d[ae])|dada a) (?:sua )?(?:hipossuficiencia|verossimilhanca)|(?:as |suas )?alegacoes (?:do autor |de napoleao )?sao verossimeis)\\b(?! (?:tecnica )?d[ao] (?:re|fabricante|fornecedora)\\b)",
             "pontos": 40
           },
           "variantes": [
             [
-              "(?:(?:e|mostra-se|revela-se|afigura-se|torna-se) (?:plenamente )?(?:cabivel|possivel|necessaria|imperiosa|devida|de rigor|impositiva)|cabe|impoe-se|faz-se necessaria|aplica-se|e o caso de|deve ser (?:deferida|determinada|concedida|aplicada)|merece (?:ser )?(?:deferida|acolhida)) (?:a )?inversao do onus da prova\\b[^;]*"
+              "(?!.*\\b(?:em (?:beneficio|favor) d[oa] (?:re|fabricante|fornecedora)|(?:inversao do onus da prova|sua inversao) (?:e |mostra-se |revela-se )?(?:incabivel|indevida|injustificada|inadmissivel|descabida)|nao (?:cabe|se justifica|se impoe) a inversao)\\b)(?:(?:e|mostra-se|revela-se|afigura-se|torna-se) (?:plenamente )?(?:cabivel|possivel|necessaria|imperiosa|devida|de rigor|impositiva)|cabe|impoe-se|faz-se necessaria|aplica-se|e o caso de|deve ser (?:deferida|determinada|concedida|aplicada)|merece (?:ser )?(?:deferida|acolhida)) (?:a )?inversao do onus da prova\\b[^;]*"
             ],
             [
-              "(?:{{autor}})\\b[^;]{0,40}?(?<!nao )\\b(?:faz jus|tem direito) a inversao do onus da prova\\b[^;]*"
+              "(?!.*\\b(?:em (?:beneficio|favor) d[oa] (?:re|fabricante|fornecedora)|(?:inversao do onus da prova|sua inversao) (?:e |mostra-se |revela-se )?(?:incabivel|indevida|injustificada|inadmissivel|descabida)|nao (?:cabe|se justifica|se impoe) a inversao)\\b)(?:{{autor}})\\b[^;]{0,40}?(?<!nao )\\b(?:faz jus|tem direito) a inversao do onus da prova\\b[^;]*"
             ],
             [
-              "(?:faz jus|tem direito) (?:o autor|o consumidor|o requerente|napoleao) a inversao do onus da prova\\b[^;]*"
+              "(?!.*\\b(?:em (?:beneficio|favor) d[oa] (?:re|fabricante|fornecedora)|(?:inversao do onus da prova|sua inversao) (?:e |mostra-se |revela-se )?(?:incabivel|indevida|injustificada|inadmissivel|descabida)|nao (?:cabe|se justifica|se impoe) a inversao)\\b)(?:faz jus|tem direito) (?:o autor|o consumidor|o requerente|napoleao) a inversao do onus da prova\\b[^;]*"
             ],
             [
-              "(?:a )?inversao do onus da prova(?: em favor d[oe] (?:autor|consumidor|requerente|napoleao)| em seu favor)? (?:e|mostra-se|revela-se|afigura-se|se impoe|deve ser (?:deferida|determinada|concedida))\\b[^;]*"
+              "(?!.*\\b(?:em (?:beneficio|favor) d[oa] (?:re|fabricante|fornecedora)|(?:inversao do onus da prova|sua inversao) (?:e |mostra-se |revela-se )?(?:incabivel|indevida|injustificada|inadmissivel|descabida)|nao (?:cabe|se justifica|se impoe) a inversao)\\b)(?:a )?inversao do onus da prova(?: em (?:favor|beneficio) d[oe] (?:autor|consumidor|requerente|napoleao)| em seu favor)? (?:(?:e|mostra-se|revela-se|afigura-se) (?:plenamente )?(?:cabivel|devida|necessaria|possivel|admissivel)|se impoe|deve ser (?:deferida|determinada|concedida))\\b[^;]*"
             ],
             [
-              "(?:em razao|por forca|diante|em virtude) d[ae] (?:sua |da )?(?:hipossuficiencia|verossimilhanca)\\b[^;]{0,120}?\\binversao do onus da prova\\b[^;]*"
+              "(?!.*\\b(?:em (?:beneficio|favor) d[oa] (?:re|fabricante|fornecedora)|(?:inversao do onus da prova|sua inversao) (?:e |mostra-se |revela-se )?(?:incabivel|indevida|injustificada|inadmissivel|descabida)|nao (?:cabe|se justifica|se impoe) a inversao)\\b)(?:em razao|por forca|diante|em virtude) d[ae] (?:sua |da )?(?:hipossuficiencia|verossimilhanca)\\b[^;]{0,120}?\\binversao do onus da prova\\b[^;]*"
             ]
           ]
         }
@@ -187,7 +187,7 @@
               "(?:trata-se de|cuida-se de|e caso de|ha) responsabilidade (?:civil )?objetiva\\b[^;]*"
             ],
             [
-              "(?=[^;]*\\b(?:respond\\w* objetivamente|responsabilidade (?:civil )?(?:e |sera |seria )?objetiva|objetivamente responsave\\w*))(?=[^;]*\\b(?:fabricante|fornecedor\\w*|re\\b|requerida|demandada|montadora|botus\\w*|independentemente de culpa))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:respond\\w* objetivamente|responsabilidade (?:civil )?(?:e |sera |seria )?objetiva|objetivamente responsave\\w*))[^;]*"
+              "(?:(?:o |a )?(?:fabricante|fornecedor(?:a)?|montadora|re|requerida|demandada|botus)(?:, na (?:condicao|qualidade) de fabricante,)? (?:responde (?:de (?:forma|maneira) objetiva|objetivamente)|e objetivamente responsavel)|(?:a )?responsabilidade (?:civil )?d[oa] (?:fabricante|fornecedor(?:a)?|re|montadora) (?:e|sera) objetiva)\\b[^;]*"
             ]
           ]
         },
@@ -246,24 +246,44 @@
         {
           "pontos": 20,
           "motivo": "Dano emergente: parcela do conserto paga pelo autor.",
-          "conjunto": {
-            "alcance": 2,
-            "padroes": [
-              "\\bdanos? emergentes?\\b",
-              "\\b2\\.000(?:,00)?\\b"
+          "variantes": [
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos)(?:: | (?:somam|incluem|compreendem|correspondem (?:a|aos)|totalizam|(?:sao|foram) de|consistem em|perfazem) )(?:(?<![\\d.,-])(?:r\\$ ?)?(?:26\\.?000(?:,00)?|vinte e seis mil(?: reais)?)(?![\\w]|[.,]\\d): )?(?:(?:(?:r\\$ ?)?\\d+(?:\\.\\d{3})*(?:,\\d{2})?|(?:dois|vinte e quatro) mil(?: reais)?) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*(?:,? (?:e|bem como) (?:aos? )?|, ))?(?<![\\d.,-])(?:r\\$ ?)?(?:2\\.?000(?:,00)?|dois mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*(?:(?:,? (?:e|bem como) (?:aos? )?|, )[^;]*)?"
+            ],
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos):",
+              "(?<![\\d.,-])(?:r\\$ ?)?(?:2\\.?000(?:,00)?|dois mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
+            ],
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos):",
+              "(?:(?:r\\$ ?)?\\d+(?:\\.\\d{3})*(?:,\\d{2})?|(?:dois|vinte e quatro) mil(?: reais)?) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*",
+              "(?<![\\d.,-])(?:r\\$ ?)?(?:2\\.?000(?:,00)?|dois mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
+            ],
+            [
+              "(?:a titulo de |como )(?:os )?(?:danos emergentes|prejuizos efetivos),? (?:o autor )?(?:pagou|desembolsou|perdeu) (?<![\\d.,-])(?:r\\$ ?)?(?:2\\.?000(?:,00)?|dois mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
             ]
-          }
+          ]
         },
         {
           "pontos": 30,
           "motivo": "Dano emergente: desvalorização do veículo.",
-          "conjunto": {
-            "alcance": 2,
-            "padroes": [
-              "\\bdanos? emergentes?\\b",
-              "\\b24\\.000(?:,00)?\\b"
+          "variantes": [
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos)(?:: | (?:somam|incluem|compreendem|correspondem (?:a|aos)|totalizam|(?:sao|foram) de|consistem em|perfazem) )(?:(?<![\\d.,-])(?:r\\$ ?)?(?:26\\.?000(?:,00)?|vinte e seis mil(?: reais)?)(?![\\w]|[.,]\\d): )?(?:(?:(?:r\\$ ?)?\\d+(?:\\.\\d{3})*(?:,\\d{2})?|(?:dois|vinte e quatro) mil(?: reais)?) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*(?:,? (?:e|bem como) (?:aos? )?|, ))?(?<![\\d.,-])(?:r\\$ ?)?(?:24\\.?000(?:,00)?|vinte e quatro mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*(?:(?:,? (?:e|bem como) (?:aos? )?|, )[^;]*)?"
+            ],
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos):",
+              "(?<![\\d.,-])(?:r\\$ ?)?(?:24\\.?000(?:,00)?|vinte e quatro mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
+            ],
+            [
+              "(?:os )?(?:danos emergentes|prejuizos efetivos):",
+              "(?:(?:r\\$ ?)?\\d+(?:\\.\\d{3})*(?:,\\d{2})?|(?:dois|vinte e quatro) mil(?: reais)?) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:parcela do |parte do |custo do |gasto com o )?(?:conserto|reparo)|pagos? pelo autor (?:no|pelo) (?:conserto|reparo))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*",
+              "(?<![\\d.,-])(?:r\\$ ?)?(?:24\\.?000(?:,00)?|vinte e quatro mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
+            ],
+            [
+              "(?:a titulo de |como )(?:os )?(?:danos emergentes|prejuizos efetivos),? (?:o autor )?(?:pagou|desembolsou|perdeu) (?<![\\d.,-])(?:r\\$ ?)?(?:24\\.?000(?:,00)?|vinte e quatro mil(?: reais)?)(?![\\w]|[.,]\\d) (?:d[ao] |pel[ao] |com (?:o |a )?|referentes? (?:ao? )?)?(?:(?:correspondem a |referentes? a )?(?:desvalorizacao|depreciacao|perda de valor))\\b(?: (?:do veiculo|do automovel|do carro|pag[oa] pelo autor|causada pelo acidente))*"
             ]
-          }
+          ]
         }
       ]
     },
@@ -277,13 +297,14 @@
         {
           "pontos": 50,
           "motivo": "Lucros cessantes: negócios que deixou de realizar.",
-          "conjunto": {
-            "alcance": 2,
-            "padroes": [
-              "\\blucros? cessantes?\\b",
-              "\\b30\\.000(?:,00)?\\b"
+          "variantes": [
+            [
+              "(?:os )?(?:lucros cessantes|ganhos frustrados)(?:: | (?:somam|incluem|compreendem|correspondem (?:a|aos)|totalizam|(?:sao|foram) de|consistem em|perfazem) )(?<![\\d.,-])(?:r\\$ ?)?(?:30\\.?000(?:,00)?|trinta mil(?: reais)?)(?![\\w]|[.,]\\d)(?:,? (?:em |dos |relativos aos |valor dos )(?:negocios|contratos|vendas) (?:com clientes |que o autor |que napoleao )?[^;]*)?"
+            ],
+            [
+              "(?:o autor|napoleao) (?:deixou de (?:ganhar|receber|auferir)|perdeu) (?<![\\d.,-])(?:r\\$ ?)?(?:30\\.?000(?:,00)?|trinta mil(?: reais)?)(?![\\w]|[.,]\\d) (?:em |de )(?:lucros cessantes|negocios que deixou de realizar)"
             ]
-          }
+          ]
         }
       ]
     },

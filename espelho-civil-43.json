@@ -1,6 +1,6 @@
 {
   "id": "43",
-  "versao": "2026-12-03.1",
+  "versao": "2026-12-03.4",
   "enunciado": "Gabriela foi aprovada em um processo de seleção para trabalhar na cidade de São Paulo e passou a procurar um imóvel para morar. Após algumas semanas de busca, encontrou o imóvel situado na Rua Margarida, no bairro de Vila Madalena, de propriedade de Ricardo.\n\nGabriela entrou em contato com o proprietário e, após agendar uma visita ao imóvel, apresentou uma proposta.\n\nO contrato de locação por 30 (trinta) meses foi firmado em julho de 2022, no valor de R$ 4.000,00 (quatro mil reais), tendo sido prorrogado de forma automática ao fim do prazo determinado. O valor do aluguel não foi alterado desde o início do contrato.\n\nQuando da contratação, Gabriela contou com seu cunhado como fiador, apresentando a garantia exigida por Ricardo. Como, um ano depois, o relacionamento de sua irmã terminou, seu ex-cunhado pediu a exoneração da fiança, o que foi aceito por Ricardo. No mesmo momento, Gabriela apresentou a possibilidade de realizar um seguro fiança em substituição ao fiador, mas Ricardo, o proprietário, afirmou não ser necessário.\n\nDurante todo o período, Gabriela seguiu pagando o aluguel na data de vencimento, guardando todos os comprovantes.\n\nEm julho de 2025, Gabriela foi surpreendida com sua citação em uma ação de despejo promovida por Ricardo, tramitando na 3ª Vara Cível da Comarca de São Paulo, sob o fundamento de que necessitava do imóvel para uso residencial de seu filho mais velho, Ronaldo. Gabriela estranhou o fato já que Ricardo sempre falava dos filhos com muito orgulho e alardeava que todos já tinham adquirido mais de um imóvel residencial.\n\nAlegou também que Gabriela não havia apresentado nova garantia quando da saída do fiador e que não havia quitado os aluguéis dos últimos três meses. Ricardo ainda apresentou requerimento para a concessão de liminar de retomada do imóvel diante da inadimplência dos aluguéis. Por fim, informou o valor da causa no total de R$ 100.000,00 (cem mil reais).\n\nA petição inicial da ação de despejo foi apresentada desprovida de qualquer documento, não tendo sido apreciado o pedido de liminar.\n\nIndignada, Gabriela recorreu a você, como advogado(a), para auxiliá-la.\n\nConsiderando as informações expostas, elabore, na qualidade de advogado(a) de Gabriela, a peça processual cabível para a defesa dos interesses de sua cliente, indicando seus requisitos e fundamentos, com base na legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/646/1502576_OAB%2043%20-%20GABARITO%20JUSTIFICADO%20-%20B002%20-%20DIREITO%20CIVIL_2.pdf",
   "termos": {
@@ -285,7 +285,7 @@
         {
           "pontos": 10,
           "motivo": "Litigância de má-fé.",
-          "citacao": "{{livre}}80,? (?:inciso )?(?:ii|v)\\b(?:,? {{cpc}})?",
+          "citacao": "{{livre}}80,? (?:incisos? )?(?:ii(?: e v)?|v(?: e ii)?)\\b(?:,? {{cpc}})?",
           "variantes": [
             [
               "(?=[^;]*\\b(?:litigan\\w* de ma-?fe|ma-?fe|litigante de ma))(?![^;]*\\b(?:{{nega}})\\b(?:(?!\\b(?:mas|sim|porem|senao|e sim)\\b)[^;]){0,40}?\\b(?:litigan\\w* de ma-?fe|ma-?fe|litigante de ma))[^;]*"

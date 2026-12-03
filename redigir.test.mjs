@@ -556,3 +556,35 @@ test('Sondas de 03/12 · paráfrases pontuam; negação, parte trocada e o enunc
   }
   assert.ok(total >= 375);
 });
+
+test('Contrastes de redação · a API confirma exatamente a parcela sustentada', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const matriz = JSON.parse(await readFile(new URL('./testes/contrastes.json', import.meta.url)));
+  for (const [id, linhas] of Object.entries(matriz)) {
+    const caso = porId(id);
+    for (const [n, esperado, texto] of linhas) {
+      const resposta = await post({ caso: id, versao: caso.versao, texto });
+      assert.equal(resposta.status, 200);
+      const {quesitos, atual} = await resposta.json();
+      const q = quesitos[n - 1];
+      assert.equal(q.pontos, esperado, id + ', Q' + n + ' · ' + texto);
+      assert.equal(q.pendente, Math.max(...q.valores) - esperado);
+      assert.equal(atual.confirmados + atual.pendentes, 500);
+      for (const e of q.evidencias) assert.ok(texto.includes(e.trecho));
+    }
+  }
+});
+
+test('Frases isoladas · numeração e itálico preservam a nota, repúdio expresso bloqueia crédito', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const matriz = JSON.parse(await readFile(new URL('./testes/sondas.json', import.meta.url)));
+  for (const [id, linhas] of Object.entries(matriz)) {
+    const caso = porId(id);
+    for (const [n, esperado, texto] of linhas) {
+      if (separarFrases(texto, true).length !== 1 || texto.includes('\n')) continue;
+      const formatado = '1. *' + texto.normalize('NFD') + '*';
+      assert.equal(corrigir(caso, formatado).quesitos[n - 1].pontos, esperado, id + ' · ' + texto);
+      if (esperado) assert.equal(corrigir(caso, 'É falso que ' + texto).confirmados, 0, id + ' · ' + texto);
+    }
+  }
+});

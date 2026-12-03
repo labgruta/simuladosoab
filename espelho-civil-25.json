@@ -1,6 +1,6 @@
 {
   "id": "25",
-  "versao": "2026-12-03.2",
+  "versao": "2026-12-03.4",
   "enunciado": "Em uma determinada ação indenizatória que tramita na capital do Rio de Janeiro, o promitente comprador de um imóvel, Serafim, pleiteia da promitente vendedora, Incorporadora X, sua condenação ao pagamento de quantias indenizatórias a título de (i) lucros cessantes em razão da demora exacerbada na entrega da unidade imobiliária e (ii) danos morais. Todas as provas pertinentes e relevantes dos fatos constitutivos do direito do autor foram carreadas nos autos.\n\nNa contestação, a ré suscitou preliminar de ilegitimidade passiva, apontando como devedora de eventual indenização a sociedade Construtora Y contratada para a execução da obra. Alegou, no mérito, o descabimento de danos morais por mero inadimplemento contratual e, ainda, aduziu que a situação casuística não demonstrou a ocorrência dos lucros cessantes alegados pelo autor.\n\nO juízo de primeira instância, transcorridos regularmente os atos processuais sob o rito comum, acolheu a preliminar de ilegitimidade passiva.\n\nDa sentença proferida já à luz da vigência do CPC/15, o autor interpôs recurso de apelação, mas o acórdão no Tribunal de Justiça correspondente manteve integralmente a decisão pelos seus próprios fundamentos, sem motivar específica e casuisticamente a decisão.\n\nO autor, diante disso, opôs embargos de declaração por entender que havia omissão no Acórdão, para pré- questionar a violação de norma federal aplicável ao caso em tela. No julgamento dos embargos declaratórios, embora tenha enfrentado os dispositivos legais aplicáveis à espécie, o Tribunal negou provimento ao recurso e também aplicou a multa prevista na lei para a hipótese de embargos meramente protelatórios.\n\nNa qualidade de advogado(a) de Serafim, indique o meio processual adequado para a tutela integral do seu direito em face do acórdão do Tribunal, elaborando a peça processual cabível no caso, excluindo-se a hipótese de novos embargos de declaração, indicando os seus requisitos e fundamentos nos termos da legislação vigente. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/628/437662_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -330,6 +330,7 @@
         {
           "pontos": 50,
           "motivo": "Multa indevida: embargos com finalidade de prequestionamento.",
+          "citaInaplicabilidade": true,
           "citacao": "{{livre}}1\\.?026,? (?:§ ?2o?|paragrafo 2o?|paragrafo segundo)(?!\\d)(?:,? {{cpc}})?",
           "variantes": [
             [
@@ -351,7 +352,7 @@
           "motivo": "Pedido de admissão do recurso.",
           "variantes": [
             [
-              "(?=[^;]*\\b(?:admi\\w*|conhec\\w*|recebid\\w*|recebimento))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:admi\\w*|conhec\\w*|recebid\\w*|recebimento))[^;]*"
+              "(?=[^;]*\\b(?:(?:admissao|conhecimento|recebimento)(?: e (?:o )?provimento)? (?:do|deste) (?:presente )?(?:recurso|apelo)|(?:recurso|apelo)(?: especial)? (?:seja|ser) (?:admitido|conhecido|recebido)|(?:seja|ser) (?:admitido|conhecido|recebido) (?:o |este )(?:presente )?recurso|se conheca (?:do|deste) (?:presente )?recurso))(?=[^;]*\\b(?:{{pedir}})\\b)(?![^;]*\\b(?:{{nega}})\\b[^;]{0,30}?\\b(?:(?:admissao|conhecimento|recebimento)(?: e (?:o )?provimento)? (?:do|deste) (?:presente )?(?:recurso|apelo)|(?:recurso|apelo)(?: especial)? (?:seja|ser) (?:admitido|conhecido|recebido)|(?:seja|ser) (?:admitido|conhecido|recebido) (?:o |este )(?:presente )?recurso|se conheca (?:do|deste) (?:presente )?recurso))[^;]*"
             ]
           ]
         }

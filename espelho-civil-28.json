@@ -1,6 +1,6 @@
 {
   "id": "28",
-  "versao": "2026-12-03.1",
+  "versao": "2026-12-03.4",
   "enunciado": "Julia dirigia seu veículo na Rua 001, na cidade do Rio de Janeiro, quando sofreu uma batida, na qual também se envolveu o veículo de Marcos. O acidente lhe gerou danos materiais estimados em R$ 40.000,00 (quarenta mil reais), equivalentes ao conserto de seu automóvel. Marcos, por sua vez, também teve parte de seu carro destruído, gastando R$ 30.000,00 (trinta mil reais) para o conserto.\n\nDiante do ocorrido, Julia pagou as custas pertinentes e ajuizou ação condenatória em face de Marcos, autuada sob o nº 11111111111 e distribuída para a 8ª Vara Cível da Comarca da Capital do Estado do Rio de Janeiro, com o objetivo de obter indenização pelo valor equivalente ao conserto de seu automóvel, alegando que Marcos teria sido responsável pelo acidente, por dirigir acima da velocidade permitida. Julia informou, em sua petição inicial, que não tinha interesse na designação de audiência de conciliação, inclusive porque já havia feito contato extrajudicial com Marcos, sem obter êxito nas negociações. Julia deu à causa o valor de R$ 1.000,00 (hum mil reais).\n\nMarcos recebeu a carta de citação do processo pelo correio, no qual fora dispensada a audiência inicial de conciliação, e procurou um advogado para representar seus interesses, dado que entende que a responsabilidade pelo acidente foi de Julia, que estava dirigindo embriagada, como atestou o boletim de ocorrência, e que ultrapassou o sinal vermelho. Entende que, no pior cenário, ambos concorreram para o acidente, porque, apesar de estar 5% acima do limite de velocidade, Julia teve maior responsabilidade, pelos motivos expostos.\n\nAproveitando a oportunidade, Marcos pretende obter de Julia indenização em valor equivalente ao que dispendeu pelo conserto do veículo. Marcos não tem interesse na realização de conciliação.\n\nNa qualidade de advogado(a) de Marcos, elabore a peça processual cabível para defender seus interesses, indicando seus requisitos e fundamentos, nos termos da legislação vigente. Considere que o aviso de recebimento da carta de citação de Marcos foi juntado aos autos no dia 04/02/2019 (segunda-feira), e que não há feriados no mês de fevereiro. (Valor: 5,00)",
   "fonte": "https://oab.fgv.br/arq/631/374775_GABARITO%20JUSTIFICADO%20-%20DIREITO%20CIVIL.pdf",
   "termos": {
@@ -148,24 +148,23 @@
         {
           "pontos": 10,
           "motivo": "Fatos: Julia dirigia embriagada.",
-          "conjunto": {
-            "alcance": 2,
-            "padroes": [
-              "\\b(?:julia|autora|reconvinda)\\b",
-              "\\b(?:embriagad\\w*|alcoolizad\\w*|sob (?:o )?efeito de (?:alcool|bebida))"
+          "variantes": [
+            [
+              "(?:(?:julia|a (?:autora(?:-reconvinda)?|reconvinda|demandante))|(?:[^;]{0,280} )?(?:de julia|da (?:autora|reconvinda)), que) (?:(?:estava )?(?:dirigindo|dirigia|conduzia)(?: (?:seu|o) (?:carro|veiculo|automovel))? |estava |encontrava-se )(?:embriagada|alcoolizada|sob (?:a influencia|o efeito) de (?:alcool|bebida alcoolica))(?:(?:, como (?:atesta|atestou) o boletim de ocorrencia,?)? e (?:que )?(?:avancou|ultrapassou|furou|desrespeitou|cruzou) (?:o )?(?:sinal (?:vermelho|fechado)|semaforo (?:fechado|vermelho)))?(?:(?:, | e | mas )[^;]*)?"
+            ],
+            [
+              "(?:(?:julia|a (?:autora(?:-reconvinda)?|reconvinda|demandante))|(?:[^;]{0,280} )?(?:de julia|da (?:autora|reconvinda)), que) (?:avancou|ultrapassou|furou|desrespeitou|cruzou) (?:o )?(?:sinal (?:vermelho|fechado)|semaforo (?:fechado|vermelho))(?:, como (?:atesta|atestou) o boletim de ocorrencia,?)? e (?:que )?(?:(?:estava )?(?:dirigindo|dirigia|conduzia)(?: (?:seu|o) (?:carro|veiculo|automovel))? |estava |encontrava-se )(?:embriagada|alcoolizada|sob (?:a influencia|o efeito) de (?:alcool|bebida alcoolica))(?:(?:, | e | mas )[^;]*)?"
             ]
-          }
+          ]
         },
         {
           "pontos": 10,
           "motivo": "Fatos: Julia ultrapassou o sinal vermelho.",
-          "conjunto": {
-            "alcance": 2,
-            "padroes": [
-              "\\b(?:julia|autora|reconvinda)\\b",
-              "\\b(?:sinal vermelho|semaforo (?:fechado|vermelho)|avan\\w* o sinal)"
+          "variantes": [
+            [
+              "(?:(?:julia|a (?:autora(?:-reconvinda)?|reconvinda|demandante))|(?:[^;]{0,280} )?(?:de julia|da (?:autora|reconvinda)), que) (?:(?:(?:(?:estava )?(?:dirigindo|dirigia|conduzia)(?: (?:seu|o) (?:carro|veiculo|automovel))? |estava |encontrava-se )(?:embriagada|alcoolizada|sob (?:a influencia|o efeito) de (?:alcool|bebida alcoolica))(?:, como (?:atesta|atestou) o boletim de ocorrencia,?)? e (?:que )?)|(?:estava sobria|nao estava embriagada),? mas )?(?:avancou|ultrapassou|furou|desrespeitou|cruzou) (?:o )?(?:sinal (?:vermelho|fechado)|semaforo (?:fechado|vermelho))(?:(?:, como (?:atesta|atestou) o boletim de ocorrencia,?)? e (?:que )?(?:(?:estava )?(?:dirigindo|dirigia|conduzia)(?: (?:seu|o) (?:carro|veiculo|automovel))? |estava |encontrava-se )(?:embriagada|alcoolizada|sob (?:a influencia|o efeito) de (?:alcool|bebida alcoolica)))?(?:(?:, | e | mas )[^;]*)?"
             ]
-          }
+          ]
         }
       ]
     },

@@ -20,9 +20,6 @@ function compilar(fonte) {
   return compilados.get(fonte);
 }
 const fraseLivre = padrao => compilar('^(?:' + padrao + ')$');
-// A citação conta quando o dispositivo aparece depois de "art." ou "arts." na mesma frase.
-const buscaCitacao = citacao => compilar('\\b(?:arts?|artigos?) (?:[^;]{0,80}?[ ,])?(?<![\\d.])(?:' + citacao + ')');
-
 const lerNormal = (padrao, frase) => padrao.exec(frase.normal);
 // A frase vale inteira ou sem o conectivo inicial e as citações das pontas (ver redacao-texto.mjs).
 function lerFormas(padrao, frase) {
@@ -145,24 +142,28 @@ function avaliarLivre(regra, frases, termos) {
 
   // A citação e a parcela adicional valem na frase reconhecida ou em outra frase do mesmo parágrafo.
   // Frase que só cita o dispositivo continua sem valor próprio.
-  const reconhecidas = [...new Set([...validas, ...variante.todas])];
+  const todas = new Set([...validas, ...variante.todas]);
+  const reconhecidas = [...todas];
   const paragrafos = new Set(reconhecidas.map(frase => frase.paragrafo));
-  const vizinhas = frases.filter(frase => paragrafos.has(frase.paragrafo) && !reconhecidas.includes(frase)
+  const vizinhas = frases.filter(frase => paragrafos.has(frase.paragrafo) && !todas.has(frase)
     && !soCitacao(frase.normal));
-  const procurar = (busca, motivoVizinha) => {
-    const propria = reconhecidas.find(frase => busca.test(frase.normal));
-    const fonte = propria ?? vizinhas.find(frase => busca.test(frase.normal));
+  const procurar = (confere, motivoVizinha) => {
+    const propria = reconhecidas.find(confere);
+    const fonte = propria ?? vizinhas.find(confere);
     if (fonte && !exemplos.has(fonte)) exemplos.set(fonte, propria ? regra.motivo : motivoVizinha);
     return Boolean(fonte);
   };
 
   let pontos = regra.pontos;
-  if (regra.adicional && (variante.adicional
-    || procurar(compilar(padrao(regra.adicional.expressao)), 'Parcela do quesito no mesmo parágrafo.'))) {
+  const adicional = regra.adicional && compilar(padrao(regra.adicional.expressao));
+  if (adicional && (variante.adicional
+    || procurar(frase => adicional.test(frase.normal), 'Parcela do quesito no mesmo parágrafo.'))) {
     pontos += regra.adicional.pontos;
   }
-  const citou = variante.citou
-    || Boolean(regra.citacao && procurar(buscaCitacao(padrao(regra.citacao)), 'Dispositivo citado no mesmo parágrafo.'));
+  const dispositivo = regra.citacao && fraseLivre(padrao(regra.citacao));
+  const citou = dispositivo ? procurar(frase => frase.citacoes.some(ref => dispositivo.test(ref))
+    && (regra.citaInaplicabilidade || !/^(?:nao (?:se aplica|incide|se invoca)|e inaplicavel|afasta-se a aplicacao)\b/.test(frase.normal)),
+    'Dispositivo citado no mesmo parágrafo.') : variante.citou;
   const ordem = [...exemplos].sort(([a], [b]) => frases.indexOf(a) - frases.indexOf(b));
   return { pontos, citou, evidencias: ordem.map(([frase, motivo]) => evidencia(frase, motivo)) };
 }
@@ -182,6 +183,6 @@ export function prepararRegra(regra, { formatoLivre = false, termos = {} } = {})
   for (const texto of [regra.aceita, regra.inverte, ...(regra.variantes ?? []).flat()].filter(Boolean)) {
     exercitar(fraseLivre(padrao(texto)));
   }
-  if (regra.citacao) exercitar(buscaCitacao(padrao(regra.citacao)));
+  if (regra.citacao) exercitar(fraseLivre(padrao(regra.citacao)));
   if (regra.adicional) exercitar(compilar(padrao(regra.adicional.expressao)));
 }

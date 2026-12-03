@@ -83,7 +83,14 @@
       if (caso.comando) box.append(el("p", { class: "f2-cmd", text: caso.comando + " (Valor: 5,00)" }));
       $("#f2CabOrigem").textContent = caso.fonte === "banco" ? "Banco de casos" : "Caso colado";
     }
+    $("#f2ObsProva").textContent = provaDoCaso(caso);
     limparResposta();
+  }
+  // Frase que abre a observação do caderno; caso colado sem prova informada fica sem ela.
+  function provaDoCaso(caso) {
+    const ref = (caso?.referencia || "").trim().replace(/[.\s]+$/, "");
+    if (!ref) return "";
+    return (caso.fonte === "banco" ? "Caso baseado no " : "Prova de origem informada: ") + ref + ". ";
   }
   let ultimoCampo;
   function limparResposta() {
