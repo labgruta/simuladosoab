@@ -69,7 +69,7 @@
   // ---------- casos ----------
   function casoDoBanco(i) {
     const c = st.banco.casos[i];
-    return { id: c.id, fonte: "banco", enunciado: c.enunciado, comando: c.comando, referencia: c.referencia, conferencia: c.conferencia,
+    return { id: c.id, fonte: "banco", enunciado: c.enunciado, comando: c.comando, referencia: c.referencia, cabimento: c.cabimento, padraoOficial: c.padraoOficial, conferencia: c.conferencia,
       gabarito: { peca: c.peca, essenciais: c.essenciais, complementares: c.complementares, explicacao: c.explicacao } };
   }
   function mostrarCaso(caso) {
@@ -147,8 +147,13 @@
     aviso.textContent = "";
     const fundTxt = $("#f2ColarFund").value.trim();
     const arts = extrairArtigos(fundTxt);
+    if (fundTxt && !arts.length) {
+      aviso.textContent = "Nenhum artigo reconhecido no fundamento do gabarito. Indique o artigo e o diploma ou deixe o campo em branco.";
+      $("#f2ColarFund").focus();
+      return;
+    }
     const caso = {
-      id: "colado-" + novoId(), fonte: "colado", criadoEm: Date.now(), enunciado: paragrafos(texto), comando: "",
+      id: "colado-" + novoId(), fonte: "colado", criadoEm: Date.now(), cabimento: $("#f2ColarCabimento").value.trim(), enunciado: paragrafos(texto), comando: "",
       referencia: $("#f2ColarOrigem").value.trim().slice(0, 80),
       gabarito: { peca, essenciais: arts.length ? arts.map((a) => [a]) : null, complementares: [], fundamentoTexto: fundTxt.slice(0, 300), explicacao: "" },
     };
@@ -253,7 +258,7 @@
       el("div", { class: "f2-bloco" },
         el("h3", { text: caso.fonte === "banco" ? "Gabarito do caso adaptado" : "Gabarito oficial informado" }),
         el("p", {}, el("strong", { text: "Peça: " }), PECA[gab.peca].nome),
-        el("p", {}, el("strong", { text: "Fundamento: " }), essenciais.map(grupoTexto).join("; ") + "."),
+        el("p", {}, el("strong", { text: caso.fonte === "colado" && !gab.essenciais?.length ? "Fundamento sugerido pelo treino: " : "Fundamento: " }), essenciais.map(grupoTexto).join("; ") + "."),
         gab.explicacao ? el("p", { text: gab.explicacao }) : null,
         caso.fonte === "banco" ? el("p", { class: "muted small", text: "Inspirado no padrão de resposta do " + caso.referencia + ", com texto próprio." }) : null,
         caso.fonte === "colado" && caso.referencia ? el("p", { class: "muted small", text: "Prova de origem informada: " + caso.referencia }) : null),
@@ -261,13 +266,17 @@
         el("h3", { text: "Conferência do fundamento" }),
         f.informado
           ? el("p", { text: "Artigos essenciais citados: " + f.acertos + " de " + f.grupos.length + "." })
-          : el("p", { text: "Você não informou fundamento. Na prova, a peça é aferida pelo nome junto com o fundamento legal (item 4.2.6.1 do edital). O esperado era:" }),
+          : el("p", { text: "Nenhum artigo foi identificado na resposta. Na prova, a peça é aferida pelo nome junto com o fundamento legal (item 4.2.6.1 do edital). O esperado era:" }),
         el("ul", { class: "f2-arts" }, f.grupos.map((g) => g.citado
           ? el("li", { class: "sim" }, el("span", { class: "m", "aria-hidden": "true", text: "✓" }), el("span", { text: formatarArtigo(g.citado) + " (citado)" }))
           : el("li", { class: "nao" }, el("span", { class: "m", "aria-hidden": "true", text: "✕" }), el("span", { text: "Faltou: " + grupoTexto(g.alternativas) })))),
         f.complementaresCitados.length ? el("p", { class: "muted small", text: "Também do gabarito: " + listaArtigos(f.complementaresCitados) + "." }) : null,
         f.foraDoGabarito.length ? el("p", { class: "muted small", text: "Citados e fora do gabarito: " + listaArtigos(f.foraDoGabarito) + "." }) : null),
-      el("div", { class: "f2-bloco" }, el("h3", { text: "Conferido com a lei atual" }), el("div", { class: "nota" }, quadro)),
+      el("div", { class: "f2-bloco" }, el("h3", { text: caso.fonte === "banco" ? "Conferido com a lei atual" : "Conferência da legislação" }), el("div", { class: "nota" }, quadro)),
+      el("div", { class: "f2-bloco" },
+        el("h3", { text: caso.fonte === "colado" && !caso.cabimento && !gab.explicacao ? "Critério geral da peça informada" : "Por que esta é a peça cabível?" }),
+        el("p", { text: caso.cabimento || PECA[gab.peca].criterio }),
+        caso.fonte === "banco" ? el("a", { href: caso.padraoOficial, target: "_blank", rel: "noopener noreferrer", text: "Padrão de resposta oficial da FGV · " + caso.referencia + " (PDF)" }) : null),
       el("div", { class: "row gap wrap-row" },
         el("button", { type: "button", class: "btn primary", text: st.fonte === "banco" ? "Próximo caso" : "Colar outro caso", onclick: proximo }),
         el("button", { type: "button", class: "btn ghost", text: "Responder de novo", onclick: () => { limparResposta(); travar(false); st.respondido = false; $("#f2TitResp").scrollIntoView({ block: "center" }); } })),
@@ -278,7 +287,7 @@
   }
   function proximo() {
     if (st.fonte === "banco") sortear();
-    else { mostrarCaso(null); $("#f2ColarTexto").value = ""; $("#f2ColarTexto").focus(); }
+    else { $("#f2Colar").reset(); mostrarCaso(null); $("#f2ColarTexto").focus(); }
   }
 
   // ---------- desempenho ----------

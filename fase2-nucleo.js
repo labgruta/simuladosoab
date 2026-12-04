@@ -2,13 +2,13 @@
 // Regras de identificação da peça cabível, leitura de artigos e correção.
 const Fase2Nucleo = (() => {
   const PECAS = [
-    { id: "inicial", nome: "Inicial" },
-    { id: "inicial-tutela", nome: "Inicial com tutela de urgência" },
-    { id: "contestacao", nome: "Contestação" },
-    { id: "contestacao-reconvencao", nome: "Contestação com reconvenção" },
-    { id: "agravo", nome: "Agravo de Instrumento" },
-    { id: "apelacao", nome: "Apelação Cível" },
-    { id: "resp", nome: "Recurso Especial" },
+    { id: "inicial", nome: "Inicial", criterio: "A petição inicial leva o pedido ao Judiciário. Confira no enunciado qual providência a parte pretende obter e qual ação permite pedi-la." },
+    { id: "inicial-tutela", nome: "Inicial com tutela de urgência", criterio: "A parte precisa iniciar a ação e obter uma providência antes da sentença. Identifique qual medida é urgente e quais fatos justificam sua concessão antecipada." },
+    { id: "contestacao", nome: "Contestação", criterio: "A contestação permite ao réu responder aos pedidos do autor. Verifique quais alegações e pedidos da inicial a defesa pretende afastar." },
+    { id: "contestacao-reconvencao", nome: "Contestação com reconvenção", criterio: "Na contestação, o réu se defende. Na reconvenção, formula contra o autor um pedido próprio, ligado à ação principal ou ao fundamento da defesa." },
+    { id: "agravo", nome: "Agravo de Instrumento", criterio: "O agravo de instrumento leva ao tribunal uma decisão interlocutória que admite impugnação imediata. Identifique o que o juiz decidiu no curso do processo e a hipótese de cabimento." },
+    { id: "apelacao", nome: "Apelação Cível", criterio: "A apelação permite impugnar a sentença. Identifique o capítulo que prejudicou a parte e se ela busca a reforma ou a anulação do julgamento." },
+    { id: "resp", nome: "Recurso Especial", criterio: "O recurso especial leva ao STJ uma questão de direito federal decidida em única ou última instância por TJ ou TRF. Confira qual hipótese do art. 105, III, da Constituição se aplica ao acórdão." },
   ];
   const PECA = Object.fromEntries(PECAS.map((p) => [p.id, p]));
 
@@ -64,7 +64,7 @@ const Fase2Nucleo = (() => {
     const contexto = /\b(?:contra|em face (?:de|da|do))\s+(?:(?:a|o|uma?)\s+)?(?:sentenca|acordao|decisao|despacho|indeferimento|deferimento|contestacao|apelacao|agravo|recurso|embargos)\b/;
     const prefixo = afirmacao.split(contexto)[0].trim();
     const titulo = prefixo || afirmacao;
-    const opcoes = titulo.replace(/\bc\s*\//g, "com ").replace(/\bcontestacao\s*\/\s*reconvencao\b/g, "contestacao com reconvencao").split(/\bou\b|\s*\/\s*|(?:\be|[,;])(?=\s+(?:a |o )?(?:apelacao|agravo|recurso especial|contestacao|embargos)\b)/);
+    const opcoes = titulo.replace(/\bc\s*\//g, "com ").replace(/\bcontestacao\s*\/\s*reconvencao\b/g, "contestacao com reconvencao").split(/\bou\b|\s*\/\s*|(?:\be|[,;])(?=\s+(?:a |o )?(?:apelacao|apelo|agravo|recurso|resp|contestacao|embargos|mandado de seguranca|peticao inicial)\b)/);
     const nomes = opcoes.map(classificarNome).filter(r => r.tipo !== "nada");
     if (nomes.some(r => r.qual === "afirmativa")) return { tipo: "especificar", qual: "afirmativa" };
     if (new Set(nomes.map(r => r.id || r.nome || r.qual)).size > 1) {
@@ -77,10 +77,11 @@ const Fase2Nucleo = (() => {
   function classificarNome(texto) {
     const t = " " + texto.replace(/[^a-z0-9]+/g, " ").trim() + " ";
     const tem = (re) => re.test(t);
-    if (tem(/ (?:nao (?:cabe |cabera |(?:e |seria )(?:cabivel )?|se trata de |se interpoe )?|descarto |incabivel )(?:uma? |a |o )?(?:apelacao|apelo|agravo|recurso|resp|contestacao|embargos|acao|inicial|peticao|reconvencao) /)) return { tipo: "especificar", qual: "afirmativa" };
+    if (tem(/ (?:nao (?:cabe |cabera |(?:e |seria )(?:cabivel )?|se trata de |se interpoe )?|descarto |incabivel )(?:(?:interpor|apresentar|oferecer|ajuizar) )?(?:uma? |a |o )?(?:apelacao|apelo|agravo|recurso|resp|contestacao|embargos|acao|inicial|peticao|reconvencao) /)) return { tipo: "especificar", qual: "afirmativa" };
     if (tem(/ contrarrazo(es|ao)? | contrarrazoes /)) return { tipo: "inadequada", nome: "Contrarrazões" };
     if (tem(/ replica | impugnacao a contestacao /)) return { tipo: "inadequada", nome: "Réplica" };
     if (tem(/ aresp | agravo (interno|regimental|retido|em recurso|em resp|nos proprios autos) /)) return { tipo: "inadequada", nome: "Agravo interno ou em recurso especial" };
+    if (tem(/ embargos (?:de declaracao|declaratorios) (?:em|na|no|nos autos d[aeo]) /)) return { tipo: "inadequada", nome: "Embargos de declaração" };
     if (tem(/ recurso especial | resp | r esp | rec esp | rec especial /)) return { tipo: "peca", id: "resp" };
     if (tem(/ agravo de instrumento | agravo instrumental /)) return { tipo: "peca", id: "agravo" };
     if (tem(/ agravo /)) return { tipo: "especificar", qual: "agravo" };
@@ -138,7 +139,7 @@ const Fase2Nucleo = (() => {
     for (const [re, lei] of LEIS) {
       re.lastIndex = 0;
       let m;
-      while ((m = re.exec(t))) leis.push({ ini: m.index, fim: m.index + m[0].length, lei: lei || "L" + m[1].replace(".", "") });
+      while ((m = re.exec(t))) leis.push({ ini: m.index, fim: m.index + m[0].length + (/^\s*\/\s*\d{2,4}\b/.exec(t.slice(re.lastIndex))?.[0].length || 0), lei: lei || "L" + m[1].replace(".", "") });
     }
     leis.sort((a, b) => a.ini - b.ini);
     const dentroDeLei = (p) => leis.some((l) => p >= l.ini && p < l.fim);
@@ -154,7 +155,7 @@ const Fase2Nucleo = (() => {
       if (dentroDeLei(p)) continue;
       const antes = t.slice(Math.max(0, p - 30), p);
       const depois = t.slice(fim, fim + 20);
-      if (/(§+|paragrafos?|par\.?)\s*(\d+o?\s*(,|e|ou)\s*)*$/.test(antes)) continue;
+      if (/(§+|paragrafos?|incisos?|alineas?|par\.?)\s*(\d+o?\s*(,|e|ou)\s*)*$/.test(antes)) continue;
       if (/\b(sumulas?|temas?|resp|aresp|re|decreto|resolucao|emenda|ec|ano|dia|n|no|numero)\s*\.?\s*$|r\$\s*$/.test(antes)) continue;
       if (/^\s*(dias|anos|meses|horas|minutos|%|reais|mil|milhoes|salarios|vezes|parcelas|o dia)/.test(depois)) continue;
       if (/^(,\d|\/\s*\d)/.test(depois)) continue;
@@ -174,9 +175,15 @@ const Fase2Nucleo = (() => {
       if (!ehArtigo && /\./.test(num)) ehArtigo = true;
       if (!ehArtigo) continue;
       const fimOr = fimDaOracao(fim, 1);
-      let lei = null;
-      for (const l of leis) if (l.ini >= fim && l.ini < fimOr) { lei = l.lei; break; }
-      if (!lei) for (let i = leis.length - 1; i >= 0; i--) if (leis[i].fim <= p && leis[i].ini >= ini) { lei = leis[i].lei; break; }
+      const anterior = leis.filter(l => l.fim <= p && l.ini >= ini).pop();
+      const seguinte = leis.find(l => l.ini >= fim && l.ini < fimOr);
+      // “CF, art. 105 e CPC, art. 1.029” e “art. 105 da CF e art. 1.029 do CPC”.
+      // Um diploma antes de “art.” pode abrir a próxima citação.
+      const ligaAoArtigo = seguinte && /\b(?:do|da|de)\s*$/.test(t.slice(fim, seguinte.ini));
+      const proximaCitacao = seguinte && !ligaAoArtigo && /^\s*[:,]?\s*art(?:igos?)?s?\b/.test(t.slice(seguinte.fim));
+      const outroArtigo = seguinte && /\bart(?:igos?)?s?\b/.test(t.slice(fim, seguinte.ini));
+      const usarSeguinte = seguinte && !proximaCitacao && !(anterior && outroArtigo && /^\s*[:,]?\s*art(?:igos?)?s?\.?\s*$/.test(t.slice(anterior.fim, p)));
+      const lei = usarSeguinte ? seguinte.lei : anterior?.lei;
       const chave = artigoChave(lei || "CPC", num, sufixo);
       if (!saida.includes(chave)) saida.push(chave);
     }
@@ -192,7 +199,8 @@ const Fase2Nucleo = (() => {
     const nomeR = resposta.tipo === "peca" ? PECA[resposta.id].nome : (resposta.nome || "peça fora da lista");
     let nivel, titulo, detalhe;
     if (resposta.tipo === "peca" && resposta.id === g) {
-      nivel = "correta"; titulo = "Peça correta"; detalhe = "Você identificou a peça cabível: " + nomeG + ".";
+      nivel = "correta"; titulo = "Tipo de peça correto"; detalhe = "Você identificou a categoria “" + nomeG + "”.";
+      if (g === "inicial" || g === "inicial-tutela") detalhe += " Confira no gabarito a ação específica e os pedidos exigidos pelo caso.";
     } else if (resposta.tipo === "peca" && MESMA_PECA[g] === resposta.id) {
       nivel = "parcial";
       const textos = {
